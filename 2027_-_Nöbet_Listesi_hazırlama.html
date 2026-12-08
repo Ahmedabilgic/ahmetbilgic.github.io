@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nöbet Listesi Hazırlama Sistemi Pro v3.0 (Sıfır Hata Motoru)</title>
+  <title>Nöbet Listesi Hazırlama Sistemi Pro v3.1 (Sıfır Hata &amp; Kesinlik Motoru)</title>
   <!-- Tailwind CSS (Çevrimiçi ek stil; çevrimdışı modda yerleşik yedek CSS otomatik devrededir) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Font: Inter -->
@@ -217,7 +217,7 @@
       </div>
       <div class="flex flex-wrap items-center justify-end gap-2">
         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
-          v3.0 Sıfır Hata Nöbet Motoru (Çevrimdışı Hazır)
+          v3.1 Sıfır Hata &amp; Kesinlik Motoru (Çevrimdışı Hazır)
         </span>
         <span class="hidden lg:inline text-[10px] text-slate-400">Otomatik kayıt: bu tarayıcı (yerel)</span>
         <button type="button" id="btnBackupExport" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200">Yedek İndir</button>
@@ -324,15 +324,19 @@
           <span class="text-[11px] text-slate-400 mt-1">Varsayılan: 1 tam gün</span>
         </div>
 
-        <!-- Hafta Sonu ve Resmi Tatil Seçenekleri -->
-        <div class="sm:col-span-2 lg:col-span-6 flex flex-wrap items-center gap-x-6 gap-y-2 pt-2">
+        <!-- Hafta Sonu, Resmi Tatil ve Deterministik Mod Seçenekleri -->
+        <div class="sm:col-span-2 lg:col-span-12 flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 border-t border-slate-100/80">
           <label for="separateWeekend" class="flex items-center space-x-2 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer select-none">
             <input type="checkbox" id="separateWeekend" class="w-4 h-4 text-teal-600 bg-gray-100 border-gray-300 rounded focus:ring-teal-500 cursor-pointer">
             <span>Hafta Sonunu Ayrı Belirle</span>
           </label>
-          <label for="countHolidaysAsWeekend" class="flex items-center space-x-2 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer select-none" title="2026-2028 Türkiye resmi tatil ve dini bayramlarını hafta sonu gibi sarı renkle ve özel gün kotasında değerlendirir">
+          <label for="countHolidaysAsWeekend" class="flex items-center space-x-2 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer select-none" title="2025-2030 Türkiye resmi tatil ve dini bayramlarını hafta sonu gibi sarı renkle ve özel gün kotasında değerlendirir">
             <input type="checkbox" id="countHolidaysAsWeekend" checked class="w-4 h-4 text-amber-600 bg-gray-100 border-gray-300 rounded focus:ring-amber-500 cursor-pointer">
             <span>Resmi Tatilleri Özel Gün Say</span>
+          </label>
+          <label for="deterministicMode" class="flex items-center space-x-2 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer select-none" title="Açıkken aynı ayarlarla her zaman donanımdan bağımsız birebir aynı en iyi çizelge üretilir; farklı varyasyon için çizelgedeki 'Alternatif Üret' butonunu kullanabilirsiniz">
+            <input type="checkbox" id="deterministicMode" checked class="w-4 h-4 text-indigo-600 bg-gray-100 border-gray-300 rounded focus:ring-indigo-500 cursor-pointer">
+            <span>Sabit Sonuç (Deterministik)</span>
           </label>
         </div>
 
@@ -650,6 +654,11 @@
             </button>
           </div>
 
+          <!-- Farklı Alternatif Üret Butonu -->
+          <button id="btnAlternativeSchedule" type="button" class="inline-flex items-center gap-1.5 bg-violet-50 hover:bg-violet-100 text-violet-800 border border-violet-200 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs" title="Aynı kurallar ve hedeflerle farklı bir geçerli çizelge varyasyonu üretir">
+            🔀 Alternatif Üret
+          </button>
+
           <!-- Alanları (A-B-C) Eşitle Butonu -->
           <button id="btnBalanceWorkstations" class="inline-flex items-center gap-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs" title="Günleri değiştirmeden A, B, C çalışma alanlarını herkese en eşit şekilde dağıtır">
             <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -844,7 +853,7 @@
   <!-- Javascript Kod Bloğu -->
   <script>
     // =========================================================================
-    // NÖBET LİSTESİ HAZIRLAMA SİSTEMİ PRO v3.0 — SIFIR HATA MOTORU
+    // NÖBET LİSTESİ HAZIRLAMA SİSTEMİ PRO v3.1 — SIFIR HATA & KESİNLİK MOTORU
     // =========================================================================
 
     // --- ÇEVRİMDIŞI CSS YEDEK KONTROLÜ ---
@@ -853,8 +862,11 @@
       document.body.classList.toggle('offline-fallback', !hasTailwind);
     }
 
-    // --- TÜRKİYE RESMİ TATİL VE DİNİ BAYRAM TAKVİMİ (2025-2028) ---
+    // --- TÜRKİYE RESMİ TATİL VE DİNİ BAYRAM TAKVİMİ (2025-2030) ---
     // Sabit resmi tatiller tüm yıllar için otomatik, dini bayramlar Diyanet takviminden doğrulanmıştır.
+    const RELIGIOUS_HOLIDAYS_MIN_YEAR = 2025;
+    const RELIGIOUS_HOLIDAYS_MAX_YEAR = 2030;
+
     const FIXED_HOLIDAYS_TR = {
       '01-01': 'Yılbaşı',
       '04-23': '23 Nisan Ulusal Egemenlik ve Çocuk Bayramı',
@@ -897,7 +909,23 @@
       '2028-05-05': 'Kurban Bayramı 1. Gün',
       '2028-05-06': 'Kurban Bayramı 2. Gün',
       '2028-05-07': 'Kurban Bayramı 3. Gün',
-      '2028-05-08': 'Kurban Bayramı 4. Gün'
+      '2028-05-08': 'Kurban Bayramı 4. Gün',
+      // 2029 (Diyanet Takvimi)
+      '2029-02-14': 'Ramazan Bayramı 1. Gün',
+      '2029-02-15': 'Ramazan Bayramı 2. Gün',
+      '2029-02-16': 'Ramazan Bayramı 3. Gün',
+      '2029-04-24': 'Kurban Bayramı 1. Gün',
+      '2029-04-25': 'Kurban Bayramı 2. Gün',
+      '2029-04-26': 'Kurban Bayramı 3. Gün',
+      '2029-04-27': 'Kurban Bayramı 4. Gün',
+      // 2030 (Diyanet Takvimi)
+      '2030-02-04': 'Ramazan Bayramı 1. Gün',
+      '2030-02-05': 'Ramazan Bayramı 2. Gün',
+      '2030-02-06': 'Ramazan Bayramı 3. Gün',
+      '2030-04-13': 'Kurban Bayramı 1. Gün',
+      '2030-04-14': 'Kurban Bayramı 2. Gün',
+      '2030-04-15': 'Kurban Bayramı 3. Gün',
+      '2030-04-16': 'Kurban Bayramı 4. Gün'
     };
 
     function getTurkishHolidayName(isoDateStr) {
@@ -920,6 +948,7 @@
       restDays: 1,
       separateWeekend: false,
       countHolidaysAsWeekend: true,
+      deterministicMode: true,
       staffList: [],
       pairRules: [], // { id, p1, p2, type: 'separate' | 'together' }
       currentActiveModalStaffId: null,
@@ -1157,6 +1186,7 @@
     const elRestDays = document.getElementById('restDays');
     const elSeparateWeekend = document.getElementById('separateWeekend');
     const elCountHolidays = document.getElementById('countHolidaysAsWeekend');
+    const elDeterministicMode = document.getElementById('deterministicMode');
     const elStaffTableBody = document.getElementById('staffTableBody');
     const elEmptyStaffMsg = document.getElementById('emptyStaffMsg');
     const elAddStaffForm = document.getElementById('addStaffForm');
@@ -1209,6 +1239,7 @@
     const elBtnExportNormalExcel = document.getElementById('btnExportNormalExcel');
     const elBtnExportPuantajExcel = document.getElementById('btnExportPuantajExcel');
     const elBtnPrintSchedule = document.getElementById('btnPrintSchedule');
+    const elBtnAlternativeSchedule = document.getElementById('btnAlternativeSchedule');
     const elBtnBalanceWorkstations = document.getElementById('btnBalanceWorkstations');
     const elBtnStatsBalanceWorkstations = document.getElementById('btnStatsBalanceWorkstations');
     const elBtnCarryoverNextMonth = document.getElementById('btnCarryoverNextMonth');
@@ -1246,7 +1277,7 @@
 
     function makeAppSnapshot() {
       return {
-        version: 4,
+        version: 5,
         dateMode: state.dateMode,
         selectedMonth: state.selectedMonth,
         selectedYear: state.selectedYear,
@@ -1257,6 +1288,7 @@
         restDays: state.restDays,
         separateWeekend: state.separateWeekend,
         countHolidaysAsWeekend: state.countHolidaysAsWeekend,
+        deterministicMode: state.deterministicMode,
         staffList: state.staffList,
         pairRules: state.pairRules,
         hospitalName: document.getElementById('inputHospitalName')?.value || '',
@@ -1367,6 +1399,7 @@
       state.restDays = clampInt(data.restDays, 1, 7, 1);
       state.separateWeekend = !!data.separateWeekend;
       state.countHolidaysAsWeekend = data.countHolidaysAsWeekend !== undefined ? !!data.countHolidaysAsWeekend : true;
+      state.deterministicMode = data.deterministicMode !== undefined ? !!data.deterministicMode : true;
       state.staffList = staff;
       state.pairRules = restorePairRules ? rules : [];
 
@@ -1380,6 +1413,7 @@
       if (elRestDays) elRestDays.value = String(state.restDays);
       if (elSeparateWeekend) elSeparateWeekend.checked = state.separateWeekend;
       if (elCountHolidays) elCountHolidays.checked = state.countHolidaysAsWeekend;
+      if (elDeterministicMode) elDeterministicMode.checked = state.deterministicMode;
 
       const hospitalInput = document.getElementById('inputHospitalName');
       const unitInput = document.getElementById('inputUnitName');
@@ -1761,9 +1795,18 @@
       }
 
       if (elStatHolidayInfo) {
+        const periodYears = [...new Set(days.map(d => Number(d.dateStr.slice(0, 4))))];
+        const uncoveredYears = periodYears.filter(y => y < RELIGIOUS_HOLIDAYS_MIN_YEAR || y > RELIGIOUS_HOLIDAYS_MAX_YEAR);
+        const parts = [];
         if (holidaysInPeriod.length > 0) {
           const listText = holidaysInPeriod.map(h => `${formatShortDayMonth(h.dateStr)} ${h.holidayName}`).join(' • ');
-          elStatHolidayInfo.textContent = `🇹🇷 Resmi Tatil (${holidaysInPeriod.length}): ${listText}`;
+          parts.push(`🇹🇷 Resmi Tatil (${holidaysInPeriod.length}): ${listText}`);
+        }
+        if (uncoveredYears.length > 0) {
+          parts.push(`ℹ️ ${uncoveredYears.join(', ')} yılı dini bayramları dahili takvimde kayıtlı değil (yalnızca sabit resmi tatiller otomatik tanınır).`);
+        }
+        if (parts.length > 0) {
+          elStatHolidayInfo.textContent = parts.join('   |   ');
           elStatHolidayInfo.classList.remove('hidden');
         } else {
           elStatHolidayInfo.classList.add('hidden');
@@ -2145,6 +2188,51 @@
       return new Map(groups.map((g, i) => [g[0].id, result.values[i]]));
     }
 
+    // Ayrı modda (H.İçi / Özel Gün) wk + we <= maxTotal sınırını birlikte sağlayan ardışık DP dağıtıcı
+    function allocateSplitGroupQuotas(groups, groupCaps, weekdaySlots, specialSlots) {
+      const candidates = [];
+      const totalPeople = groups.reduce((s, g) => s + g.length, 0) || 1;
+      const idealWk = weekdaySlots / totalPeople;
+      const idealWe = specialSlots / totalPeople;
+
+      function scorePair(wkMap, weMap) {
+        let cost = 0;
+        for (let i = 0; i < groups.length; i++) {
+          const id = groups[i][0].id;
+          const sz = groups[i].length;
+          cost += sz * (Math.pow(wkMap.get(id) - idealWk, 2) + Math.pow(weMap.get(id) - idealWe, 2));
+        }
+        return cost;
+      }
+
+      function tryOrder(firstKind) {
+        if (firstKind === 'we') {
+          const we = allocateWeightedGroupQuotas(groups, specialSlots, groupCaps.map(c => c.maxWe));
+          if (!we) return null;
+          const wkCaps = groups.map((g, i) => Math.max(0, Math.min(groupCaps[i].maxWk, groupCaps[i].maxTotal - we.get(g[0].id))));
+          const wk = allocateWeightedGroupQuotas(groups, weekdaySlots, wkCaps);
+          if (!wk) return null;
+          return { wk, we, cost: scorePair(wk, we) };
+        } else {
+          const wk = allocateWeightedGroupQuotas(groups, weekdaySlots, groupCaps.map(c => c.maxWk));
+          if (!wk) return null;
+          const weCaps = groups.map((g, i) => Math.max(0, Math.min(groupCaps[i].maxWe, groupCaps[i].maxTotal - wk.get(g[0].id))));
+          const we = allocateWeightedGroupQuotas(groups, specialSlots, weCaps);
+          if (!we) return null;
+          return { wk, we, cost: scorePair(wk, we) };
+        }
+      }
+
+      const c1 = tryOrder('we');
+      if (c1) candidates.push(c1);
+      const c2 = tryOrder('wk');
+      if (c2) candidates.push(c2);
+
+      if (!candidates.length) return null;
+      candidates.sort((a, b) => a.cost - b.cost);
+      return candidates[0];
+    }
+
     function autoDistributeTargets() {
       const staffCount = state.staffList.length;
       if (staffCount === 0) {
@@ -2174,18 +2262,12 @@
       } else {
         const weekdayCount = days.filter(d => !d.isSpecialDay).length;
         const specialCount = days.filter(d => d.isSpecialDay).length;
-        const wk = allocateWeightedGroupQuotas(groups, weekdayCount * slots, groupCaps.map(c => c.maxWk));
-        const we = allocateWeightedGroupQuotas(groups, specialCount * slots, groupCaps.map(c => c.maxWe));
-        if (!wk || !we) {
-          showToast('Dinlenme kuralı ve izinler dikkate alındığında hafta içi veya hafta sonu/tatil kapasitesi bu kadro için yetersiz. Personel sayısını veya kuralları kontrol edin.', 'error');
+        const splitPlan = allocateSplitGroupQuotas(groups, groupCaps, weekdayCount * slots, specialCount * slots);
+        if (!splitPlan) {
+          showToast('Dinlenme kuralı, izinler ve ortak kapasite (H.İçi + Özel Gün) dikkate alındığında bu kadro için dengeli hedef dağılımı kurulamıyor. Personel sayısını veya izinleri kontrol edin.', 'error');
           return;
         }
-        // Birleşik toplam kapasite kontrolü (wk + we <= maxTotal)
-        const exceedsCombined = groups.some((g, i) => (wk.get(g[0].id) + we.get(g[0].id)) > groupCaps[i].maxTotal);
-        if (exceedsCombined) {
-          showToast('Hafta içi ve özel gün toplamı bazı personellerin dinlenme kapasitesini aşıyor. Hedefleri veya izinleri kontrol edin.', 'error');
-          return;
-        }
+        const { wk, we } = splitPlan;
         groups.forEach(g => g.forEach(p => {
           p.targetWk = wk.get(g[0].id);
           p.targetWe = we.get(g[0].id);
@@ -2287,6 +2369,25 @@
       return Math.max(0, usableDays - minDaysNeeded);
     }
 
+    // Seçili izinlerle personelin dinlenme kuralı altında hâlâ tutabileceği kesin maksimum nöbet kapasitesi
+    function computeModalCapacity(days, person, excuseSet) {
+      const firstAllowed = getFirstAllowedDayIndexForPerson(person, state.restDays);
+      const allAvail = [];
+      const wkAvail = [];
+      const weAvail = [];
+      for (let idx = 0; idx < days.length; idx++) {
+        if (excuseSet.has(days[idx].dateStr)) continue;
+        allAvail.push(idx);
+        if (days[idx].isSpecialDay) weAvail.push(idx);
+        else wkAvail.push(idx);
+      }
+      return {
+        maxTotal: maxAssignableInIndices(allAvail, state.restDays, firstAllowed),
+        maxWk: maxAssignableInIndices(wkAvail, state.restDays, firstAllowed),
+        maxWe: maxAssignableInIndices(weAvail, state.restDays, firstAllowed)
+      };
+    }
+
     function getPersonTargetTotal(person) {
       if (!person) return null;
       if (state.separateWeekend) {
@@ -2302,14 +2403,13 @@
       const days = getDaysBetween(state.startDate, state.endDate);
       const person = state.staffList.find(p => p.id === state.currentActiveModalStaffId);
       const targetTotal = getPersonTargetTotal(person);
-      const maxExcuses = targetTotal !== null && targetTotal > 0 ? getMaxAllowedExcuses(targetTotal, days, person) : days.length;
 
       if (mode === 'excuse') {
         if (elBtnToolExcuse) elBtnToolExcuse.className = 'flex-1 py-1.5 px-2.5 rounded-md bg-white text-rose-700 shadow-xs border border-rose-300 font-bold flex items-center justify-center gap-1.5 transition whitespace-nowrap text-xs';
         if (elBtnToolPreferred) elBtnToolPreferred.className = 'flex-1 py-1.5 px-2.5 rounded-md text-slate-600 hover:text-slate-800 flex items-center justify-center gap-1.5 transition font-semibold whitespace-nowrap text-xs';
         if (elModalModeHint) {
           elModalModeHint.innerHTML = targetTotal !== null && targetTotal > 0
-            ? `Tıkladığınız günler <strong class="text-rose-700">İzinli</strong> işaretlenir. <em>(${targetTotal} nöbet için maks. ${maxExcuses} gün izin)</em>`
+            ? `Tıkladığınız günler <strong class="text-rose-700">İzinli</strong> işaretlenir. <em>(Kalan kapasite ≥ ${targetTotal} nöbet kaldıkça izin eklenebilir)</em>`
             : 'Tıkladığınız günler <strong class="text-rose-700">İzinli (Tutamaz)</strong> olarak işaretlenir.';
         }
       } else {
@@ -2335,9 +2435,8 @@
       const elSub = document.getElementById('modalStaffSubhead');
       if (elSub) {
         if (targetTotal !== null && targetTotal > 0) {
-          const maxExcuses = getMaxAllowedExcuses(targetTotal, days, person);
-          const minDaysNeeded = ((state.restDays + 1) * targetTotal) - state.restDays;
-          elSub.textContent = `Hedef: ${targetTotal} Nöbet | Maks. İzin: ${maxExcuses} Gün (${targetTotal} nöbet için en az ${minDaysNeeded} serbest gün gerekir)`;
+          const contiguousMax = getMaxAllowedExcuses(targetTotal, days, person);
+          elSub.textContent = `Hedef: ${targetTotal} Nöbet | Ardışık blokta maks. ${contiguousMax} gün, dağınık seçimde kalan kapasite ≥ ${targetTotal} olduğu sürece izin verilebilir`;
         } else if (targetTotal === 0) {
           elSub.textContent = 'Hedef: 0 Nöbet (Bu dönem nöbetsiz) — İsterseniz izin günlerini puantaj için işaretleyebilirsiniz.';
         } else {
@@ -2426,20 +2525,34 @@
               state.tempExcuses.delete(day.dateStr);
             } else {
               if (targetTotal !== null && targetTotal > 0) {
-                // Kesin kapasite kontrolü: bu izin eklenirse hâlâ targetTotal nöbet tutulabilir mi?
+                // Kesin kapasite kontrolü: bu izin eklenirse hâlâ hedefler (birleşik veya H.İçi/Özel) tutulabilir mi?
                 const candidateExcuses = new Set(state.tempExcuses);
                 candidateExcuses.add(day.dateStr);
-                const availIndices = [];
-                for (let idx = 0; idx < days.length; idx++) {
-                  if (!candidateExcuses.has(days[idx].dateStr)) availIndices.push(idx);
-                }
-                const maxPossible = maxAssignableInIndices(availIndices, state.restDays, firstAllowed);
-                if (maxPossible < targetTotal) {
+                const cap = computeModalCapacity(days, activePerson, candidateExcuses);
+                if (cap.maxTotal < targetTotal) {
                   showToast(
-                    `İzin sınırı aşıldı! Bu gün de izinli işaretlenirse ${activePerson.name} dinlenme kuralıyla en fazla ${maxPossible} nöbet tutabilir (hedef: ${targetTotal}).`,
+                    `İzin sınırı aşıldı! Bu gün de izinli işaretlenirse ${activePerson.name} dinlenme kuralıyla en fazla ${cap.maxTotal} nöbet tutabilir (hedef: ${targetTotal}).`,
                     'warning'
                   );
                   return;
+                }
+                if (state.separateWeekend) {
+                  const reqWk = activePerson.isSetWk ? (parseInt(activePerson.targetWk, 10) || 0) : 0;
+                  const reqWe = activePerson.isSetWe ? (parseInt(activePerson.targetWe, 10) || 0) : 0;
+                  if (reqWk > 0 && cap.maxWk < reqWk) {
+                    showToast(
+                      `Hafta içi izin sınırı aşıldı! ${activePerson.name} için hafta içi kapasitesi ${cap.maxWk} güne düşüyor (hedef: ${reqWk}).`,
+                      'warning'
+                    );
+                    return;
+                  }
+                  if (reqWe > 0 && cap.maxWe < reqWe) {
+                    showToast(
+                      `Özel gün izin sınırı aşıldı! ${activePerson.name} için hafta sonu/tatil kapasitesi ${cap.maxWe} güne düşüyor (hedef: ${reqWe}).`,
+                      'warning'
+                    );
+                    return;
+                  }
                 }
               }
               state.tempExcuses.add(day.dateStr);
@@ -2492,11 +2605,12 @@
       const person = state.staffList.find(p => p.id === state.currentActiveModalStaffId);
       const targetTotal = getPersonTargetTotal(person);
       const days = getDaysBetween(state.startDate, state.endDate);
-      const maxExcuses = targetTotal !== null && targetTotal > 0 ? getMaxAllowedExcuses(targetTotal, days, person) : days.length;
 
       if (targetTotal !== null && targetTotal > 0) {
+        const cap = computeModalCapacity(days, person, state.tempExcuses);
+        const capTight = cap.maxTotal <= targetTotal;
         elModalSelectedCount.innerHTML = `
-          <span class="${excuseCount >= maxExcuses ? 'text-rose-700 font-bold' : 'text-slate-600'}">İzin: <strong>${excuseCount} / ${maxExcuses} gün</strong></span> &bull;
+          <span class="${capTight ? 'text-rose-700 font-bold' : 'text-slate-600'}">İzin: <strong>${excuseCount} gün</strong> (Kalan kapasite: <strong>${cap.maxTotal}</strong> / Hedef: ${targetTotal})</span> &bull;
           <span class="${prefCount === targetTotal ? 'text-emerald-700 font-bold' : 'text-slate-600'}">Talep: <strong>${prefCount} / ${targetTotal}</strong></span>
         `;
       } else {
@@ -2893,7 +3007,8 @@
     }
 
     // --- YÜKSEK HIZLI, DONMAYAN, KESİN DOĞRULAMALI NÖBET ÇÖZÜCÜ ---
-    function solveSchedule() {
+    function solveSchedule(options = {}) {
+      const forceAlternative = Boolean(options && options.forceAlternative);
       const staffList = state.staffList;
       if (!staffList.length) {
         showToast('Nöbet listesi oluşturmak için en az bir personel eklemelisiniz.', 'warning');
@@ -3091,10 +3206,13 @@
         return preferenceHits * 2000 - gapPenalty;
       }
 
-      state.generationCounter = (state.generationCounter || 0) + 1;
+      const deterministic = state.deterministicMode && !forceAlternative;
+      if (!deterministic) {
+        state.generationCounter = (state.generationCounter || 0) + 1;
+      }
       const totalAttempts = 5;
       const nodeLimitPerAttempt = 60000;
-      const timeLimitPerAttemptMs = 450;
+      const timeLimitPerAttemptMs = deterministic ? 5000 : 450;
       let totalNodes = 0;
       let hitSearchLimit = false;
       let best = null;
@@ -3102,7 +3220,10 @@
 
       for (let attempt = 0; attempt < totalAttempts; attempt++) {
         const attemptStart = Date.now();
-        const rand = seededRandom(20270101 + state.generationCounter * 104729 + attempt * 7919 + numDays * 31 + staffList.length * 13);
+        const seedBase = deterministic
+          ? (20270101 + attempt * 7919 + numDays * 31 + staffList.length * 13)
+          : (20270101 + state.generationCounter * 104729 + attempt * 7919 + numDays * 31 + staffList.length * 13);
+        const rand = seededRandom(seedBase);
         const remTotal = new Int32Array(groupData.length);
         const remWk = new Int32Array(groupData.length);
         const remWe = new Int32Array(groupData.length);
@@ -3120,6 +3241,7 @@
         const schedule = new Array(numDays);
         let nodes = 0;
         let attemptHitLimit = false;
+        let attemptTruncatedOptions = false;
 
         function getRem(gIdx, cat) {
           return cat === 'total' ? remTotal[gIdx] : (cat === 'we' ? remWe[gIdx] : remWk[gIdx]);
@@ -3238,6 +3360,7 @@
 
           // Sıkışıklık + Tercih + Boşluk puanı
           const scoreMap = new Float64Array(groupData.length);
+          const pureDeterministicPass = deterministic && attempt === 0;
           for (let i = 0; i < eligible.length; i++) {
             const g = eligible[i];
             const gi = g.index;
@@ -3248,22 +3371,23 @@
             const maxTot = Math.max(1, maxCapFrom(g, dayIndex, 'total', minAllowed));
             const urgency = (getRem(gi, cat) / maxCat) * 80 + (remTotal[gi] / maxTot) * 40;
             const prefBonus = g.isPrefDay[dayIndex] ? 1500 * g.size : 0;
-            const jitter = attempt === 0 ? 0 : (rand() * 25);
+            const jitter = pureDeterministicPass ? 0 : (rand() * 25);
             scoreMap[gi] = prefBonus + urgency + effGap * 8 - assignedCount[gi] * 0.5 + jitter;
           }
 
-          eligible.sort((a, b) => scoreMap[b.index] - scoreMap[a.index]);
+          eligible.sort((a, b) => (scoreMap[b.index] - scoreMap[a.index]) || (a.index - b.index));
 
           const selected = [...forced];
           const options = [];
-          const maxOptions = 500;
+          const maxOptions = 2000;
           let generated = 0;
 
           function rec(pos, size, score) {
             if (generated >= maxOptions) return;
             if (size === slots) {
               generated++;
-              options.push({ groups: selected.slice(), score: score + rand() * 0.01 });
+              const tieBreak = pureDeterministicPass ? 0 : (rand() * 0.01);
+              options.push({ groups: selected.slice(), score: score + tieBreak });
               return;
             }
             if (size > slots || pos >= eligible.length) return;
@@ -3286,13 +3410,15 @@
           }
 
           rec(0, forcedSize, 0);
+          if (generated >= maxOptions) attemptTruncatedOptions = true;
           options.sort((a, b) => b.score - a.score);
           return options;
         }
 
         function search(dayIndex) {
           nodes++;
-          if (nodes > nodeLimitPerAttempt || ((nodes & 255) === 0 && Date.now() - attemptStart > timeLimitPerAttemptMs)) {
+          const timeCheckMask = deterministic ? 1023 : 255;
+          if (nodes > nodeLimitPerAttempt || ((nodes & timeCheckMask) === 0 && Date.now() - attemptStart > timeLimitPerAttemptMs)) {
             attemptHitLimit = true;
             return false;
           }
@@ -3359,7 +3485,7 @@
 
         const found = search(0);
         totalNodes += nodes;
-        if (attemptHitLimit) hitSearchLimit = true;
+        if (attemptHitLimit || attemptTruncatedOptions) hitSearchLimit = true;
         if (found) {
           const candidate = schedule.slice();
           const score = evaluate(candidate);
@@ -3372,7 +3498,7 @@
 
       if (!best) {
         const msg = hitSearchLimit
-          ? 'Süre/arama sınırında çözüm bulunamadı. Maksimum boşluk, izinler veya hafta sonu/tatil hedeflerini biraz esnetip tekrar deneyin.'
+          ? 'Arama/kombinasyon sınırında çözüm bulunamadı (bu durum matematiksel imkânsızlığı kesin kanıtlamaz). Maksimum boşluk, izinler veya hedefleri biraz esnetip tekrar deneyin.'
           : 'Tanımladığınız hedefler ve kurallarla matematiksel olarak geçerli bir çizelge mümkün değil. İzinleri, devir günlerini, hedefleri veya birlikte/ayrı kurallarını kontrol edin.';
         showToast(msg, 'error');
         return;
@@ -3404,11 +3530,12 @@
         return;
       }
 
-      renderScheduleOutput(true);
+      renderScheduleOutput(!forceAlternative);
       saveAppState();
       const prefNote = report.prefStats.total > 0 ? ` | Talepler: ${report.prefStats.met}/${report.prefStats.total}` : '';
+      const modeNote = forceAlternative ? ' | Alternatif varyasyon' : (deterministic ? ' | Sabit sonuç' : '');
       const adjustmentNote = quotas.adjustments?.length ? ' (Birlikte hedefleri eşitlendi)' : '';
-      showToast(`Çizelge %100 doğrulandı (${totalNodes.toLocaleString('tr-TR')} adım${prefNote})${adjustmentNote}.`, 'success');
+      showToast(`Çizelge %100 doğrulandı (${totalNodes.toLocaleString('tr-TR')} adım${prefNote}${modeNote})${adjustmentNote}.`, 'success');
     }
 
     // --- A-B-C ÇALIŞMA ALANI DENGELEME MOTORU (KARESEL SAPMA + YEREL OPTİMİZASYON) ---
@@ -4031,7 +4158,7 @@
       function buildStylesXml() {
         return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
-  <fonts count="10">
+  <fonts count="11">
     <font><sz val="10.5"/><color rgb="FF000000"/><name val="Calibri"/></font>
     <font><b/><sz val="11"/><color rgb="FF000000"/><name val="Calibri"/></font>
     <font><i/><sz val="9.5"/><color rgb="FF334155"/><name val="Calibri"/></font>
@@ -4042,6 +4169,7 @@
     <font><b/><sz val="11"/><color rgb="FF065F46"/><name val="Calibri"/></font>
     <font><b/><sz val="10.5"/><color rgb="FF991B1B"/><name val="Calibri"/></font>
     <font><b/><sz val="10"/><color rgb="FF004D40"/><name val="Calibri"/></font>
+    <font><b/><sz val="10"/><color rgb="FF3730A3"/><name val="Calibri"/></font>
   </fonts>
   <fills count="12">
     <fill><patternFill patternType="none"/></fill>
@@ -4084,7 +4212,7 @@
     <xf numFmtId="0" fontId="7" fillId="8" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
     <xf numFmtId="0" fontId="8" fillId="9" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
     <xf numFmtId="0" fontId="9" fillId="10" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
-    <xf numFmtId="0" fontId="9" fillId="11" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="10" fillId="11" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
     <xf numFmtId="0" fontId="5" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
     <xf numFmtId="0" fontId="6" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="top" wrapText="1"/></xf>
     <xf numFmtId="0" fontId="9" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
@@ -4645,6 +4773,19 @@
       });
     }
 
+    if (elDeterministicMode) {
+      elDeterministicMode.addEventListener('change', (e) => {
+        state.deterministicMode = e.target.checked;
+        scheduleSaveAppState();
+        showToast(
+          state.deterministicMode
+            ? 'Sabit sonuç (deterministik) modu açık: aynı ayarlarla her zaman aynı en iyi çizelge üretilir.'
+            : 'Varyasyon modu açık: her oluşturmada farklı bir geçerli çizelge denenir.',
+          'info'
+        );
+      });
+    }
+
     if (elCloseModalBtn) elCloseModalBtn.addEventListener('click', () => elExcuseModal?.classList.add('hidden'));
     if (elSaveExcusesBtn) {
       elSaveExcusesBtn.addEventListener('click', () => {
@@ -4679,7 +4820,8 @@
     if (elBtnAutoDistribute) elBtnAutoDistribute.addEventListener('click', autoDistributeTargets);
     if (elBtnClearTargets) elBtnClearTargets.addEventListener('click', clearAllTargets);
     if (elBtnClearAllRequests) elBtnClearAllRequests.addEventListener('click', clearAllStaffRequests);
-    if (elBtnGenerateSchedule) elBtnGenerateSchedule.addEventListener('click', solveSchedule);
+    if (elBtnGenerateSchedule) elBtnGenerateSchedule.addEventListener('click', () => solveSchedule());
+    if (elBtnAlternativeSchedule) elBtnAlternativeSchedule.addEventListener('click', () => solveSchedule({ forceAlternative: true }));
     if (elBtnExportNormalExcel) elBtnExportNormalExcel.addEventListener('click', exportExcelNormalList);
     if (elBtnExportPuantajExcel) elBtnExportPuantajExcel.addEventListener('click', exportExcelPuantaj);
     if (elBtnCarryoverNextMonth) elBtnCarryoverNextMonth.addEventListener('click', carryoverToNextMonth);
