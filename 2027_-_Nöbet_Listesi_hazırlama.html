@@ -392,6 +392,7 @@
                 type="text" 
                 id="staffNameInput" 
                 placeholder="Personel Ekle" 
+                title="Tek isim yazabilir veya Excel'den alt alta kopyalayıp yapıştırabilirsiniz"
                 class="px-3 py-1 text-sm text-slate-800 placeholder-slate-400 outline-none w-40 sm:w-56"
                 autocomplete="off"
               >
@@ -4643,35 +4644,91 @@
       }
     });
 
+    // Excel'den alt alta kopyalanan veya ";" ile ayrılan çoklu personel isimlerini ayrıştırır
+    function parseStaffNamesInput(rawText) {
+      return String(rawText ?? '')
+        .split(/[\r\n;]+/)
+        .map(line => {
+          // Excel satırında birden fazla sütun kopyalandıysa (örn. S.No + Ad Soyad veya Ad + Soyad) temizle
+          const cols = line.split('\t').map(c => c.replace(/^"+|"+$/g, '').trim()).filter(Boolean);
+          if (cols.length >= 2 && /^\d+\.?$/.test(cols[0])) cols.shift();
+          return cols.join(' ').replace(/\s+/g, ' ').trim();
+        })
+        .filter(Boolean);
+    }
+
+    if (elStaffNameInput) {
+      elStaffNameInput.addEventListener('paste', (e) => {
+        const pastedText = e.clipboardData?.getData('text/plain') || '';
+        if (!/[\r\n]/.test(pastedText)) return;
+        const parsedNames = parseStaffNamesInput(pastedText);
+        if (!parsedNames.length) return;
+        e.preventDefault();
+        const existingNames = parseStaffNamesInput(elStaffNameInput.value || '');
+        const merged = [...existingNames, ...parsedNames];
+        elStaffNameInput.value = merged.join(' ; ');
+        if (parsedNames.length > 1) {
+          showToast(`${parsedNames.length} isim yakalandı. Alt alta eklemek için Gönder'e (Enter) basın.`, 'info');
+        }
+      });
+    }
+
     if (elAddStaffForm) {
       elAddStaffForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const rawName = (elStaffNameInput?.value || '').trim();
-        if (!rawName) return;
-        const normalized = rawName.toLocaleUpperCase('tr-TR');
-        const duplicate = state.staffList.some(p => p.name.trim().toLocaleUpperCase('tr-TR') === normalized);
-        if (duplicate) {
-          showToast(`"${normalized}" zaten listede mevcut. Çift kayıt önlendi.`, 'warning');
+        const parsedNames = parseStaffNamesInput(elStaffNameInput?.value || '');
+        if (!parsedNames.length) return;
+
+        const existingSet = new Set(
+          state.staffList.map(p => p.name.trim().toLocaleUpperCase('tr-TR'))
+        );
+        const added = [];
+        const skipped = [];
+
+        parsedNames.forEach(rawName => {
+          const normalized = rawName.toLocaleUpperCase('tr-TR');
+          if (existingSet.has(normalized)) {
+            skipped.push(normalized);
+            return;
+          }
+          existingSet.add(normalized);
+          state.staffList.push({
+            id: generateUniqueId('staff'),
+            name: normalized,
+            target: '',
+            isSet: false,
+            targetWk: '',
+            targetWe: '',
+            isSetWk: false,
+            isSetWe: false,
+            prevDutyOffset: 0,
+            excuses: [],
+            preferred: []
+          });
+          added.push(normalized);
+        });
+
+        if (elStaffNameInput) elStaffNameInput.value = '';
+
+        if (!added.length) {
+          const msg = skipped.length === 1
+            ? `"${skipped[0]}" zaten listede mevcut. Çift kayıt önlendi.`
+            : `Yapıştırılan ${skipped.length} personel zaten listede mevcut. Çift kayıt önlendi.`;
+          showToast(msg, 'warning');
           return;
         }
-        state.staffList.push({
-          id: generateUniqueId('staff'),
-          name: normalized,
-          target: '',
-          isSet: false,
-          targetWk: '',
-          targetWe: '',
-          isSetWk: false,
-          isSetWe: false,
-          prevDutyOffset: 0,
-          excuses: [],
-          preferred: []
-        });
-        if (elStaffNameInput) elStaffNameInput.value = '';
+
         invalidateSchedule('Personel listesi değişti');
         renderStaffTable();
         updateStatistics();
-        showToast(`${normalized} listeye eklendi.`, 'success');
+
+        if (added.length === 1 && !skipped.length) {
+          showToast(`${added[0]} listeye eklendi.`, 'success');
+        } else if (!skipped.length) {
+          showToast(`${added.length} personel alt alta listeye eklendi.`, 'success');
+        } else {
+          showToast(`${added.length} yeni personel eklendi (${skipped.length} kişi zaten listede olduğu için atlandı).`, 'success');
+        }
       });
     }
 
