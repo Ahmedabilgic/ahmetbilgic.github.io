@@ -198,7 +198,362 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
     }
+
+    /* =========================================================================
+       KOYU MOD TEMASI (BÜTÜNLÜKLÜ GECE PALETİ — YAZDIRMADA RESMİ BEYAZ KAĞIT)
+       ========================================================================= */
+    html.dark-mode {
+      color-scheme: dark;
+    }
+    html.dark-mode body {
+      background-color: #0b1220 !important;
+      color: #e2e8f0 !important;
+    }
+
+    /* Kartlar ve Ana Yüzeyler */
+    html.dark-mode .bg-white,
+    html.dark-mode header,
+    html.dark-mode #excuseModal > div {
+      background-color: #111b2e !important;
+    }
+    html.dark-mode .bg-white\/70,
+    html.dark-mode .bg-white\/75 {
+      background-color: rgba(15, 23, 42, 0.72) !important;
+    }
+    html.dark-mode .bg-slate-50,
+    html.dark-mode .bg-slate-50\/50 {
+      background-color: #152136 !important;
+    }
+    html.dark-mode .bg-slate-100,
+    html.dark-mode .bg-gray-100 {
+      background-color: #1b2942 !important;
+    }
+    html.dark-mode .bg-slate-200 {
+      background-color: #273957 !important;
+    }
+    html.dark-mode .bg-slate-900 {
+      background-color: #0f766e !important;
+    }
+    html.dark-mode .bg-slate-900\/50 {
+      background-color: rgba(2, 6, 23, 0.75) !important;
+    }
+
+    /* Kurumsal Teal Başlıklar (Koyu Modda Göz Yormayan Derin Ton) */
+    html.dark-mode .bg-\[\#00897b\],
+    html.dark-mode .bg-\[\#00897b\]\/90 {
+      background-color: #0f766e !important;
+    }
+    html.dark-mode .bg-\[\#00796b\],
+    html.dark-mode .hover\:bg-\[\#00796b\]:hover {
+      background-color: #115e59 !important;
+    }
+
+    /* Semantik Renk Yüzeyleri (Teal / Emerald / Amber / Rose / Indigo / Violet) */
+    html.dark-mode .bg-gradient-to-br {
+      background-image: linear-gradient(to bottom right, rgba(13, 148, 136, 0.16), rgba(16, 185, 129, 0.12)) !important;
+    }
+    html.dark-mode .bg-teal-50,
+    html.dark-mode .bg-teal-50\/40,
+    html.dark-mode .bg-teal-50\/60 {
+      background-color: rgba(20, 184, 166, 0.13) !important;
+    }
+    html.dark-mode .bg-teal-100,
+    html.dark-mode .bg-teal-200\/70 {
+      background-color: rgba(20, 184, 166, 0.22) !important;
+    }
+    html.dark-mode .bg-emerald-50 {
+      background-color: rgba(16, 185, 129, 0.13) !important;
+    }
+    html.dark-mode .bg-emerald-100,
+    html.dark-mode .bg-emerald-200 {
+      background-color: rgba(16, 185, 129, 0.22) !important;
+    }
+    html.dark-mode .bg-amber-50,
+    html.dark-mode .bg-amber-50\/40,
+    html.dark-mode .bg-amber-50\/80,
+    html.dark-mode .bg-\[\#fff2cc\],
+    html.dark-mode .bg-\[\#fff2cc\]\/75 {
+      background-color: rgba(245, 158, 11, 0.15) !important;
+    }
+    html.dark-mode .bg-amber-100,
+    html.dark-mode .bg-amber-200,
+    html.dark-mode .bg-amber-200\/80 {
+      background-color: rgba(245, 158, 11, 0.24) !important;
+    }
+    html.dark-mode .bg-rose-50 {
+      background-color: rgba(244, 63, 94, 0.14) !important;
+    }
+    html.dark-mode .bg-rose-100,
+    html.dark-mode .bg-rose-200 {
+      background-color: rgba(244, 63, 94, 0.24) !important;
+    }
+    html.dark-mode .bg-indigo-50,
+    html.dark-mode .bg-indigo-50\/50 {
+      background-color: rgba(99, 102, 241, 0.15) !important;
+    }
+    html.dark-mode .bg-indigo-100 {
+      background-color: rgba(99, 102, 241, 0.25) !important;
+    }
+    html.dark-mode .bg-violet-50 {
+      background-color: rgba(139, 92, 246, 0.16) !important;
+    }
+    html.dark-mode .bg-violet-100 {
+      background-color: rgba(139, 92, 246, 0.26) !important;
+    }
+
+    /* Kenarlıklar ve Ayırıcılar */
+    html.dark-mode .border-slate-100,
+    html.dark-mode .border-slate-100\/80,
+    html.dark-mode .border-slate-200,
+    html.dark-mode .border-slate-200\/50,
+    html.dark-mode .border-gray-300,
+    html.dark-mode .border-slate-300 {
+      border-color: #24344d !important;
+    }
+    html.dark-mode .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #1f2e47 !important;
+    }
+    html.dark-mode .border-teal-200,
+    html.dark-mode .border-teal-200\/60 {
+      border-color: rgba(45, 212, 191, 0.32) !important;
+    }
+    html.dark-mode .border-emerald-200,
+    html.dark-mode .border-emerald-300,
+    html.dark-mode .border-emerald-400 {
+      border-color: rgba(52, 211, 153, 0.38) !important;
+    }
+    html.dark-mode .border-amber-200,
+    html.dark-mode .border-amber-300 {
+      border-color: rgba(251, 191, 36, 0.36) !important;
+    }
+    html.dark-mode .border-rose-200,
+    html.dark-mode .border-rose-300,
+    html.dark-mode .border-rose-400 {
+      border-color: rgba(251, 113, 133, 0.40) !important;
+    }
+    html.dark-mode .border-indigo-200 {
+      border-color: rgba(129, 140, 248, 0.38) !important;
+    }
+    html.dark-mode .border-violet-200 {
+      border-color: rgba(167, 139, 250, 0.38) !important;
+    }
+
+    /* Metin Kontrastları */
+    html.dark-mode .text-slate-900,
+    html.dark-mode .text-slate-800,
+    html.dark-mode .text-black {
+      color: #f1f5f9 !important;
+    }
+    html.dark-mode .text-slate-700 {
+      color: #e2e8f0 !important;
+    }
+    html.dark-mode .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+    html.dark-mode .text-slate-500,
+    html.dark-mode .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+    html.dark-mode .text-teal-600,
+    html.dark-mode .text-teal-700,
+    html.dark-mode .text-teal-800,
+    html.dark-mode .text-teal-900,
+    html.dark-mode .text-teal-950 {
+      color: #5eead4 !important;
+    }
+    html.dark-mode .text-emerald-600,
+    html.dark-mode .text-emerald-700,
+    html.dark-mode .text-emerald-800,
+    html.dark-mode .text-emerald-900,
+    html.dark-mode .text-emerald-950 {
+      color: #6ee7b7 !important;
+    }
+    html.dark-mode .text-amber-600,
+    html.dark-mode .text-amber-700,
+    html.dark-mode .text-amber-800,
+    html.dark-mode .text-amber-800\/80,
+    html.dark-mode .text-amber-900,
+    html.dark-mode .text-amber-950 {
+      color: #fcd34d !important;
+    }
+    html.dark-mode .text-rose-600,
+    html.dark-mode .text-rose-700,
+    html.dark-mode .text-rose-800,
+    html.dark-mode .text-rose-900,
+    html.dark-mode .text-rose-950 {
+      color: #fda4af !important;
+    }
+    html.dark-mode .text-indigo-600,
+    html.dark-mode .text-indigo-700,
+    html.dark-mode .text-indigo-800 {
+      color: #a5b4fc !important;
+    }
+    html.dark-mode .text-violet-800 {
+      color: #c4b5fd !important;
+    }
+
+    /* Form Elemanları, Giriş Kutuları ve Seçiciler */
+    html.dark-mode .input-clean {
+      border-bottom-color: #334155 !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark-mode .input-clean:focus {
+      border-bottom-color: #2dd4bf !important;
+      box-shadow: 0 1px 0 0 #2dd4bf !important;
+    }
+    html.dark-mode input[type="text"],
+    html.dark-mode input[type="number"],
+    html.dark-mode input[type="date"],
+    html.dark-mode select {
+      color: #f1f5f9;
+    }
+    html.dark-mode input[type="number"]:not(.input-clean),
+    html.dark-mode select:not(.input-clean):not(.roster-cell-select) {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark-mode select.select-prev-duty.bg-amber-50 {
+      background-color: rgba(245, 158, 11, 0.2) !important;
+      border-color: rgba(251, 191, 36, 0.45) !important;
+      color: #fde68a !important;
+    }
+    html.dark-mode option {
+      background-color: #111b2e;
+      color: #f1f5f9;
+    }
+    html.dark-mode #addStaffForm {
+      background-color: #0f172a !important;
+      border: 1px solid rgba(45, 212, 191, 0.28);
+    }
+    html.dark-mode #staffNameInput {
+      background-color: transparent !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark-mode #staffNameInput::placeholder {
+      color: #64748b !important;
+    }
+    html.dark-mode #addStaffForm .text-\[\#00897b\] {
+      color: #2dd4bf !important;
+    }
+
+    /* Hover Etkileşimleri (Parlama Yapmayan Koyu Geçişler) */
+    html.dark-mode tr.hover\:bg-slate-50:hover,
+    html.dark-mode .hover\:bg-slate-50:hover {
+      background-color: #19263d !important;
+    }
+    html.dark-mode .hover\:bg-slate-200:hover {
+      background-color: #273957 !important;
+    }
+    html.dark-mode .hover\:bg-teal-50:hover,
+    html.dark-mode .hover\:bg-teal-100:hover {
+      background-color: rgba(20, 184, 166, 0.25) !important;
+    }
+    html.dark-mode .hover\:bg-indigo-100:hover {
+      background-color: rgba(99, 102, 241, 0.28) !important;
+    }
+    html.dark-mode .hover\:bg-violet-100:hover {
+      background-color: rgba(139, 92, 246, 0.28) !important;
+    }
+    html.dark-mode .hover\:bg-amber-100:hover,
+    html.dark-mode .hover\:bg-amber-200:hover,
+    html.dark-mode .hover\:bg-\[\#fff2cc\]:hover {
+      background-color: rgba(245, 158, 11, 0.26) !important;
+    }
+    html.dark-mode .hover\:bg-emerald-100:hover,
+    html.dark-mode .hover\:bg-emerald-200:hover {
+      background-color: rgba(16, 185, 129, 0.26) !important;
+    }
+
+    /* Aylık Nöbet Çizelgesi (Koyu Modda Bütünlüklü Tablo) */
+    html.dark-mode #scheduleTableView,
+    html.dark-mode #scheduleTableView .border-black,
+    html.dark-mode #rosterTable th,
+    html.dark-mode #rosterTable td {
+      border-color: #334155 !important;
+    }
+    html.dark-mode #rosterTableBody tr[style*="ffffff"],
+    html.dark-mode #rosterTableBody tr[style*="255, 255, 255"] {
+      background-color: #111b2e !important;
+      border-bottom-color: #334155 !important;
+    }
+    html.dark-mode #rosterTableBody tr[style*="fff2cc"],
+    html.dark-mode #rosterTableBody tr[style*="255, 242, 204"] {
+      background-color: #29200f !important;
+      border-bottom-color: #475569 !important;
+    }
+    html.dark-mode #rosterTableBody td[rowspan] {
+      background-color: #0e1728 !important;
+    }
+    html.dark-mode .roster-cell-select {
+      color: #f8fafc !important;
+    }
+    html.dark-mode .roster-cell-select:hover {
+      background-color: rgba(20, 184, 166, 0.18) !important;
+      border-color: #2dd4bf !important;
+      box-shadow: 0 0 0 1px #2dd4bf !important;
+    }
+    html.dark-mode .roster-cell-select:focus {
+      background-color: #0f172a !important;
+      border-color: #2dd4bf !important;
+      box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.35) !important;
+    }
+    html.dark-mode .roster-cell-select.\!bg-rose-100 {
+      background-color: rgba(244, 63, 94, 0.28) !important;
+      color: #fecdd3 !important;
+      border-color: #fb7185 !important;
+    }
+
+    /* Koyu Mod Scrollbar & Offline Fallback */
+    html.dark-mode ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    html.dark-mode ::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
+    html.dark-mode ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    html.dark-mode body.offline-fallback button {
+      background: #1b2942;
+      color: #f1f5f9;
+      border-color: #334155;
+    }
+
+    /* Yazdırma / PDF Her Zaman Resmi Beyaz Kağıt Kalır */
+    @media print {
+      html.dark-mode,
+      html.dark-mode body {
+        color-scheme: light !important;
+        background-color: #ffffff !important;
+        color: #000000 !important;
+      }
+      html.dark-mode .bg-white,
+      html.dark-mode #scheduleTableView,
+      html.dark-mode #rosterTableBody tr[style*="ffffff"],
+      html.dark-mode #rosterTableBody tr[style*="255, 255, 255"],
+      html.dark-mode #rosterTableBody td[rowspan] {
+        background-color: #ffffff !important;
+      }
+      html.dark-mode #rosterTableBody tr[style*="fff2cc"],
+      html.dark-mode #rosterTableBody tr[style*="255, 242, 204"] {
+        background-color: #fff2cc !important;
+      }
+      html.dark-mode #scheduleTableView *,
+      html.dark-mode .print-only,
+      html.dark-mode .print-only * {
+        color: #000000 !important;
+        border-color: #000000 !important;
+      }
+    }
   </style>
+  <script>
+    try {
+      if (localStorage.getItem('nobetPlanlamaPro_theme') === 'dark') {
+        document.documentElement.classList.add('dark-mode');
+      }
+    } catch (_) {}
+  </script>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen font-sans antialiased">
 
@@ -220,6 +575,7 @@
           v3.1 Sıfır Hata &amp; Kesinlik Motoru (Çevrimdışı Hazır)
         </span>
         <span class="hidden lg:inline text-[10px] text-slate-400">Otomatik kayıt: bu tarayıcı (yerel)</span>
+        <button type="button" id="btnToggleTheme" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition" title="Açık / Koyu tema arasında geçiş yap">🌙 Koyu Mod</button>
         <button type="button" id="btnBackupExport" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200">Yedek İndir</button>
         <button type="button" id="btnBackupImport" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200">Yedek Yükle</button>
         <input type="file" id="backupFileInput" accept=".json,application/json" class="hidden">
@@ -4901,9 +5257,39 @@
       });
     }
 
+    // --- AÇIK / KOYU TEMA YÖNETİCİSİ (BAĞIMSIZ YEREL TERCİH) ---
+    function initThemeToggle() {
+      const THEME_KEY = 'nobetPlanlamaPro_theme';
+      const btn = document.getElementById('btnToggleTheme');
+      const root = document.documentElement;
+      if (!btn || !root?.classList) return;
+
+      function syncButton(isDark) {
+        btn.textContent = isDark ? '☀️ Açık Mod' : '🌙 Koyu Mod';
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      }
+
+      let isDark = root.classList.contains('dark-mode');
+      try {
+        isDark = localStorage.getItem(THEME_KEY) === 'dark';
+      } catch (_) {}
+      root.classList.toggle('dark-mode', isDark);
+      syncButton(isDark);
+
+      btn.addEventListener('click', () => {
+        const nextDark = !root.classList.contains('dark-mode');
+        root.classList.toggle('dark-mode', nextDark);
+        syncButton(nextDark);
+        try {
+          localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light');
+        } catch (_) {}
+      });
+    }
+
     window.addEventListener('beforeunload', saveAppState);
 
     window.addEventListener('DOMContentLoaded', () => {
+      initThemeToggle();
       syncOfflineFallbackStyle();
       initDefaultDates();
       const restored = restoreAppState();
