@@ -4,84 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nöbet Listesi Hazırlama Sistemi Pro v3.1 (Sıfır Hata &amp; Kesinlik Motoru)</title>
-  <!-- Tailwind CSS (Çevrimiçi ek stil; çevrimdışı modda yerleşik yedek CSS otomatik devrededir) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Font: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <script>
-    if (typeof tailwind !== 'undefined') {
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-            },
-            colors: {
-              tealHeader: '#00897b',
-              tealHeaderDark: '#00796b',
-              tealLight: '#e0f2f1'
-            }
-          }
-        }
-      };
-    }
-  </script>
+  <!-- %100 Çevrimdışı Yerleşik Tailwind CSS (Harici CDN / İnternet Gerektirmez) -->
+  <style id="embedded-tailwind-css">
+*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.inset-0{inset:0px}.right-5{right:1.25rem}.top-5{top:1.25rem}.z-50{z-index:50}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:0.25rem}.ml-2{margin-left:0.5rem}.ml-auto{margin-left:auto}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-12{margin-top:3rem}.mt-2\.5{margin-top:0.625rem}.mt-3{margin-top:0.75rem}.mt-8{margin-top:2rem}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-12{height:3rem}.h-2{height:0.5rem}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.max-h-\[72vh\]{max-height:72vh}.min-h-\[24px\]{min-height:24px}.min-h-\[54px\]{min-height:54px}.min-h-screen{min-height:100vh}.w-1\.5{width:0.375rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:0.5rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.w-32{width:8rem}.w-4{width:1rem}.w-40{width:10rem}.w-5{width:1.25rem}.w-52{width:13rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-9{width:2.25rem}.w-full{width:100%}.w-px{width:1px}.min-w-0{min-width:0px}.min-w-\[110px\]{min-width:110px}.min-w-\[130px\]{min-width:130px}.min-w-\[160px\]{min-width:160px}.min-w-\[170px\]{min-width:170px}.min-w-\[190px\]{min-width:190px}.min-w-\[200px\]{min-width:200px}.min-w-\[44px\]{min-width:44px}.max-w-6xl{max-width:72rem}.max-w-\[140px\]{max-width:140px}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.translate-y-2{--tw-translate-y:0.5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-45{--tw-rotate:45deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-default{cursor:default}.cursor-not-allowed{cursor:not-allowed}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-7{grid-template-columns:repeat(7, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-x-6{column-gap:1.5rem}.gap-y-2{row-gap:0.5rem}.space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-3 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.75rem * var(--tw-space-x-reverse));margin-left:calc(0.75rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-black > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(0 0 0 / var(--tw-divide-opacity, 1))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-sm{border-radius:0.125rem}.rounded-xl{border-radius:0.75rem}.rounded-b-xl{border-bottom-right-radius:0.75rem;border-bottom-left-radius:0.75rem}.rounded-t-xl{border-top-left-radius:0.75rem;border-top-right-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-0{border-bottom-width:0px}.border-b-2{border-bottom-width:2px}.border-r{border-right-width:1px}.border-r-2{border-right-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#00796b\]{--tw-border-opacity:1;border-color:rgb(0 121 107 / var(--tw-border-opacity, 1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.border-black{--tw-border-opacity:1;border-color:rgb(0 0 0 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183 / var(--tw-border-opacity, 1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153 / var(--tw-border-opacity, 1))}.border-gray-300{--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175 / var(--tw-border-opacity, 1))}.border-rose-400{--tw-border-opacity:1;border-color:rgb(251 113 133 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-100\/80{border-color:rgb(241 245 249 / 0.8)}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/50{border-color:rgb(226 232 240 / 0.5)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-teal-200{--tw-border-opacity:1;border-color:rgb(153 246 228 / var(--tw-border-opacity, 1))}.border-teal-200\/60{border-color:rgb(153 246 228 / 0.6)}.border-transparent{border-color:transparent}.border-violet-200{--tw-border-opacity:1;border-color:rgb(221 214 254 / var(--tw-border-opacity, 1))}.bg-\[\#00897b\]{--tw-bg-opacity:1;background-color:rgb(0 137 123 / var(--tw-bg-opacity, 1))}.bg-\[\#00897b\]\/90{background-color:rgb(0 137 123 / 0.9)}.bg-\[\#fff2cc\]\/75{background-color:rgb(255 242 204 / 0.75)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-200{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.bg-amber-200\/80{background-color:rgb(253 230 138 / 0.8)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-50\/40{background-color:rgb(255 251 235 / 0.4)}.bg-amber-50\/70{background-color:rgb(255 251 235 / 0.7)}.bg-amber-50\/80{background-color:rgb(255 251 235 / 0.8)}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-200{--tw-bg-opacity:1;background-color:rgb(167 243 208 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50\/50{background-color:rgb(238 242 255 / 0.5)}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-rose-200{--tw-bg-opacity:1;background-color:rgb(254 205 211 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-50\/50{background-color:rgb(248 250 252 / 0.5)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-teal-100{--tw-bg-opacity:1;background-color:rgb(204 251 241 / var(--tw-bg-opacity, 1))}.bg-teal-200\/70{background-color:rgb(153 246 228 / 0.7)}.bg-teal-50{--tw-bg-opacity:1;background-color:rgb(240 253 250 / var(--tw-bg-opacity, 1))}.bg-teal-50\/40{background-color:rgb(240 253 250 / 0.4)}.bg-teal-50\/60{background-color:rgb(240 253 250 / 0.6)}.bg-teal-600{--tw-bg-opacity:1;background-color:rgb(13 148 136 / var(--tw-bg-opacity, 1))}.bg-transparent{background-color:transparent}.bg-violet-50{--tw-bg-opacity:1;background-color:rgb(245 243 255 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/70{background-color:rgb(255 255 255 / 0.7)}.bg-white\/75{background-color:rgb(255 255 255 / 0.75)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-teal-50{--tw-gradient-from:#f0fdfa var(--tw-gradient-from-position);--tw-gradient-to:rgb(240 253 250 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-emerald-50\/70{--tw-gradient-to:rgb(236 253 245 / 0.7) var(--tw-gradient-to-position)}.fill-current{fill:currentColor}.p-0\.5{padding:0.125rem}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:0.25rem}.pb-2{padding-bottom:0.5rem}.pb-4{padding-bottom:1rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-middle{vertical-align:middle}.font-sans{font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif}.text-\[10px\]{font-size:10px}.text-\[11\.5px\]{font-size:11.5px}.text-\[11px\]{font-size:11px}.text-\[8px\]{font-size:8px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.normal-case{text-transform:none}.italic{font-style:italic}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-\[\#00897b\]{--tw-text-opacity:1;color:rgb(0 137 123 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-800\/80{color:rgb(146 64 14 / 0.8)}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.text-rose-950{--tw-text-opacity:1;color:rgb(76 5 25 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-teal-100{--tw-text-opacity:1;color:rgb(204 251 241 / var(--tw-text-opacity, 1))}.text-teal-200{--tw-text-opacity:1;color:rgb(153 246 228 / var(--tw-text-opacity, 1))}.text-teal-600{--tw-text-opacity:1;color:rgb(13 148 136 / var(--tw-text-opacity, 1))}.text-teal-700{--tw-text-opacity:1;color:rgb(15 118 110 / var(--tw-text-opacity, 1))}.text-teal-800{--tw-text-opacity:1;color:rgb(17 94 89 / var(--tw-text-opacity, 1))}.text-teal-900{--tw-text-opacity:1;color:rgb(19 78 74 / var(--tw-text-opacity, 1))}.text-teal-950{--tw-text-opacity:1;color:rgb(4 47 46 / var(--tw-text-opacity, 1))}.text-violet-800{--tw-text-opacity:1;color:rgb(91 33 182 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-slate-400::placeholder{--tw-placeholder-opacity:1;color:rgb(148 163 184 / var(--tw-placeholder-opacity, 1))}.opacity-0{opacity:0}.opacity-60{opacity:0.6}.opacity-65{opacity:0.65}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-emerald-400{--tw-ring-opacity:1;--tw-ring-color:rgb(52 211 153 / var(--tw-ring-opacity, 1))}.ring-rose-400{--tw-ring-opacity:1;--tw-ring-color:rgb(251 113 133 / var(--tw-ring-opacity, 1))}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-150{transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:border-amber-400:hover{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.hover\:border-rose-200:hover{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.hover\:border-slate-300:hover{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.hover\:bg-\[\#00796b\]:hover{--tw-bg-opacity:1;background-color:rgb(0 121 107 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#fff2cc\]:hover{--tw-bg-opacity:1;background-color:rgb(255 242 204 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-50\/60:hover{background-color:rgb(255 251 235 / 0.6)}.hover\:bg-emerald-200:hover{--tw-bg-opacity:1;background-color:rgb(167 243 208 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-300:hover{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-teal-100:hover{--tw-bg-opacity:1;background-color:rgb(204 251 241 / var(--tw-bg-opacity, 1))}.hover\:bg-teal-50:hover{--tw-bg-opacity:1;background-color:rgb(240 253 250 / var(--tw-bg-opacity, 1))}.hover\:bg-violet-100:hover{--tw-bg-opacity:1;background-color:rgb(237 233 254 / var(--tw-bg-opacity, 1))}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.hover\:text-rose-700:hover{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.hover\:text-rose-800:hover{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.hover\:text-teal-700:hover{--tw-text-opacity:1;color:rgb(15 118 110 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-amber-500:focus{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.focus\:border-teal-500:focus{--tw-border-opacity:1;border-color:rgb(20 184 166 / var(--tw-border-opacity, 1))}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-amber-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(245 158 11 / var(--tw-ring-opacity, 1))}.focus\:ring-indigo-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(99 102 241 / var(--tw-ring-opacity, 1))}.focus\:ring-teal-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(20 184 166 / var(--tw-ring-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:cursor-wait:disabled{cursor:wait}.disabled\:opacity-40:disabled{opacity:0.4}.disabled\:opacity-60:disabled{opacity:0.6}@media (min-width: 640px){.sm\:col-span-1{grid-column:span 1 / span 1}.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:inline{display:inline}.sm\:hidden{display:none}.sm\:w-56{width:14rem}.sm\:max-w-\[180px\]{max-width:180px}.sm\:max-w-xl{max-width:36rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-nowrap{flex-wrap:nowrap}.sm\:items-start{align-items:flex-start}.sm\:justify-start{justify-content:flex-start}.sm\:gap-1\.5{gap:0.375rem}.sm\:p-1\.5{padding:0.375rem}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:text-\[13px\]{font-size:13px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-6{top:1.5rem}.lg\:col-span-12{grid-column:span 12 / span 12}.lg\:col-span-2{grid-column:span 2 / span 2}.lg\:col-span-4{grid-column:span 4 / span 4}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-8{grid-column:span 8 / span 8}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:flex-nowrap{flex-wrap:nowrap}.lg\:items-center{align-items:center}.lg\:p-8{padding:2rem}}
+  </style>
 
   <style>
-    /* Çevrimdışı (İnternetsiz Hastane Ağı) Temel Yedek Stiller */
-    body.offline-fallback {
-      margin: 0;
-      padding: 16px;
-      background: #f8fafc;
-      color: #1e293b;
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-      font-size: 14px;
-      line-height: 1.45;
-    }
-    body.offline-fallback .hidden { display: none !important; }
-    body.offline-fallback .max-w-6xl { max-width: 1180px; margin: 0 auto; }
-    body.offline-fallback header,
-    body.offline-fallback .bg-white { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; }
-    body.offline-fallback .grid { display: grid; gap: 14px; }
-    body.offline-fallback .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-    body.offline-fallback .lg\:col-span-8 { grid-column: span 8 / span 8; }
-    body.offline-fallback .lg\:col-span-4 { grid-column: span 4 / span 4; }
-    body.offline-fallback .lg\:col-span-5 { grid-column: span 5 / span 5; }
-    body.offline-fallback .lg\:col-span-3 { grid-column: span 3 / span 3; }
-    body.offline-fallback .lg\:col-span-2 { grid-column: span 2 / span 2; }
-    body.offline-fallback .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    body.offline-fallback .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    body.offline-fallback .grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-    body.offline-fallback .flex { display: flex; }
-    body.offline-fallback .flex-col { flex-direction: column; }
-    body.offline-fallback .flex-wrap { flex-wrap: wrap; }
-    body.offline-fallback .items-center { align-items: center; }
-    body.offline-fallback .justify-between { justify-content: space-between; }
-    body.offline-fallback .justify-center { justify-content: center; }
-    body.offline-fallback .gap-2 { gap: 8px; }
-    body.offline-fallback .gap-4 { gap: 16px; }
-    body.offline-fallback .gap-6 { gap: 20px; }
-    body.offline-fallback .p-6 { padding: 20px; }
-    body.offline-fallback .p-5 { padding: 16px; }
-    body.offline-fallback .p-4 { padding: 14px; }
-    body.offline-fallback .px-4 { padding-left: 14px; padding-right: 14px; }
-    body.offline-fallback .py-3 { padding-top: 10px; padding-bottom: 10px; }
-    body.offline-fallback .mb-6 { margin-bottom: 20px; }
-    body.offline-fallback .mb-4 { margin-bottom: 14px; }
-    body.offline-fallback table { width: 100%; border-collapse: collapse; }
-    body.offline-fallback th, body.offline-fallback td { border: 1px solid #e2e8f0; padding: 8px; }
-    body.offline-fallback button { cursor: pointer; padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f1f5f9; color: #0f172a; font-weight: 600; }
-    body.offline-fallback #btnGenerateSchedule,
-    body.offline-fallback #btnAddPairRule,
-    body.offline-fallback #saveExcusesBtn,
-    body.offline-fallback #btnPrintSchedule { background: #00897b; color: #fff; border-color: #00796b; }
-    body.offline-fallback #excuseModal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
-    body.offline-fallback #excuseModal > div { background: #fff; max-width: 620px; width: 100%; border-radius: 12px; overflow: hidden; }
-    body.offline-fallback #toast-container { position: fixed; top: 16px; right: 16px; z-index: 60; display: flex; flex-direction: column; gap: 8px; }
-
     /* Özel Yazdırma (Print) Stilleri */
     @page {
       size: A4 portrait;
@@ -182,6 +110,41 @@
       outline: none;
       box-shadow: 0 0 0 2px rgba(0, 137, 123, 0.3);
     }
+    .roster-swap-btn {
+      display: block;
+      width: 100%;
+      padding: 6px 4px;
+      font-weight: 800;
+      font-size: 13px;
+      color: #000000;
+      background: transparent;
+      border: 1.5px dashed rgba(0, 137, 123, 0.45);
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .roster-swap-btn:hover {
+      background-color: rgba(20, 184, 166, 0.14);
+      border-color: #00897b;
+      border-style: solid;
+    }
+    .roster-swap-btn.swap-selected {
+      background-color: #fef08a !important;
+      border: 2px solid #d97706 !important;
+      color: #78350f !important;
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.35);
+    }
+    .roster-cell-select.spotlight-hit,
+    .roster-swap-btn.spotlight-hit {
+      background-color: #ccfbf1 !important;
+      color: #115e59 !important;
+      border: 2px solid #0d9488 !important;
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.25);
+    }
+    .roster-cell-select.spotlight-dim,
+    .roster-swap-btn.spotlight-dim {
+      opacity: 0.32;
+    }
 
     /* Özelleştirilmiş Scrollbar */
     ::-webkit-scrollbar {
@@ -213,7 +176,8 @@
     /* Kartlar ve Ana Yüzeyler */
     html.dark-mode .bg-white,
     html.dark-mode header,
-    html.dark-mode #excuseModal > div {
+    html.dark-mode #excuseModal > div,
+    html.dark-mode #customHolidayModal > div {
       background-color: #111b2e !important;
     }
     html.dark-mode .bg-white\/70,
@@ -464,6 +428,9 @@
     html.dark-mode .hover\:bg-emerald-200:hover {
       background-color: rgba(16, 185, 129, 0.26) !important;
     }
+    html.dark-mode .hover\:bg-rose-100:hover {
+      background-color: rgba(244, 63, 94, 0.26) !important;
+    }
 
     /* Aylık Nöbet Çizelgesi (Koyu Modda Bütünlüklü Tablo) */
     html.dark-mode #scheduleTableView,
@@ -498,10 +465,32 @@
       border-color: #2dd4bf !important;
       box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.35) !important;
     }
-    html.dark-mode .roster-cell-select.\!bg-rose-100 {
+    html.dark-mode .roster-cell-select.\!bg-rose-100,
+    html.dark-mode .roster-swap-btn.\!bg-rose-100 {
       background-color: rgba(244, 63, 94, 0.28) !important;
       color: #fecdd3 !important;
       border-color: #fb7185 !important;
+    }
+    html.dark-mode .roster-swap-btn {
+      color: #f8fafc !important;
+      border-color: rgba(45, 212, 191, 0.45) !important;
+    }
+    html.dark-mode .roster-swap-btn:hover {
+      background-color: rgba(20, 184, 166, 0.22) !important;
+      border-color: #2dd4bf !important;
+    }
+    html.dark-mode .roster-swap-btn.swap-selected {
+      background-color: rgba(245, 158, 11, 0.32) !important;
+      border-color: #fbbf24 !important;
+      color: #fef3c7 !important;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.4) !important;
+    }
+    html.dark-mode .roster-cell-select.spotlight-hit,
+    html.dark-mode .roster-swap-btn.spotlight-hit {
+      background-color: rgba(20, 184, 166, 0.30) !important;
+      color: #99f6e4 !important;
+      border-color: #2dd4bf !important;
+      box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.35) !important;
     }
 
     /* Koyu Mod Scrollbar & Offline Fallback */
@@ -571,14 +560,23 @@
         <h1 class="text-lg font-bold text-slate-800 tracking-tight">Giriş ve Parametreler</h1>
       </div>
       <div class="flex flex-wrap items-center justify-end gap-2">
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
-          v3.1 Sıfır Hata &amp; Kesinlik Motoru (Çevrimdışı Hazır)
-        </span>
-        <span class="hidden lg:inline text-[10px] text-slate-400">Otomatik kayıt: bu tarayıcı (yerel)</span>
-        <button type="button" id="btnToggleTheme" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition" title="Açık / Koyu tema arasında geçiş yap">🌙 Koyu Mod</button>
-        <button type="button" id="btnBackupExport" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200">Yedek İndir</button>
-        <button type="button" id="btnBackupImport" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200">Yedek Yükle</button>
-        <input type="file" id="backupFileInput" accept=".json,application/json" class="hidden">
+        <button type="button" id="btnToggleTheme" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition whitespace-nowrap" title="Açık / Koyu tema arasında geçiş yap">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <span>Koyu Mod</span>
+        </button>
+        <button type="button" id="btnBackupExport" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition whitespace-nowrap" title="Tüm ayarları, personelleri ve varsa çizelgeyi gizli yedekle tek Excel (.xlsx) olarak indir">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/></svg>
+          <span>Excel Yedek İndir</span>
+        </button>
+        <button type="button" id="btnBackupImport" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition whitespace-nowrap" title="Daha önce indirilen Excel (.xlsx) dosyasından veya eski .json yedeğinden tüm verileri geri yükle">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M17 8l-5-5m0 0L7 8m5-5v12"/></svg>
+          <span>Excel / Yedek Yükle</span>
+        </button>
+        <button type="button" id="btnResetAll" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition whitespace-nowrap" title="Tüm personelleri, hedefleri, izinleri, talepleri, kuralları ve çizelgeyi silip tertemiz boş bir sayfa aç">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          <span>Temiz Sayfa</span>
+        </button>
+        <input type="file" id="backupFileInput" accept=".xlsx,.json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/json" class="hidden">
       </div>
     </header>
 
@@ -595,13 +593,13 @@
             <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
             </svg>
-            🗓️ Ay ve Yıl Seçimi
+            Ay ve Yıl Seçimi
           </button>
           <button type="button" id="btnModeDateRange" class="px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
             <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
             </svg>
-            📅 Özel Tarih Aralığı
+            Özel Tarih Aralığı
           </button>
         </div>
       </div>
@@ -694,6 +692,11 @@
             <input type="checkbox" id="deterministicMode" checked class="w-4 h-4 text-indigo-600 bg-gray-100 border-gray-300 rounded focus:ring-indigo-500 cursor-pointer">
             <span>Sabit Sonuç (Deterministik)</span>
           </label>
+          <button type="button" id="btnCustomHolidays" class="ml-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition whitespace-nowrap" title="İdari izin, arife veya özel tatil günlerini takvimden tek tıkla ekleyin">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <span>İdari İzin / Özel Gün</span>
+            <span id="customHolidaysBadge" class="hidden px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-200 text-amber-900">0</span>
+          </button>
         </div>
 
       </div>
@@ -832,7 +835,7 @@
         <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
           <div class="flex items-center justify-between mb-2.5">
             <div class="flex items-center gap-2">
-              <span class="text-base select-none">🤝</span>
+              <svg class="w-4 h-4 text-teal-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
               <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">Birlikte / Ayrı Nöbet Kuralları</h3>
               <span id="pairRulesCountBadge" class="text-[11px] bg-slate-100 text-slate-600 font-bold px-2 py-0.5 rounded-full">0 Kural</span>
             </div>
@@ -849,8 +852,8 @@
             </select>
 
             <select id="selectPairType" class="bg-white border border-slate-200 rounded-md px-2.5 py-1.5 font-bold text-slate-700 outline-none focus:border-teal-500 min-w-[170px]">
-              <option value="separate">🚫 Asla Birlikte Tutmasın</option>
-              <option value="together">🤝 Hep Birlikte Tutsun</option>
+              <option value="separate">Asla Birlikte Tutmasın</option>
+              <option value="together">Hep Birlikte Tutsun</option>
             </select>
 
             <select id="selectPairP2" class="bg-white border border-slate-200 rounded-md px-2.5 py-1.5 font-semibold text-slate-700 outline-none focus:border-teal-500 flex-1 min-w-[130px]">
@@ -968,16 +971,26 @@
                 </button>
               </div>
 
-              <button 
-                type="button" 
-                id="btnGenerateSchedule" 
-                class="w-full bg-[#00897b] hover:bg-[#00796b] text-white font-bold py-2.5 px-4 rounded-lg text-sm shadow-md transition flex items-center justify-center gap-2 transform active:scale-95"
-              >
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
-                </svg>
-                Nöbet Listesini Oluştur
-              </button>
+              <div class="flex items-center gap-2">
+                <button 
+                  type="button" 
+                  id="btnGenerateSchedule" 
+                  class="flex-1 bg-[#00897b] hover:bg-[#00796b] text-white font-bold py-2.5 px-4 rounded-lg text-sm shadow-md transition flex items-center justify-center gap-2 transform active:scale-95 disabled:opacity-60 disabled:cursor-wait"
+                >
+                  <svg id="iconGenerateSchedule" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                  </svg>
+                  <span id="labelGenerateSchedule">Nöbet Listesini Oluştur</span>
+                </button>
+                <button
+                  type="button"
+                  id="btnCancelSolve"
+                  class="hidden px-3 py-2.5 rounded-lg text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition whitespace-nowrap"
+                  title="Arka planda çalışan nöbet çözücüyü iptal et"
+                >
+                  İptal
+                </button>
+              </div>
             </div>
 
           </div>
@@ -991,18 +1004,18 @@
     <section id="resultsSection" class="hidden transition-all duration-300">
       
       <!-- Başlık ve Kontrol Araç Çubuğu -->
-      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm no-print">
-        <div>
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 mb-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm no-print">
+        <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <span class="bg-[#00897b] text-white font-bold text-xs w-6 h-6 flex items-center justify-center rounded">✓</span>
-            <h2 class="text-lg font-bold text-slate-800">Aylık Nöbet Çizelgesi</h2>
+            <span class="bg-[#00897b] text-white font-bold text-xs w-6 h-6 flex items-center justify-center rounded shrink-0">✓</span>
+            <h2 class="text-lg font-bold text-slate-800 whitespace-nowrap">Aylık Nöbet Çizelgesi</h2>
           </div>
-          <p id="scheduleSubhead" class="text-xs text-slate-500 mt-0.5">Dönem: 01.11.2026 - 30.11.2026</p>
+          <p id="scheduleSubhead" class="text-xs text-slate-500 mt-0.5 whitespace-nowrap">Dönem: 01.11.2026 - 30.11.2026</p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2 no-print">
+        <div class="flex flex-wrap lg:flex-nowrap items-center gap-2 shrink-0 no-print">
           <!-- Sekme Değiştirici -->
-          <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50">
+          <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50 whitespace-nowrap">
             <button id="tabScheduleView" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-white shadow-xs text-slate-800">
               Günlük Tablo
             </button>
@@ -1012,43 +1025,23 @@
           </div>
 
           <!-- Farklı Alternatif Üret Butonu -->
-          <button id="btnAlternativeSchedule" type="button" class="inline-flex items-center gap-1.5 bg-violet-50 hover:bg-violet-100 text-violet-800 border border-violet-200 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs" title="Aynı kurallar ve hedeflerle farklı bir geçerli çizelge varyasyonu üretir">
-            🔀 Alternatif Üret
-          </button>
-
-          <!-- Alanları (A-B-C) Eşitle Butonu -->
-          <button id="btnBalanceWorkstations" class="inline-flex items-center gap-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs" title="Günleri değiştirmeden A, B, C çalışma alanlarını herkese en eşit şekilde dağıtır">
-            <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
-            </svg>
-            🎯 Alanları (A-B-C) Eşitle
+          <button id="btnAlternativeSchedule" type="button" class="inline-flex items-center gap-1.5 bg-violet-50 hover:bg-violet-100 text-violet-800 border border-violet-200 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs whitespace-nowrap disabled:opacity-60" title="Aynı kurallar ve hedeflerle farklı bir geçerli çizelge varyasyonu üretir">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Alternatif Üret
           </button>
 
           <!-- Sonraki Aya Devret Butonu -->
-          <button id="btnCarryoverNextMonth" type="button" class="inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs" title="Ayın son günlerinde nöbet tutanları otomatik devir kaydederek bir sonraki aya geçer">
-            ⏭️ Sonraki Aya Devret
+          <button id="btnCarryoverNextMonth" type="button" class="inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs whitespace-nowrap" title="Ayın son günlerinde nöbet tutanları otomatik devir ve özel gün adalet hafızasını kaydederek bir sonraki aya geçer">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
+            Sonraki Aya Devret
           </button>
 
-          <!-- Dışa Aktarma Butonları: Normal Liste & Puantaj Cetveli -->
-          <button id="btnExportNormalExcel" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-teal-50 hover:text-teal-800 hover:border-teal-200 border border-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-semibold transition shadow-xs" title="Tarih sırasına göre günlük nöbetçiler ve icmal listesi (Çevrimdışı .xlsx)">
-            <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
-              <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/>
-            </svg>
-            📋 Normal Liste (Excel)
-          </button>
-
-          <button id="btnExportPuantajExcel" class="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs" title="Ayın tüm günlerini 1-31 matris şeklinde gösteren resmi kurum puantaj formatı (Çevrimdışı .xlsx)">
-            <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <!-- Tek Birleştirilmiş Excel İndir: Nöbet Listesi + Puantaj + Personel Raporu + Gizli Yedek -->
+          <button id="btnExportUnifiedExcel" type="button" class="inline-flex items-center gap-1.5 bg-[#00897b] hover:bg-[#00796b] text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-xs whitespace-nowrap" title="Nöbet Listesi, Puantaj Cetveli, Personel Raporu ve geri yüklenebilir gizli sistem yedeğini tek Excel (.xlsx) dosyasında indirir">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
             </svg>
-            📊 Puantaj Cetveli (Excel)
-          </button>
-
-          <button id="btnPrintSchedule" type="button" class="inline-flex items-center gap-1.5 bg-[#00897b] hover:bg-[#00796b] text-white px-3 py-1.5 rounded-lg text-xs font-medium transition shadow-xs">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
-            </svg>
-            Yazdır / PDF
+            Excel İndir
           </button>
         </div>
       </div>
@@ -1070,6 +1063,39 @@
 
       <!-- Görünüm 1: Günlük Takvim Çizelgesi (Resmi Kurum Formatı) -->
       <div id="scheduleTableView" class="bg-white border-2 border-black rounded-lg overflow-hidden shadow-sm mb-6">
+
+        <!-- Etkileşimli Düzenleme Şeridi: Kişi Vurgulama, Takas Modu, Geri Al / İleri Al -->
+        <div id="scheduleToolsBar" class="no-print bg-slate-50 border-b border-slate-200 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="selectSpotlightPerson" class="inline-flex items-center gap-1.5 font-semibold text-slate-600">
+              <svg class="w-3.5 h-3.5 text-teal-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              <span>Vurgula:</span>
+            </label>
+            <select id="selectSpotlightPerson" class="bg-white border border-slate-200 rounded-md px-2 py-1 text-xs font-semibold text-slate-700 outline-none focus:border-teal-500 min-w-[160px]">
+              <option value="">Tüm Personel</option>
+            </select>
+            <button type="button" id="btnClearSpotlight" class="hidden px-2 py-1 rounded-md bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold transition" title="Vurguyu kaldır">Temizle</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="swapModeHint" class="hidden text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">Takas için 2 hücreye sırayla tıklayın (Esc: Çıkış)</span>
+            <button type="button" id="btnToggleSwapMode" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md font-semibold bg-white hover:bg-teal-50 text-slate-700 border border-slate-200 transition whitespace-nowrap" title="İki nöbetçinin yerini tek tıkla takas et">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+              <span>Takas Modu</span>
+            </button>
+
+            <div class="inline-flex items-center rounded-md border border-slate-200 overflow-hidden bg-white">
+              <button type="button" id="btnUndoSchedule" disabled class="inline-flex items-center gap-1 px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition border-r border-slate-200" title="Son manuel değişikliği geri al (Ctrl+Z)">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a5 5 0 015 5v2M3 10l4-4m-4 4l4 4"/></svg>
+                <span>Geri Al</span>
+              </button>
+              <button type="button" id="btnRedoSchedule" disabled class="inline-flex items-center gap-1 px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition" title="Geri alınan değişikliği yinele (Ctrl+Y)">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 10H11a5 5 0 00-5 5v2m15-7l-4-4m4 4l-4 4"/></svg>
+                <span>İleri Al</span>
+              </button>
+            </div>
+          </div>
+        </div>
         
         <!-- Resmi T.C. Başlık Alanı (Fotoğraftaki Birebir Düzen) -->
         <div class="text-center py-4 px-3 border-b-2 border-black bg-white select-none">
@@ -1096,11 +1122,18 @@
         <div class="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-sm font-bold text-slate-800">Personel Nöbet Günleri ve Çalışma Alanı Özeti</h3>
-            <p class="text-xs text-slate-500">Her personelin nöbet tuttuğu günlerin sıralı listesi ve A-B-C masa dağılım özeti.</p>
+            <p class="text-xs text-slate-500">Her personelin nöbet tuttuğu günlerin sıralı listesi, A-B-C masa dağılımı ve aylar arası özel gün adalet özeti.</p>
           </div>
-          <button type="button" id="btnStatsBalanceWorkstations" class="px-2.5 py-1 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-md transition flex items-center gap-1 shadow-xs">
-            🎯 Masaları Otomatik Dengele
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btnClearFairnessHistory" class="hidden px-2.5 py-1 text-xs font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-md transition flex items-center gap-1 shadow-xs" title="Önceki aylardan biriken özel gün / bayram adalet sayacını sıfırla">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Adalet Geçmişini Sıfırla</span>
+            </button>
+            <button type="button" id="btnStatsBalanceWorkstations" class="px-2.5 py-1 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-md transition flex items-center gap-1 shadow-xs">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+              <span>Masaları Otomatik Dengele</span>
+            </button>
+          </div>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse" id="statsReportTable">
@@ -1207,17 +1240,62 @@
     </div>
   </div>
 
+  <!-- Özel / İdari Tatil Günü Seçim Modalı -->
+  <div id="customHolidayModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-white rounded-2xl max-w-lg sm:max-w-xl w-full overflow-hidden shadow-2xl border border-slate-100">
+      <div class="bg-[#00897b] text-white px-4 py-3 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-sm sm:text-base">İdari İzin / Özel Tatil Günleri</h3>
+          <p class="text-[11px] text-teal-100">Hafta içi günlere tıklayarak özel gün (sarı renk + özel gün kotası) olarak işaretleyin</p>
+        </div>
+        <button type="button" id="closeCustomHolidayModalBtn" class="text-teal-200 hover:text-white p-1 rounded">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-3.5 sm:p-4 max-h-[72vh] overflow-y-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs">
+          <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+            <label for="inputCustomHolidayLabel" class="font-semibold text-slate-600 whitespace-nowrap">Etiket:</label>
+            <input type="text" id="inputCustomHolidayLabel" value="İdari İzin" maxlength="40" placeholder="Örn: İdari İzin, Arife" class="input-clean text-xs font-semibold text-slate-800 w-full">
+          </div>
+          <button type="button" id="btnClearCustomHolidays" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded font-medium transition text-[11px] flex items-center gap-1">
+            <svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            Bu Ayı Temizle
+          </button>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1 mb-1 text-center text-[11px] font-bold select-none">
+          <div class="py-1 bg-slate-100 text-slate-700 rounded"><span class="hidden sm:inline">Pazartesi</span><span class="sm:hidden">Pzt</span></div>
+          <div class="py-1 bg-slate-100 text-slate-700 rounded"><span class="hidden sm:inline">Salı</span><span class="sm:hidden">Sal</span></div>
+          <div class="py-1 bg-slate-100 text-slate-700 rounded"><span class="hidden sm:inline">Çarşamba</span><span class="sm:hidden">Çar</span></div>
+          <div class="py-1 bg-slate-100 text-slate-700 rounded"><span class="hidden sm:inline">Perşembe</span><span class="sm:hidden">Per</span></div>
+          <div class="py-1 bg-slate-100 text-slate-700 rounded"><span class="hidden sm:inline">Cuma</span><span class="sm:hidden">Cum</span></div>
+          <div class="py-1 bg-amber-100 text-amber-900 border border-amber-300 rounded font-extrabold"><span class="hidden sm:inline">Cumartesi</span><span class="sm:hidden">Cmt</span></div>
+          <div class="py-1 bg-amber-100 text-amber-900 border border-amber-300 rounded font-extrabold"><span class="hidden sm:inline">Pazar</span><span class="sm:hidden">Paz</span></div>
+        </div>
+
+        <div id="customHolidayDaysGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5">
+          <!-- Dinamik Takvim Kutucukları -->
+        </div>
+      </div>
+
+      <div class="bg-slate-50 px-4 py-2.5 border-t border-slate-100 flex items-center justify-between">
+        <span id="customHolidaySelectedCount" class="text-xs text-slate-500 font-medium">0 özel / idari tatil seçili</span>
+        <button type="button" id="saveCustomHolidaysBtn" class="bg-[#00897b] hover:bg-[#00796b] text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition">
+          Kaydet ve Kapat
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Javascript Kod Bloğu -->
   <script>
     // =========================================================================
     // NÖBET LİSTESİ HAZIRLAMA SİSTEMİ PRO v3.1 — SIFIR HATA & KESİNLİK MOTORU
     // =========================================================================
-
-    // --- ÇEVRİMDIŞI CSS YEDEK KONTROLÜ ---
-    function syncOfflineFallbackStyle() {
-      const hasTailwind = typeof window.tailwind !== 'undefined';
-      document.body.classList.toggle('offline-fallback', !hasTailwind);
-    }
 
     // --- TÜRKİYE RESMİ TATİL VE DİNİ BAYRAM TAKVİMİ (2025-2030) ---
     // Sabit resmi tatiller tüm yıllar için otomatik, dini bayramlar Diyanet takviminden doğrulanmıştır.
@@ -1306,12 +1384,20 @@
       separateWeekend: false,
       countHolidaysAsWeekend: true,
       deterministicMode: true,
+      customHolidays: {},    // { 'YYYY-MM-DD': 'İdari İzin' }
+      fairnessHistory: {},   // { [staffId]: { special: number, holiday: number, months: number } }
       staffList: [],
       pairRules: [], // { id, p1, p2, type: 'separate' | 'together' }
       currentActiveModalStaffId: null,
       modalActiveMode: 'excuse', // 'excuse' | 'preferred'
       tempExcuses: new Set(),
       tempPreferred: new Set(),
+      tempCustomHolidays: {},
+      spotlightPersonId: '',
+      swapMode: false,
+      swapFirstCell: null,
+      undoStack: [],
+      redoStack: [],
       scheduleResult: null,
       generationCounter: 0
     };
@@ -1437,9 +1523,14 @@
         const iso = formatISODateUTC(cur);
         const dayIdx = cur.getUTCDay();
         const isWeekend = dayIdx === 0 || dayIdx === 6;
-        const holidayName = getTurkishHolidayName(iso);
+        const officialHolidayName = getTurkishHolidayName(iso);
+        const customHolidayName = state.customHolidays && typeof state.customHolidays[iso] === 'string'
+          ? state.customHolidays[iso]
+          : null;
+        const holidayName = officialHolidayName || customHolidayName;
         const isHoliday = Boolean(holidayName);
-        const isSpecialDay = isWeekend || (state.countHolidaysAsWeekend && isHoliday);
+        const isCustomHoliday = Boolean(!officialHolidayName && customHolidayName);
+        const isSpecialDay = isWeekend || isCustomHoliday || (state.countHolidaysAsWeekend && Boolean(officialHolidayName));
         dates.push({
           dateStr: iso,
           dayName: DAY_NAMES_TR[dayIdx],
@@ -1447,6 +1538,7 @@
           isWeekend,
           holidayName,
           isHoliday,
+          isCustomHoliday,
           isSpecialDay
         });
       }
@@ -1593,13 +1685,30 @@
     const elTabStatsView = document.getElementById('tabStatsView');
     const elScheduleSubhead = document.getElementById('scheduleSubhead');
     const elUnassignedAlert = document.getElementById('unassignedAlert');
-    const elBtnExportNormalExcel = document.getElementById('btnExportNormalExcel');
-    const elBtnExportPuantajExcel = document.getElementById('btnExportPuantajExcel');
-    const elBtnPrintSchedule = document.getElementById('btnPrintSchedule');
+    const elBtnExportUnifiedExcel = document.getElementById('btnExportUnifiedExcel');
     const elBtnAlternativeSchedule = document.getElementById('btnAlternativeSchedule');
-    const elBtnBalanceWorkstations = document.getElementById('btnBalanceWorkstations');
     const elBtnStatsBalanceWorkstations = document.getElementById('btnStatsBalanceWorkstations');
     const elBtnCarryoverNextMonth = document.getElementById('btnCarryoverNextMonth');
+    const elBtnCancelSolve = document.getElementById('btnCancelSolve');
+    const elLabelGenerateSchedule = document.getElementById('labelGenerateSchedule');
+
+    const elSelectSpotlightPerson = document.getElementById('selectSpotlightPerson');
+    const elBtnClearSpotlight = document.getElementById('btnClearSpotlight');
+    const elBtnToggleSwapMode = document.getElementById('btnToggleSwapMode');
+    const elSwapModeHint = document.getElementById('swapModeHint');
+    const elBtnUndoSchedule = document.getElementById('btnUndoSchedule');
+    const elBtnRedoSchedule = document.getElementById('btnRedoSchedule');
+    const elBtnClearFairnessHistory = document.getElementById('btnClearFairnessHistory');
+
+    const elBtnCustomHolidays = document.getElementById('btnCustomHolidays');
+    const elCustomHolidaysBadge = document.getElementById('customHolidaysBadge');
+    const elCustomHolidayModal = document.getElementById('customHolidayModal');
+    const elCloseCustomHolidayModalBtn = document.getElementById('closeCustomHolidayModalBtn');
+    const elInputCustomHolidayLabel = document.getElementById('inputCustomHolidayLabel');
+    const elBtnClearCustomHolidays = document.getElementById('btnClearCustomHolidays');
+    const elCustomHolidayDaysGrid = document.getElementById('customHolidayDaysGrid');
+    const elCustomHolidaySelectedCount = document.getElementById('customHolidaySelectedCount');
+    const elSaveCustomHolidaysBtn = document.getElementById('saveCustomHolidaysBtn');
 
     const elExcuseModal = document.getElementById('excuseModal');
     const elModalStaffName = document.getElementById('modalStaffName');
@@ -1615,9 +1724,10 @@
     const elBackupExport = document.getElementById('btnBackupExport');
     const elBackupImport = document.getElementById('btnBackupImport');
     const elBackupFileInput = document.getElementById('backupFileInput');
+    const elBtnResetAll = document.getElementById('btnResetAll');
     const elValidationPanel = document.getElementById('scheduleValidationPanel');
 
-    // --- YEREL KAYIT VE JSON YEDEKLEME ---
+    // --- YEREL KAYIT VE EXCEL YEDEKLEME ---
     const STORAGE_KEY = 'nobetPlanlamaPro_v2';
     let storageWarningShown = false;
     let saveDebounceTimer = null;
@@ -1625,6 +1735,11 @@
     function invalidateSchedule(reason = 'Ayarlar değişti') {
       const hadSchedule = !!state.scheduleResult;
       state.scheduleResult = null;
+      state.undoStack = [];
+      state.redoStack = [];
+      state.swapFirstCell = null;
+      if (state.swapMode) setSwapMode(false);
+      updateUndoRedoButtons();
       if (elResultsSection) elResultsSection.classList.add('hidden');
       if (elValidationPanel) elValidationPanel.classList.add('hidden');
       if (elUnassignedAlert) elUnassignedAlert.classList.add('hidden');
@@ -1634,7 +1749,7 @@
 
     function makeAppSnapshot() {
       return {
-        version: 5,
+        version: 6,
         dateMode: state.dateMode,
         selectedMonth: state.selectedMonth,
         selectedYear: state.selectedYear,
@@ -1646,6 +1761,8 @@
         separateWeekend: state.separateWeekend,
         countHolidaysAsWeekend: state.countHolidaysAsWeekend,
         deterministicMode: state.deterministicMode,
+        customHolidays: state.customHolidays || {},
+        fairnessHistory: state.fairnessHistory || {},
         staffList: state.staffList,
         pairRules: state.pairRules,
         hospitalName: document.getElementById('inputHospitalName')?.value || '',
@@ -1666,7 +1783,7 @@
         console.warn('Otomatik kayıt yapılamadı:', err);
         if (!storageWarningShown) {
           storageWarningShown = true;
-          showToast('Tarayıcı otomatik kaydı yapamadı. Verilerinizi kaybetmemek için JSON yedeği indirin.', 'warning');
+          showToast('Tarayıcı otomatik kaydı yapamadı. Verilerinizi kaybetmemek için Excel yedeği indirin.', 'warning');
         }
       }
     }
@@ -1757,8 +1874,39 @@
       state.separateWeekend = !!data.separateWeekend;
       state.countHolidaysAsWeekend = data.countHolidaysAsWeekend !== undefined ? !!data.countHolidaysAsWeekend : true;
       state.deterministicMode = data.deterministicMode !== undefined ? !!data.deterministicMode : true;
+
+      const restoredCustomHolidays = {};
+      if (data.customHolidays && typeof data.customHolidays === 'object' && !Array.isArray(data.customHolidays)) {
+        Object.entries(data.customHolidays).forEach(([iso, label]) => {
+          if (parseISODateStrict(iso)) {
+            const cleanLabel = String(label || 'İdari İzin').trim().slice(0, 40) || 'İdari İzin';
+            restoredCustomHolidays[iso] = cleanLabel;
+          }
+        });
+      }
+      state.customHolidays = restoredCustomHolidays;
+
+      const restoredFairness = {};
+      if (data.fairnessHistory && typeof data.fairnessHistory === 'object' && !Array.isArray(data.fairnessHistory)) {
+        Object.entries(data.fairnessHistory).forEach(([pid, rec]) => {
+          if (ids.has(String(pid)) && rec && typeof rec === 'object') {
+            restoredFairness[String(pid)] = {
+              special: Math.max(0, parseInt(rec.special, 10) || 0),
+              holiday: Math.max(0, parseInt(rec.holiday, 10) || 0),
+              months: Math.max(0, parseInt(rec.months, 10) || 0)
+            };
+          }
+        });
+      }
+      state.fairnessHistory = restoredFairness;
+
       state.staffList = staff;
       state.pairRules = restorePairRules ? rules : [];
+      state.undoStack = [];
+      state.redoStack = [];
+      state.swapFirstCell = null;
+      state.spotlightPersonId = '';
+      if (state.swapMode) setSwapMode(false);
 
       ensureYearOptionExists(state.selectedYear);
       if (elSelectMonth) elSelectMonth.value = String(state.selectedMonth);
@@ -1798,6 +1946,7 @@
               dayName: expectedDays[i].dayName,
               isWeekend: expectedDays[i].isWeekend,
               isHoliday: expectedDays[i].isHoliday,
+              isCustomHoliday: expectedDays[i].isCustomHoliday,
               holidayName: expectedDays[i].holidayName,
               isSpecialDay: expectedDays[i].isSpecialDay,
               slotsNeeded: state.peoplePerShift,
@@ -1818,7 +1967,9 @@
 
       renderStaffTable();
       renderPairRulesUI();
+      updateCustomHolidayBadge();
       updateStatistics();
+      updateUndoRedoButtons();
       if (state.scheduleResult) {
         renderScheduleOutput(false);
       } else {
@@ -1843,33 +1994,109 @@
     }
 
     function downloadBackup() {
-      const now = new Date();
-      const dateStamp = formatISODate(now);
-      const blob = new Blob([JSON.stringify(makeAppSnapshot(), null, 2)], { type: 'application/json;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `nobet-yedegi-${dateStamp}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast('Tam JSON yedeği indirildi.', 'success');
+      exportUnifiedExcel({ allowDraft: true });
     }
 
-    function uploadBackupFile(file) {
+    async function uploadBackupFile(file) {
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          restoreAppStateFromObject(JSON.parse(String(reader.result || '{}')), { restoreSchedule: true, restorePairRules: true });
-          showToast('Yedek başarıyla yüklendi.', 'success');
-        } catch (err) {
-          showToast(`Yedek yüklenemedi: ${err.message}`, 'error');
+      try {
+        const buffer = await file.arrayBuffer();
+        const bytes = new Uint8Array(buffer);
+        const isZip = bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4B && bytes[2] === 0x03 && bytes[3] === 0x04;
+        const lowerName = String(file.name || '').toLowerCase();
+
+        if (isZip || lowerName.endsWith('.xlsx')) {
+          const snapshot = await XLSX_ENGINE.extractBackupFromXlsxBytes(buffer);
+          restoreAppStateFromObject(snapshot, { restoreSchedule: true, restorePairRules: true });
+          showToast('Excel dosyasındaki gizli yedek başarıyla yüklendi.', 'success');
+          return;
         }
-      };
-      reader.onerror = () => showToast('Yedek dosyası okunamadı.', 'error');
-      reader.readAsText(file, 'utf-8');
+
+        const text = new TextDecoder('utf-8').decode(bytes);
+        restoreAppStateFromObject(JSON.parse(text || '{}'), { restoreSchedule: true, restorePairRules: true });
+        showToast('JSON yedeği başarıyla yüklendi.', 'success');
+      } catch (err) {
+        console.error('Yedek yükleme hatası:', err);
+        showToast(`Yedek yüklenemedi: ${err.message}`, 'error');
+      }
+    }
+
+    function resetToCleanPage() {
+      const confirmed = window.confirm(
+        'Tüm personel listesi, nöbet hedefleri, izinler, talepler, özel tatiller, adalet geçmişi, birlikte/ayrı kuralları, kurum/birim adları ve oluşturulan çizelge silinip tertemiz boş bir sayfa açılacak.\n\nDevam edilsin mi?'
+      );
+      if (!confirmed) return;
+
+      cancelActiveSolver(false);
+      if (saveDebounceTimer) {
+        clearTimeout(saveDebounceTimer);
+        saveDebounceTimer = null;
+      }
+
+      const now = new Date();
+      let nextMonth = now.getMonth() + 1;
+      let nextYear = now.getFullYear();
+      if (nextMonth > 11) {
+        nextMonth = 0;
+        nextYear += 1;
+      }
+
+      state.dateMode = 'monthYear';
+      state.selectedYear = nextYear;
+      state.selectedMonth = nextMonth;
+      state.peoplePerShift = 3;
+      state.maxGapDays = 4;
+      state.restDays = 1;
+      state.separateWeekend = false;
+      state.countHolidaysAsWeekend = true;
+      state.deterministicMode = true;
+      state.customHolidays = {};
+      state.fairnessHistory = {};
+      state.staffList = [];
+      state.pairRules = [];
+      state.scheduleResult = null;
+      state.generationCounter = 0;
+      state.currentActiveModalStaffId = null;
+      state.tempExcuses.clear();
+      state.tempPreferred.clear();
+      state.tempCustomHolidays = {};
+      state.spotlightPersonId = '';
+      state.swapFirstCell = null;
+      state.undoStack = [];
+      state.redoStack = [];
+      if (state.swapMode) setSwapMode(false);
+
+      ensureYearOptionExists(state.selectedYear);
+      if (elSelectMonth) elSelectMonth.value = String(state.selectedMonth);
+      if (elSelectYear) elSelectYear.value = String(state.selectedYear);
+      if (elPeoplePerShift) elPeoplePerShift.value = String(state.peoplePerShift);
+      if (elMaxGapDays) elMaxGapDays.value = String(state.maxGapDays);
+      if (elRestDays) elRestDays.value = String(state.restDays);
+      if (elSeparateWeekend) elSeparateWeekend.checked = state.separateWeekend;
+      if (elCountHolidays) elCountHolidays.checked = state.countHolidaysAsWeekend;
+      if (elDeterministicMode) elDeterministicMode.checked = state.deterministicMode;
+      if (elStaffNameInput) elStaffNameInput.value = '';
+
+      const hospitalInput = document.getElementById('inputHospitalName');
+      const unitInput = document.getElementById('inputUnitName');
+      if (hospitalInput) hospitalInput.value = '';
+      if (unitInput) unitInput.value = '';
+
+      setDateMode('monthYear', false);
+
+      if (elExcuseModal) elExcuseModal.classList.add('hidden');
+      if (elCustomHolidayModal) elCustomHolidayModal.classList.add('hidden');
+      if (elResultsSection) elResultsSection.classList.add('hidden');
+      if (elValidationPanel) elValidationPanel.classList.add('hidden');
+      if (elUnassignedAlert) elUnassignedAlert.classList.add('hidden');
+
+      renderStaffTable();
+      renderPairRulesUI();
+      updateCustomHolidayBadge();
+      updateUndoRedoButtons();
+      updateStatistics();
+      saveAppState();
+      showToast('Sayfa tamamen temizlendi. Yeni personel ekleyebilir veya Excel yedeği yükleyebilirsiniz.', 'success');
     }
 
     // --- BAŞLANGIÇ TARİH AYARLARI ---
@@ -1921,6 +2148,7 @@
         elMonthDaysInfo.textContent = `${totalDays} gün (1 - ${totalDays} ${monthName} ${y})`;
       }
 
+      updateCustomHolidayBadge();
       if (shouldUpdateUI) {
         invalidateSchedule('Tarih aralığı değişti');
         renderStaffTable();
@@ -2517,7 +2745,7 @@
     }
 
     // Grup bazlı kesin üst sınırlarla ağırlıklı adil kota dağıtıcı (DP)
-    function allocateWeightedGroupQuotas(groups, requiredSlots, maxByGroup) {
+    function allocateWeightedGroupQuotas(groups, requiredSlots, maxByGroup, biasByGroup = null) {
       const peopleCount = groups.reduce((sum, g) => sum + g.length, 0);
       const maxTotalPossible = groups.reduce((sum, g, i) => sum + g.length * (Array.isArray(maxByGroup) ? maxByGroup[i] : maxByGroup), 0);
       if (requiredSlots < 0 || requiredSlots > maxTotalPossible) return null;
@@ -2526,12 +2754,13 @@
       for (let gi = 0; gi < groups.length; gi++) {
         const group = groups[gi];
         const cap = Math.max(0, Array.isArray(maxByGroup) ? maxByGroup[gi] : maxByGroup);
+        const bias = biasByGroup ? (biasByGroup[gi] || 0) : 0;
         const next = new Map();
         for (const [sum, entry] of dp.entries()) {
           for (let q = 0; q <= cap; q++) {
             const newSum = sum + group.length * q;
             if (newSum > requiredSlots) break;
-            const cost = entry.cost + group.length * Math.pow(q - ideal, 2);
+            const cost = entry.cost + group.length * (Math.pow(q - ideal, 2) + q * bias);
             const old = next.get(newSum);
             if (!old || cost < old.cost) {
               next.set(newSum, { cost, values: [...entry.values, q] });
@@ -2551,20 +2780,27 @@
       const totalPeople = groups.reduce((s, g) => s + g.length, 0) || 1;
       const idealWk = weekdaySlots / totalPeople;
       const idealWe = specialSlots / totalPeople;
+      const weBiasByGroup = hasAnyFairnessHistory()
+        ? groups.map(g => {
+          const avgHist = g.reduce((s, p) => s + getPersonFairnessRecord(p.id).special, 0) / g.length;
+          return avgHist * 0.001; // Sadece eşit karesel maliyetlerde geçmişi düşük olana öncelik verir
+        })
+        : null;
 
       function scorePair(wkMap, weMap) {
         let cost = 0;
         for (let i = 0; i < groups.length; i++) {
           const id = groups[i][0].id;
           const sz = groups[i].length;
-          cost += sz * (Math.pow(wkMap.get(id) - idealWk, 2) + Math.pow(weMap.get(id) - idealWe, 2));
+          const bias = weBiasByGroup ? (weBiasByGroup[i] || 0) : 0;
+          cost += sz * (Math.pow(wkMap.get(id) - idealWk, 2) + Math.pow(weMap.get(id) - idealWe, 2) + weMap.get(id) * bias);
         }
         return cost;
       }
 
       function tryOrder(firstKind) {
         if (firstKind === 'we') {
-          const we = allocateWeightedGroupQuotas(groups, specialSlots, groupCaps.map(c => c.maxWe));
+          const we = allocateWeightedGroupQuotas(groups, specialSlots, groupCaps.map(c => c.maxWe), weBiasByGroup);
           if (!we) return null;
           const wkCaps = groups.map((g, i) => Math.max(0, Math.min(groupCaps[i].maxWk, groupCaps[i].maxTotal - we.get(g[0].id))));
           const wk = allocateWeightedGroupQuotas(groups, weekdaySlots, wkCaps);
@@ -2574,7 +2810,7 @@
           const wk = allocateWeightedGroupQuotas(groups, weekdaySlots, groupCaps.map(c => c.maxWk));
           if (!wk) return null;
           const weCaps = groups.map((g, i) => Math.max(0, Math.min(groupCaps[i].maxWe, groupCaps[i].maxTotal - wk.get(g[0].id))));
-          const we = allocateWeightedGroupQuotas(groups, specialSlots, weCaps);
+          const we = allocateWeightedGroupQuotas(groups, specialSlots, weCaps, weBiasByGroup);
           if (!we) return null;
           return { wk, we, cost: scorePair(wk, we) };
         }
@@ -2978,6 +3214,304 @@
       }
     }
 
+    // --- İDARİ İZİN / ÖZEL TATİL GÜNÜ YÖNETİCİSİ ---
+    function updateCustomHolidayBadge() {
+      if (!elCustomHolidaysBadge) return;
+      const activeSet = getActiveRangeDatesSet();
+      const activeCount = Object.keys(state.customHolidays || {}).filter(d => activeSet.has(d)).length;
+      if (activeCount > 0) {
+        elCustomHolidaysBadge.textContent = String(activeCount);
+        elCustomHolidaysBadge.classList.remove('hidden');
+      } else {
+        elCustomHolidaysBadge.classList.add('hidden');
+      }
+    }
+
+    function openCustomHolidayModal() {
+      const days = getDaysBetween(state.startDate, state.endDate);
+      if (!days.length) {
+        showToast('Önce geçerli bir dönem seçmelisiniz.', 'warning');
+        return;
+      }
+      const activeSet = getActiveRangeDatesSet(days);
+      state.tempCustomHolidays = {};
+      Object.entries(state.customHolidays || {}).forEach(([iso, label]) => {
+        if (activeSet.has(iso)) state.tempCustomHolidays[iso] = label;
+      });
+      renderCustomHolidayGrid();
+      elCustomHolidayModal?.classList.remove('hidden');
+    }
+
+    function updateCustomHolidayCount() {
+      if (!elCustomHolidaySelectedCount) return;
+      const count = Object.keys(state.tempCustomHolidays || {}).length;
+      elCustomHolidaySelectedCount.textContent = `${count} özel / idari tatil seçili`;
+    }
+
+    function renderCustomHolidayGrid() {
+      if (!elCustomHolidayDaysGrid) return;
+      elCustomHolidayDaysGrid.innerHTML = '';
+      const days = getDaysBetween(state.startDate, state.endDate);
+      if (!days.length) return;
+
+      const firstDayOffset = (days[0].dayIndex + 6) % 7;
+      for (let i = 0; i < firstDayOffset; i++) {
+        const emptySlot = document.createElement('div');
+        emptySlot.className = 'p-1 rounded border border-transparent opacity-0 pointer-events-none select-none';
+        elCustomHolidayDaysGrid.appendChild(emptySlot);
+      }
+
+      days.forEach(day => {
+        const officialName = getTurkishHolidayName(day.dateStr);
+        const isOfficial = Boolean(officialName);
+        const customLabel = state.tempCustomHolidays[day.dateStr] || null;
+        const isSelected = Boolean(customLabel);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        let classes = 'flex flex-col items-center justify-center p-1.5 rounded-lg border text-center transition select-none min-h-[54px] ';
+        if (day.isWeekend) {
+          classes += 'bg-amber-50/70 border-amber-200 text-amber-800 opacity-65 cursor-default';
+        } else if (isOfficial) {
+          classes += 'bg-amber-100 border-amber-300 text-amber-900 cursor-default';
+        } else if (isSelected) {
+          classes += 'bg-amber-200 border-amber-500 text-amber-950 font-bold shadow-xs';
+        } else {
+          classes += 'bg-white border-slate-200 hover:border-amber-400 hover:bg-amber-50/60 text-slate-700 cursor-pointer';
+        }
+        btn.className = classes;
+        btn.title = officialName
+          ? `Resmi Tatil: ${officialName}`
+          : (day.isWeekend ? 'Hafta sonu (zaten özel gün)' : (isSelected ? `${customLabel} — Kaldırmak için tıklayın` : 'Özel / idari tatil olarak işaretle'));
+
+        const subTag = isOfficial
+          ? `<span class="text-[9px] font-bold text-amber-800 leading-tight truncate max-w-full">Resmi</span>`
+          : (isSelected
+            ? `<span class="text-[9px] font-bold text-amber-900 leading-tight truncate max-w-full">${escapeHtml(customLabel)}</span>`
+            : (day.isWeekend ? `<span class="text-[9px] text-amber-700">H.Sonu</span>` : `<span class="text-[9px] text-slate-400">H.İçi</span>`));
+
+        btn.innerHTML = `
+          <span class="text-xs font-extrabold leading-none">${formatShortDayMonth(day.dateStr)}</span>
+          <span class="text-[10px] leading-tight mt-0.5">${day.dayName.slice(0, 3)}</span>
+          ${subTag}
+        `;
+
+        if (!day.isWeekend && !isOfficial) {
+          btn.addEventListener('click', () => {
+            if (state.tempCustomHolidays[day.dateStr]) {
+              delete state.tempCustomHolidays[day.dateStr];
+            } else {
+              const label = (elInputCustomHolidayLabel?.value || 'İdari İzin').trim().slice(0, 40) || 'İdari İzin';
+              state.tempCustomHolidays[day.dateStr] = label;
+            }
+            renderCustomHolidayGrid();
+            updateCustomHolidayCount();
+          });
+        }
+        elCustomHolidayDaysGrid.appendChild(btn);
+      });
+      updateCustomHolidayCount();
+    }
+
+    function saveCustomHolidays() {
+      const activeSet = getActiveRangeDatesSet();
+      const nextMap = {};
+      Object.entries(state.customHolidays || {}).forEach(([iso, label]) => {
+        if (!activeSet.has(iso)) nextMap[iso] = label;
+      });
+      Object.entries(state.tempCustomHolidays || {}).forEach(([iso, label]) => {
+        nextMap[iso] = label;
+      });
+      state.customHolidays = nextMap;
+      elCustomHolidayModal?.classList.add('hidden');
+      updateCustomHolidayBadge();
+      invalidateSchedule('İdari izin / özel tatil günleri güncellendi');
+      renderStaffTable();
+      updateStatistics();
+      saveAppState();
+      const count = Object.keys(state.tempCustomHolidays || {}).length;
+      showToast(count > 0 ? `${count} gün özel / idari tatil olarak kaydedildi.` : 'Bu dönemin özel / idari tatilleri temizlendi.', 'success');
+    }
+
+    // --- GERİ AL / İLERİ AL, KİŞİ VURGULAMA VE HÜCRE TAKAS MODU ---
+    const MAX_UNDO_HISTORY = 40;
+
+    function cloneScheduleData(schedule) {
+      return (schedule || []).map(day => ({
+        ...day,
+        assigned: (day.assigned || []).map(a => (a ? { id: a.id, name: a.name } : null))
+      }));
+    }
+
+    function updateUndoRedoButtons() {
+      if (elBtnUndoSchedule) elBtnUndoSchedule.disabled = !state.scheduleResult || state.undoStack.length === 0;
+      if (elBtnRedoSchedule) elBtnRedoSchedule.disabled = !state.scheduleResult || state.redoStack.length === 0;
+    }
+
+    function pushScheduleUndo() {
+      if (!state.scheduleResult?.schedule) return;
+      state.undoStack.push(cloneScheduleData(state.scheduleResult.schedule));
+      if (state.undoStack.length > MAX_UNDO_HISTORY) state.undoStack.shift();
+      state.redoStack = [];
+      updateUndoRedoButtons();
+    }
+
+    function applyScheduleSnapshotForUndoRedo(snapshotSchedule, toastText) {
+      if (!state.scheduleResult) return;
+      state.scheduleResult.schedule = cloneScheduleData(snapshotSchedule);
+      state.scheduleResult.totalUnassigned = state.scheduleResult.schedule.reduce((sum, d) => sum + d.assigned.filter(x => !x).length, 0);
+      state.swapFirstCell = null;
+      recalcLiveStatsFromSchedule();
+      renderRosterTableRows();
+      renderRosterStatsRows();
+      renderScheduleValidation();
+      updateUndoRedoButtons();
+      saveAppState();
+      if (toastText) showToast(toastText, 'info');
+    }
+
+    function undoScheduleEdit() {
+      if (!state.scheduleResult?.schedule || !state.undoStack.length) return;
+      state.redoStack.push(cloneScheduleData(state.scheduleResult.schedule));
+      const prev = state.undoStack.pop();
+      applyScheduleSnapshotForUndoRedo(prev, 'Son çizelge değişikliği geri alındı.');
+    }
+
+    function redoScheduleEdit() {
+      if (!state.scheduleResult?.schedule || !state.redoStack.length) return;
+      state.undoStack.push(cloneScheduleData(state.scheduleResult.schedule));
+      const next = state.redoStack.pop();
+      applyScheduleSnapshotForUndoRedo(next, 'Değişiklik yinelendi.');
+    }
+
+    function updateSpotlightOptions() {
+      if (!elSelectSpotlightPerson) return;
+      const validIds = new Set(state.staffList.map(p => p.id));
+      if (state.spotlightPersonId && !validIds.has(state.spotlightPersonId)) {
+        state.spotlightPersonId = '';
+      }
+      elSelectSpotlightPerson.innerHTML = '<option value="">Tüm Personel</option>' +
+        state.staffList.map(p => `<option value="${escapeHtml(p.id)}" ${p.id === state.spotlightPersonId ? 'selected' : ''}>${escapeHtml(p.name.toLocaleUpperCase('tr-TR'))}</option>`).join('');
+      if (elBtnClearSpotlight) elBtnClearSpotlight.classList.toggle('hidden', !state.spotlightPersonId);
+    }
+
+    function setSpotlightPerson(personId) {
+      state.spotlightPersonId = personId || '';
+      if (elSelectSpotlightPerson) elSelectSpotlightPerson.value = state.spotlightPersonId;
+      if (elBtnClearSpotlight) elBtnClearSpotlight.classList.toggle('hidden', !state.spotlightPersonId);
+      if (state.scheduleResult) renderRosterTableRows();
+    }
+
+    function setSwapMode(enabled) {
+      state.swapMode = Boolean(enabled);
+      state.swapFirstCell = null;
+      if (elBtnToggleSwapMode) {
+        if (state.swapMode) {
+          elBtnToggleSwapMode.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md font-bold bg-[#00897b] text-white border border-[#00796b] transition whitespace-nowrap shadow-xs';
+        } else {
+          elBtnToggleSwapMode.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md font-semibold bg-white hover:bg-teal-50 text-slate-700 border border-slate-200 transition whitespace-nowrap';
+        }
+      }
+      if (elSwapModeHint) elSwapModeHint.classList.toggle('hidden', !state.swapMode);
+      if (state.scheduleResult) renderRosterTableRows();
+    }
+
+    function handleSwapCellClick(dayIdx, slotIdx) {
+      if (!state.scheduleResult?.schedule) return;
+      const first = state.swapFirstCell;
+      if (!first) {
+        state.swapFirstCell = { dayIdx, slotIdx };
+        renderRosterTableRows();
+        return;
+      }
+      if (first.dayIdx === dayIdx && first.slotIdx === slotIdx) {
+        state.swapFirstCell = null;
+        renderRosterTableRows();
+        return;
+      }
+
+      const dayA = state.scheduleResult.schedule[first.dayIdx];
+      const dayB = state.scheduleResult.schedule[dayIdx];
+      if (!dayA || !dayB) {
+        state.swapFirstCell = null;
+        return;
+      }
+
+      pushScheduleUndo();
+      const valA = dayA.assigned[first.slotIdx] || null;
+      const valB = dayB.assigned[slotIdx] || null;
+      dayA.assigned[first.slotIdx] = valB ? { id: valB.id, name: valB.name } : null;
+      dayB.assigned[slotIdx] = valA ? { id: valA.id, name: valA.name } : null;
+      state.swapFirstCell = null;
+      state.scheduleResult.totalUnassigned = state.scheduleResult.schedule.reduce((sum, d) => sum + d.assigned.filter(x => !x).length, 0);
+
+      recalcLiveStatsFromSchedule();
+      renderRosterTableRows();
+      renderRosterStatsRows();
+      renderScheduleValidation();
+      saveAppState();
+
+      const labelA = valA ? valA.name : 'BOŞ';
+      const labelB = valB ? valB.name : 'BOŞ';
+      const report = analyzeSchedule();
+      if (report.errors.length) {
+        showToast(`Takas yapıldı (${labelA} ↔ ${labelB}). Kural ihlali: ${report.errors[0]}`, 'warning');
+      } else {
+        showToast(`Takas yapıldı: ${labelA} ↔ ${labelB}`, 'success');
+      }
+    }
+
+    // --- AYLAR ARASI ADALET HAFIZASI (ÖZEL GÜN & BAYRAM TAKİBİ) ---
+    function getPersonFairnessRecord(personId) {
+      const rec = state.fairnessHistory?.[String(personId)];
+      if (!rec) return { special: 0, holiday: 0, months: 0 };
+      return {
+        special: Math.max(0, parseInt(rec.special, 10) || 0),
+        holiday: Math.max(0, parseInt(rec.holiday, 10) || 0),
+        months: Math.max(0, parseInt(rec.months, 10) || 0)
+      };
+    }
+
+    function hasAnyFairnessHistory() {
+      return Object.values(state.fairnessHistory || {}).some(r => r && (r.special > 0 || r.holiday > 0 || r.months > 0));
+    }
+
+    function recordMonthFairnessHistory(schedule) {
+      if (!Array.isArray(schedule) || !schedule.length) return;
+      const specialById = new Map();
+      const holidayById = new Map();
+      schedule.forEach(day => {
+        const isSpec = day.isSpecialDay !== undefined ? day.isSpecialDay : day.isWeekend;
+        const isHol = Boolean(day.isHoliday);
+        (day.assigned || []).forEach(a => {
+          if (!a) return;
+          const pid = String(a.id);
+          if (isSpec) specialById.set(pid, (specialById.get(pid) || 0) + 1);
+          if (isHol) holidayById.set(pid, (holidayById.get(pid) || 0) + 1);
+        });
+      });
+
+      if (!state.fairnessHistory || typeof state.fairnessHistory !== 'object') state.fairnessHistory = {};
+      state.staffList.forEach(p => {
+        const pid = String(p.id);
+        const prev = getPersonFairnessRecord(pid);
+        state.fairnessHistory[pid] = {
+          special: prev.special + (specialById.get(pid) || 0),
+          holiday: prev.holiday + (holidayById.get(pid) || 0),
+          months: prev.months + 1
+        };
+      });
+    }
+
+    function clearFairnessHistory() {
+      if (!hasAnyFairnessHistory()) return;
+      if (!window.confirm('Önceki aylardan biriken özel gün / bayram adalet geçmişi sıfırlansın mı?')) return;
+      state.fairnessHistory = {};
+      renderRosterStatsRows();
+      saveAppState();
+      showToast('Aylar arası özel gün adalet geçmişi sıfırlandı.', 'info');
+    }
+
     // --- KOTA PLANLAYICI (HATA HALİNDE STATE'İ ASLA BOZMAZ) ---
     function resolveQuotaPlan(days, slotsPerShift, groups) {
       const restDays = clampInt(state.restDays, 1, 7, 1);
@@ -3354,7 +3888,7 @@
     function canExportSchedule() {
       const report = analyzeSchedule();
       if (report.errors.length || report.missing) {
-        showToast('Çizelgede kural ihlali veya boş nöbet var. Excel/PDF çıktısı alınmadan önce düzeltin.', 'error');
+        showToast('Çizelgede kural ihlali veya boş nöbet var. Excel çıktısı alınmadan önce düzeltin.', 'error');
         return false;
       }
       if (report.warnings.length && !confirm(`Personel hedeflerinden sapma var (${report.warnings.length} kayıt). Yine de dışa aktarmak istiyor musunuz?`)) {
@@ -3363,159 +3897,70 @@
       return true;
     }
 
-    // --- YÜKSEK HIZLI, DONMAYAN, KESİN DOĞRULAMALI NÖBET ÇÖZÜCÜ ---
-    function solveSchedule(options = {}) {
-      const forceAlternative = Boolean(options && options.forceAlternative);
-      const staffList = state.staffList;
-      if (!staffList.length) {
-        showToast('Nöbet listesi oluşturmak için en az bir personel eklemelisiniz.', 'warning');
-        return;
-      }
-      const days = getDaysBetween(state.startDate, state.endDate);
-      if (!days.length) {
-        showToast('Başlangıç ve bitiş tarihlerini kontrol edin (bitiş başlangıçtan önce ve aralık 366 günden uzun olamaz).', 'error');
-        return;
-      }
-      const slots = clampInt(elPeoplePerShift?.value, 1, 10, state.peoplePerShift || 1);
-      if (slots > staffList.length) {
-        showToast(`Günlük ${slots} kişi gerekiyor ancak yalnızca ${staffList.length} personel var.`, 'error');
-        return;
-      }
-      const maxGap = clampInt(state.maxGapDays, 1, 30, 4);
-      const restDays = clampInt(state.restDays, 1, 7, 1);
-      if (maxGap < restDays) {
-        showToast(`Maksimum boşluk (${maxGap}) dinlenme günü (${restDays}) değerinden küçük olamaz.`, 'error');
-        return;
-      }
-      state.peoplePerShift = slots;
-      state.maxGapDays = maxGap;
-      state.restDays = restDays;
-      if (elPeoplePerShift) elPeoplePerShift.value = String(slots);
-      if (elMaxGapDays) elMaxGapDays.value = String(maxGap);
-      if (elRestDays) elRestDays.value = String(restDays);
+    // --- YÜKSEK HIZLI, WEB WORKER DESTEKLİ (DONMAYAN), KESİN DOĞRULAMALI NÖBET ÇÖZÜCÜ ---
+    let activeSolverWorker = null;
+    let activeSolverUrl = null;
+    let activeSolverRunId = 0;
 
-      const groups = getTogetherGroups();
-      const groupById = new Map();
-      groups.forEach((g, idx) => g.forEach(p => groupById.set(p.id, idx)));
-
-      const separatePairs = new Set();
-      for (const rule of state.pairRules) {
-        if (rule.type === 'separate') {
-          const a = groupById.get(rule.p1);
-          const b = groupById.get(rule.p2);
-          if (a === undefined || b === undefined) continue;
-          if (a === b) {
-            showToast('Aynı iki personel için hem birlikte hem ayrı nöbet kuralı çakışıyor. Kuralı düzeltin.', 'error');
-            return;
-          }
-          separatePairs.add(`${Math.min(a, b)}:${Math.max(a, b)}`);
-        }
+    function setSolverBusyUI(isBusy, progressText = '') {
+      if (elBtnGenerateSchedule) elBtnGenerateSchedule.disabled = isBusy;
+      if (elBtnAlternativeSchedule) elBtnAlternativeSchedule.disabled = isBusy;
+      if (elBtnCancelSolve) elBtnCancelSolve.classList.toggle('hidden', !isBusy);
+      if (elLabelGenerateSchedule) {
+        elLabelGenerateSchedule.textContent = isBusy
+          ? (progressText || 'Hesaplanıyor...')
+          : 'Nöbet Listesini Oluştur';
       }
-      if (groups.some(g => g.length > slots)) {
-        const g = groups.find(x => x.length > slots);
-        showToast(`Birlikte nöbet grubu (${g.map(p => p.name).join(' / ')}) günlük kişi sayısından (${slots}) büyük.`, 'error');
-        return;
-      }
+    }
 
-      const quotas = resolveQuotaPlan(days, slots, groups);
-      if (quotas.error) {
-        showToast(quotas.error, 'error');
-        return;
+    function cancelActiveSolver(notify = true) {
+      activeSolverRunId += 1;
+      if (activeSolverWorker) {
+        try { activeSolverWorker.terminate(); } catch (_) {}
+        activeSolverWorker = null;
       }
+      if (activeSolverUrl) {
+        try { URL.revokeObjectURL(activeSolverUrl); } catch (_) {}
+        activeSolverUrl = null;
+      }
+      setSolverBusyUI(false);
+      if (notify) showToast('Nöbet hesaplaması iptal edildi.', 'info');
+    }
 
-      const activeSet = getActiveRangeDatesSet(days);
+    // Tamamen bağımsız çekirdek çözücü (Blob Web Worker içinde veya eşzamanlı yedekte birebir aynı çalışır)
+    function runSolverSearchCore(input, onProgress) {
+      const days = input.days;
       const numDays = days.length;
+      const slots = input.slots;
+      const maxGap = input.maxGap;
+      const restDays = input.restDays;
+      const deterministic = input.deterministic;
+      const generationCounter = input.generationCounter;
+      const quotas = input.quotas;
+      const staffIds = input.staffIds;
       const dayIsSpecial = days.map(d => d.isSpecialDay);
+      const dayIsHoliday = days.map(d => d.isHoliday);
 
-      // Grup meta verileri: O(1) izin, devir, ön-hesaplı izinsiz-gün prefix toplamı ve müsait indeksler
-      const groupData = groups.map((members, index) => {
-        const excuseSet = new Set();
-        const prefSet = new Set();
-        let firstAllowed = 0;
-        members.forEach(p => {
-          getActivePersonExcuses(p, activeSet).forEach(d => excuseSet.add(d));
-          getActivePersonPreferred(p, activeSet).forEach(d => prefSet.add(d));
-          firstAllowed = Math.max(firstAllowed, getFirstAllowedDayIndexForPerson(p, restDays));
-        });
-        const isExcusedDay = new Uint8Array(numDays);
-        const isPrefDay = new Uint8Array(numDays);
-        const availPrefix = new Int32Array(numDays + 1); // [0..d) aralığındaki izinsiz gün sayısı
-        const allAvailIndices = [];
-        const wkAvailIndices = [];
-        const weAvailIndices = [];
+      const groupData = input.groupMeta.map(gm => ({
+        index: gm.index,
+        members: gm.members,
+        ids: gm.ids,
+        size: gm.size,
+        conflicts: new Set(gm.conflicts),
+        firstAllowed: gm.firstAllowed,
+        isExcusedDay: Uint8Array.from(gm.isExcusedDay),
+        isPrefDay: Uint8Array.from(gm.isPrefDay),
+        availPrefix: Int32Array.from(gm.availPrefix),
+        allAvailIndices: gm.allAvailIndices,
+        wkAvailIndices: gm.wkAvailIndices,
+        weAvailIndices: gm.weAvailIndices,
+        pastSpecialAvg: gm.pastSpecialAvg || 0,
+        pastHolidayAvg: gm.pastHolidayAvg || 0
+      }));
 
-        for (let d = 0; d < numDays; d++) {
-          const ds = days[d].dateStr;
-          const exc = excuseSet.has(ds);
-          isExcusedDay[d] = exc ? 1 : 0;
-          isPrefDay[d] = (!exc && prefSet.has(ds)) ? 1 : 0;
-          availPrefix[d + 1] = availPrefix[d] + (exc ? 0 : 1);
-          if (!exc) {
-            allAvailIndices.push(d);
-            if (dayIsSpecial[d]) weAvailIndices.push(d);
-            else wkAvailIndices.push(d);
-          }
-        }
+      const groupById = new Map();
+      groupData.forEach((g, idx) => g.ids.forEach(id => groupById.set(id, idx)));
 
-        return {
-          index,
-          members,
-          ids: members.map(p => p.id),
-          size: members.length,
-          conflicts: new Set(),
-          firstAllowed,
-          isExcusedDay,
-          isPrefDay,
-          availPrefix,
-          allAvailIndices,
-          wkAvailIndices,
-          weAvailIndices
-        };
-      });
-
-      separatePairs.forEach(pair => {
-        const [a, b] = pair.split(':').map(Number);
-        groupData[a].conflicts.add(b);
-        groupData[b].conflicts.add(a);
-      });
-
-      // ÖN KONTROL 1: Her tekil gün için çakışmasız en az `slots` kişilik bir ekip kurulabiliyor mu?
-      function canFormTeamOfSize(availGroups, needed) {
-        const chosen = [];
-        let steps = 0;
-        function dfs(pos, sz) {
-          if (sz === needed) return true;
-          if (pos >= availGroups.length || ++steps > 2000) return false;
-          let remCap = sz;
-          for (let j = pos; j < availGroups.length; j++) remCap += availGroups[j].size;
-          if (remCap < needed) return false;
-          for (let i = pos; i < availGroups.length; i++) {
-            const g = availGroups[i];
-            if (sz + g.size > needed) continue;
-            if (chosen.some(c => c.conflicts.has(g.index))) continue;
-            chosen.push(g);
-            if (dfs(i + 1, sz + g.size)) return true;
-            chosen.pop();
-          }
-          return false;
-        }
-        return dfs(0, 0);
-      }
-
-      for (let d = 0; d < numDays; d++) {
-        const cat = quotas.split ? (dayIsSpecial[d] ? 'we' : 'wk') : 'total';
-        const availToday = groupData.filter(g => !g.isExcusedDay[d] && d >= g.firstAllowed && quotas.byId[g.ids[0]][cat] > 0);
-        const totalSize = availToday.reduce((s, g) => s + g.size, 0);
-        if (totalSize < slots || !canFormTeamOfSize(availToday, slots)) {
-          showToast(
-            `${formatOfficialDate(days[d].dateStr)} (${days[d].dayName}) tarihinde uygun ve çakışmasız ${slots} kişilik ekip kurulamıyor (izin, önceki ay devri veya ayrı nöbet kurallarını kontrol edin).`,
-            'error'
-          );
-          return;
-        }
-      }
-
-      // Yardımcı: g grubu için fromDay'den itibaren kesin maksimum atanabilir sayı
       function maxCapFrom(g, fromDay, catKey, minAllowedDay) {
         const startDay = Math.max(fromDay, g.firstAllowed, minAllowedDay);
         const arr = catKey === 'total' ? g.allAvailIndices : (catKey === 'we' ? g.weAvailIndices : g.wkAvailIndices);
@@ -3542,16 +3987,32 @@
         };
       }
 
+      const avgPastSpecial = groupData.length
+        ? groupData.reduce((s, g) => s + g.pastSpecialAvg, 0) / groupData.length
+        : 0;
+      const avgPastHoliday = groupData.length
+        ? groupData.reduce((s, g) => s + g.pastHolidayAvg, 0) / groupData.length
+        : 0;
+      const hasFairnessSignal = avgPastSpecial > 0 || avgPastHoliday > 0;
+
       function evaluate(schedule) {
         let preferenceHits = 0;
         let gapPenalty = 0;
-        const assigned = new Map(staffList.map(p => [p.id, []]));
-        const idealGap = Math.max(restDays, Math.min(maxGap, Math.round(staffList.length / slots) - 1));
+        let fairnessPenalty = 0;
+        const assigned = new Map(staffIds.map(id => [id, []]));
+        const idealGap = Math.max(restDays, Math.min(maxGap, Math.round(staffIds.length / slots) - 1));
         schedule.forEach((day, idx) => day.assigned.forEach(a => {
           if (!a) return;
           assigned.get(a.id).push(idx);
           const gIdx = groupById.get(a.id);
-          if (gIdx !== undefined && groupData[gIdx].isPrefDay[idx]) preferenceHits++;
+          if (gIdx !== undefined) {
+            const g = groupData[gIdx];
+            if (g.isPrefDay[idx]) preferenceHits++;
+            if (hasFairnessSignal) {
+              if (dayIsSpecial[idx]) fairnessPenalty += (g.pastSpecialAvg - avgPastSpecial) * 1.5;
+              if (dayIsHoliday[idx]) fairnessPenalty += (g.pastHolidayAvg - avgPastHoliday) * 3.0;
+            }
+          }
         }));
         assigned.forEach((indices, pid) => {
           const g = groupData[groupById.get(pid)];
@@ -3560,13 +4021,9 @@
             gapPenalty += Math.pow(effGap - idealGap, 2);
           }
         });
-        return preferenceHits * 2000 - gapPenalty;
+        return preferenceHits * 2000 - gapPenalty - fairnessPenalty;
       }
 
-      const deterministic = state.deterministicMode && !forceAlternative;
-      if (!deterministic) {
-        state.generationCounter = (state.generationCounter || 0) + 1;
-      }
       const totalAttempts = 5;
       const nodeLimitPerAttempt = 60000;
       const timeLimitPerAttemptMs = deterministic ? 5000 : 450;
@@ -3576,10 +4033,13 @@
       let bestScore = -Infinity;
 
       for (let attempt = 0; attempt < totalAttempts; attempt++) {
+        if (typeof onProgress === 'function') {
+          onProgress({ attempt: attempt + 1, totalAttempts });
+        }
         const attemptStart = Date.now();
         const seedBase = deterministic
-          ? (20270101 + attempt * 7919 + numDays * 31 + staffList.length * 13)
-          : (20270101 + state.generationCounter * 104729 + attempt * 7919 + numDays * 31 + staffList.length * 13);
+          ? (20270101 + attempt * 7919 + numDays * 31 + staffIds.length * 13)
+          : (20270101 + generationCounter * 104729 + attempt * 7919 + numDays * 31 + staffIds.length * 13);
         const rand = seededRandom(seedBase);
         const remTotal = new Int32Array(groupData.length);
         const remWk = new Int32Array(groupData.length);
@@ -3616,7 +4076,6 @@
         function canStillFill(nextDayIndex) {
           if (nextDayIndex >= numDays) return true;
           const remDaysCount = numDays - nextDayIndex;
-          // 1. Grup kapasite ve izin-hariç maxGap son tarih kontrolü
           for (let gi = 0; gi < groupData.length; gi++) {
             const rt = remTotal[gi];
             if (rt === 0) continue;
@@ -3634,7 +4093,6 @@
             }
 
             if (last >= 0) {
-              // İzin günleri hariç maxGap içinde en az bir çalışılabilir gün olmalı
               let canMeetDeadline = false;
               for (let d = Math.max(nextDayIndex, last + restDays + 1); d < numDays; d++) {
                 const effGap = g.availPrefix[d] - g.availPrefix[last + 1];
@@ -3649,7 +4107,6 @@
             }
           }
 
-          // 2. Yakın gelecek gün arz kontrolü (her kalan günde >= slots kapasiteli uygun personel olmalı)
           for (let d = nextDayIndex; d < numDays; d++) {
             const cat = quotas.split ? (dayIsSpecial[d] ? 'we' : 'wk') : 'total';
             let supply = 0;
@@ -3670,7 +4127,6 @@
           const cat = quotas.split ? (dayIsSpecial[dayIndex] ? 'we' : 'wk') : 'total';
           const eligible = [];
           const forced = [];
-          const forcedSet = new Set();
 
           for (let gi = 0; gi < groupData.length; gi++) {
             const g = groupData[gi];
@@ -3679,17 +4135,15 @@
             const last = lastAssigned[gi];
             const canWork = groupCanWork(g, dayIndex, cat);
 
-            // A) İzin hariç maxGap zorunluluğu
             let isForced = false;
             if (last >= 0 && !g.isExcusedDay[dayIndex]) {
               const effGap = g.availPrefix[dayIndex] - g.availPrefix[last + 1];
               if (effGap >= maxGap) {
-                if (!canWork) return []; // Zorunlu ama çalışamıyor -> dalı hemen buda!
+                if (!canWork) return [];
                 isForced = true;
               }
             }
 
-            // B) Daralan kota zorunluluğu: bugün çalışmazsa kalan gün kapasitesi kotaya yetmiyorsa BUGÜN ZORUNLU!
             if (!isForced && canWork) {
               const minNextIfSkip = last >= 0 ? Math.max(dayIndex + 1, last + restDays + 1) : (dayIndex + 1);
               if (maxCapFrom(g, dayIndex + 1, 'total', minNextIfSkip) < rt) {
@@ -3699,12 +4153,8 @@
               }
             }
 
-            if (isForced) {
-              forced.push(g);
-              forcedSet.add(gi);
-            } else if (canWork) {
-              eligible.push(g);
-            }
+            if (isForced) forced.push(g);
+            else if (canWork) eligible.push(g);
           }
 
           const forcedSize = forced.reduce((a, g) => a + g.size, 0);
@@ -3715,7 +4165,6 @@
             }
           }
 
-          // Sıkışıklık + Tercih + Boşluk puanı
           const scoreMap = new Float64Array(groupData.length);
           const pureDeterministicPass = deterministic && attempt === 0;
           for (let i = 0; i < eligible.length; i++) {
@@ -3728,8 +4177,13 @@
             const maxTot = Math.max(1, maxCapFrom(g, dayIndex, 'total', minAllowed));
             const urgency = (getRem(gi, cat) / maxCat) * 80 + (remTotal[gi] / maxTot) * 40;
             const prefBonus = g.isPrefDay[dayIndex] ? 1500 * g.size : 0;
+            let fairnessBonus = 0;
+            if (hasFairnessSignal) {
+              if (dayIsSpecial[dayIndex]) fairnessBonus += (avgPastSpecial - g.pastSpecialAvg) * 3;
+              if (dayIsHoliday[dayIndex]) fairnessBonus += (avgPastHoliday - g.pastHolidayAvg) * 6;
+            }
             const jitter = pureDeterministicPass ? 0 : (rand() * 25);
-            scoreMap[gi] = prefBonus + urgency + effGap * 8 - assignedCount[gi] * 0.5 + jitter;
+            scoreMap[gi] = prefBonus + urgency + effGap * 8 + fairnessBonus - assignedCount[gi] * 0.5 + jitter;
           }
 
           eligible.sort((a, b) => (scoreMap[b.index] - scoreMap[a.index]) || (a.index - b.index));
@@ -3813,6 +4267,7 @@
               dayName: days[dayIndex].dayName,
               isWeekend: days[dayIndex].isWeekend,
               isHoliday: days[dayIndex].isHoliday,
+              isCustomHoliday: days[dayIndex].isCustomHoliday,
               holidayName: days[dayIndex].holidayName,
               isSpecialDay: days[dayIndex].isSpecialDay,
               slotsNeeded: slots,
@@ -3853,6 +4308,260 @@
         }
       }
 
+      return { best, totalNodes, hitSearchLimit };
+    }
+
+    function executeSolverInWorker(input, onProgress) {
+      if (typeof Worker !== 'function' || typeof Blob !== 'function' || typeof URL?.createObjectURL !== 'function') {
+        return Promise.resolve(runSolverSearchCore(input, onProgress));
+      }
+      return new Promise((resolve) => {
+        let settled = false;
+        const finish = (val) => {
+          if (settled) return;
+          settled = true;
+          if (activeSolverWorker) {
+            try { activeSolverWorker.terminate(); } catch (_) {}
+            activeSolverWorker = null;
+          }
+          if (activeSolverUrl) {
+            try { URL.revokeObjectURL(activeSolverUrl); } catch (_) {}
+            activeSolverUrl = null;
+          }
+          resolve(val);
+        };
+        try {
+          const workerCode = `
+            const runSolverSearchCore = ${runSolverSearchCore.toString()};
+            self.onmessage = function(ev) {
+              try {
+                const res = runSolverSearchCore(ev.data, function(progress) {
+                  self.postMessage({ type: 'progress', progress: progress });
+                });
+                self.postMessage({ type: 'done', result: res });
+              } catch (err) {
+                self.postMessage({ type: 'error', message: err && err.message ? err.message : String(err) });
+              }
+            };
+          `;
+          const blob = new Blob([workerCode], { type: 'application/javascript' });
+          const url = URL.createObjectURL(blob);
+          const worker = new Worker(url);
+          activeSolverWorker = worker;
+          activeSolverUrl = url;
+
+          worker.onmessage = (ev) => {
+            const data = ev.data || {};
+            if (data.type === 'progress') {
+              if (typeof onProgress === 'function') onProgress(data.progress);
+            } else if (data.type === 'done') {
+              finish(data.result);
+            } else if (data.type === 'error') {
+              console.warn('Worker çözücü hatası, yerel yedek çalıştırılıyor:', data.message);
+              finish(runSolverSearchCore(input, onProgress));
+            }
+          };
+          worker.onerror = (err) => {
+            console.warn('Worker başlatılamadı, yerel yedek çalıştırılıyor:', err?.message || err);
+            finish(runSolverSearchCore(input, onProgress));
+          };
+          worker.postMessage(input);
+        } catch (err) {
+          console.warn('Web Worker desteklenmiyor, yerel yedek çalıştırılıyor:', err?.message || err);
+          finish(runSolverSearchCore(input, onProgress));
+        }
+      });
+    }
+
+    async function solveSchedule(options = {}) {
+      const forceAlternative = Boolean(options && options.forceAlternative);
+      const staffList = state.staffList;
+      if (!staffList.length) {
+        showToast('Nöbet listesi oluşturmak için en az bir personel eklemelisiniz.', 'warning');
+        return;
+      }
+      const days = getDaysBetween(state.startDate, state.endDate);
+      if (!days.length) {
+        showToast('Başlangıç ve bitiş tarihlerini kontrol edin (bitiş başlangıçtan önce ve aralık 366 günden uzun olamaz).', 'error');
+        return;
+      }
+      const slots = clampInt(elPeoplePerShift?.value, 1, 10, state.peoplePerShift || 1);
+      if (slots > staffList.length) {
+        showToast(`Günlük ${slots} kişi gerekiyor ancak yalnızca ${staffList.length} personel var.`, 'error');
+        return;
+      }
+      const maxGap = clampInt(state.maxGapDays, 1, 30, 4);
+      const restDays = clampInt(state.restDays, 1, 7, 1);
+      if (maxGap < restDays) {
+        showToast(`Maksimum boşluk (${maxGap}) dinlenme günü (${restDays}) değerinden küçük olamaz.`, 'error');
+        return;
+      }
+      state.peoplePerShift = slots;
+      state.maxGapDays = maxGap;
+      state.restDays = restDays;
+      if (elPeoplePerShift) elPeoplePerShift.value = String(slots);
+      if (elMaxGapDays) elMaxGapDays.value = String(maxGap);
+      if (elRestDays) elRestDays.value = String(restDays);
+
+      const groups = getTogetherGroups();
+      const groupById = new Map();
+      groups.forEach((g, idx) => g.forEach(p => groupById.set(p.id, idx)));
+
+      const separatePairs = new Set();
+      for (const rule of state.pairRules) {
+        if (rule.type === 'separate') {
+          const a = groupById.get(rule.p1);
+          const b = groupById.get(rule.p2);
+          if (a === undefined || b === undefined) continue;
+          if (a === b) {
+            showToast('Aynı iki personel için hem birlikte hem ayrı nöbet kuralı çakışıyor. Kuralı düzeltin.', 'error');
+            return;
+          }
+          separatePairs.add(`${Math.min(a, b)}:${Math.max(a, b)}`);
+        }
+      }
+      if (groups.some(g => g.length > slots)) {
+        const g = groups.find(x => x.length > slots);
+        showToast(`Birlikte nöbet grubu (${g.map(p => p.name).join(' / ')}) günlük kişi sayısından (${slots}) büyük.`, 'error');
+        return;
+      }
+
+      const quotas = resolveQuotaPlan(days, slots, groups);
+      if (quotas.error) {
+        showToast(quotas.error, 'error');
+        return;
+      }
+
+      const activeSet = getActiveRangeDatesSet(days);
+      const numDays = days.length;
+      const dayIsSpecial = days.map(d => d.isSpecialDay);
+
+      const groupMeta = groups.map((members, index) => {
+        const excuseSet = new Set();
+        const prefSet = new Set();
+        let firstAllowed = 0;
+        let pastSpecialSum = 0;
+        let pastHolidaySum = 0;
+        members.forEach(p => {
+          getActivePersonExcuses(p, activeSet).forEach(d => excuseSet.add(d));
+          getActivePersonPreferred(p, activeSet).forEach(d => prefSet.add(d));
+          firstAllowed = Math.max(firstAllowed, getFirstAllowedDayIndexForPerson(p, restDays));
+          const rec = getPersonFairnessRecord(p.id);
+          pastSpecialSum += rec.special;
+          pastHolidaySum += rec.holiday;
+        });
+        const isExcusedDay = new Array(numDays);
+        const isPrefDay = new Array(numDays);
+        const availPrefix = new Array(numDays + 1);
+        availPrefix[0] = 0;
+        const allAvailIndices = [];
+        const wkAvailIndices = [];
+        const weAvailIndices = [];
+
+        for (let d = 0; d < numDays; d++) {
+          const ds = days[d].dateStr;
+          const exc = excuseSet.has(ds);
+          isExcusedDay[d] = exc ? 1 : 0;
+          isPrefDay[d] = (!exc && prefSet.has(ds)) ? 1 : 0;
+          availPrefix[d + 1] = availPrefix[d] + (exc ? 0 : 1);
+          if (!exc) {
+            allAvailIndices.push(d);
+            if (dayIsSpecial[d]) weAvailIndices.push(d);
+            else wkAvailIndices.push(d);
+          }
+        }
+
+        return {
+          index,
+          members: members.map(p => ({ id: p.id, name: p.name })),
+          ids: members.map(p => p.id),
+          size: members.length,
+          conflicts: [],
+          firstAllowed,
+          isExcusedDay,
+          isPrefDay,
+          availPrefix,
+          allAvailIndices,
+          wkAvailIndices,
+          weAvailIndices,
+          pastSpecialAvg: pastSpecialSum / members.length,
+          pastHolidayAvg: pastHolidaySum / members.length
+        };
+      });
+
+      const conflictSets = groupMeta.map(() => new Set());
+      separatePairs.forEach(pair => {
+        const [a, b] = pair.split(':').map(Number);
+        conflictSets[a].add(b);
+        conflictSets[b].add(a);
+      });
+      groupMeta.forEach((gm, idx) => { gm.conflicts = Array.from(conflictSets[idx]); });
+
+      // ÖN KONTROL 1: Her tekil gün için çakışmasız en az `slots` kişilik bir ekip kurulabiliyor mu?
+      function canFormTeamOfSize(availGroups, needed) {
+        const chosen = [];
+        let steps = 0;
+        function dfs(pos, sz) {
+          if (sz === needed) return true;
+          if (pos >= availGroups.length || ++steps > 2000) return false;
+          let remCap = sz;
+          for (let j = pos; j < availGroups.length; j++) remCap += availGroups[j].size;
+          if (remCap < needed) return false;
+          for (let i = pos; i < availGroups.length; i++) {
+            const g = availGroups[i];
+            if (sz + g.size > needed) continue;
+            if (chosen.some(c => conflictSets[c.index].has(g.index))) continue;
+            chosen.push(g);
+            if (dfs(i + 1, sz + g.size)) return true;
+            chosen.pop();
+          }
+          return false;
+        }
+        return dfs(0, 0);
+      }
+
+      for (let d = 0; d < numDays; d++) {
+        const cat = quotas.split ? (dayIsSpecial[d] ? 'we' : 'wk') : 'total';
+        const availToday = groupMeta.filter(g => !g.isExcusedDay[d] && d >= g.firstAllowed && quotas.byId[g.ids[0]][cat] > 0);
+        const totalSize = availToday.reduce((s, g) => s + g.size, 0);
+        if (totalSize < slots || !canFormTeamOfSize(availToday, slots)) {
+          showToast(
+            `${formatOfficialDate(days[d].dateStr)} (${days[d].dayName}) tarihinde uygun ve çakışmasız ${slots} kişilik ekip kurulamıyor (izin, önceki ay devri veya ayrı nöbet kurallarını kontrol edin).`,
+            'error'
+          );
+          return;
+        }
+      }
+
+      const deterministic = state.deterministicMode && !forceAlternative;
+      if (!deterministic) {
+        state.generationCounter = (state.generationCounter || 0) + 1;
+      }
+
+      cancelActiveSolver(false);
+      const runId = ++activeSolverRunId;
+      setSolverBusyUI(true, 'Hesaplanıyor...');
+
+      const solverInput = {
+        days,
+        slots,
+        maxGap,
+        restDays,
+        deterministic,
+        generationCounter: state.generationCounter,
+        quotas: { split: quotas.split, byId: quotas.byId },
+        staffIds: staffList.map(p => p.id),
+        groupMeta
+      };
+
+      const { best, totalNodes, hitSearchLimit } = await executeSolverInWorker(solverInput, (prog) => {
+        if (runId !== activeSolverRunId) return;
+        setSolverBusyUI(true, `Hesaplanıyor (${prog.attempt}/${prog.totalAttempts})...`);
+      });
+
+      if (runId !== activeSolverRunId) return; // Kullanıcı iptal etti veya yeni çalışma başlattı
+      setSolverBusyUI(false);
+
       if (!best) {
         const msg = hitSearchLimit
           ? 'Arama/kombinasyon sınırında çözüm bulunamadı (bu durum matematiksel imkânsızlığı kesin kanıtlamaz). Maksimum boşluk, izinler veya hedefleri biraz esnetip tekrar deneyin.'
@@ -3876,6 +4585,9 @@
         generatedAt: new Date().toISOString(),
         searchNodes: totalNodes
       };
+      state.undoStack = [];
+      state.redoStack = [];
+      state.swapFirstCell = null;
 
       balanceWorkstations(false);
       recalcLiveStatsFromSchedule();
@@ -3888,6 +4600,7 @@
       }
 
       renderScheduleOutput(!forceAlternative);
+      updateUndoRedoButtons();
       saveAppState();
       const prefNote = report.prefStats.total > 0 ? ` | Talepler: ${report.prefStats.met}/${report.prefStats.total}` : '';
       const modeNote = forceAlternative ? ' | Alternatif varyasyon' : (deterministic ? ' | Sabit sonuç' : '');
@@ -3923,1384 +4636,11 @@
       const schedule = state.scheduleResult.schedule;
       const slotsPerDay = clampInt(elPeoplePerShift?.value, 1, 10, state.peoplePerShift || 1);
       if (slotsPerDay <= 1) return;
+      if (notify) pushScheduleUndo();
 
       // Her personelin toplam nöbet sayısını bul (ideal = toplam / slotsPerDay)
       const totalDutiesByPerson = {};
       state.staffList.forEach(p => { totalDutiesByPerson[p.id] = 0; });
       schedule.forEach(day => {
         (day.assigned || []).forEach(p => {
-          if (p && totalDutiesByPerson[p.id] !== undefined) totalDutiesByPerson[p.id]++;
-        });
-      });
-
-      const counts = {};
-      state.staffList.forEach(p => { counts[p.id] = new Array(slotsPerDay).fill(0); });
-      let balancedDayCount = 0;
-      let skippedDayCount = 0;
-      const fullDayIndices = [];
-
-      // 1. Aşama: İdeal ortalamaya karesel sapma minimizasyonlu dinamik programlama
-      schedule.forEach((day, dIdx) => {
-        const currentSlots = Array.isArray(day.assigned) ? day.assigned : [];
-        if (currentSlots.length !== slotsPerDay || currentSlots.some(person => !person)) {
-          skippedDayCount++;
-          return;
-        }
-        fullDayIndices.push(dIdx);
-        const people = currentSlots.slice();
-        const n = people.length;
-        const size = 1 << n;
-        const dp = new Array(size).fill(Infinity);
-        const prev = new Array(size).fill(null);
-        dp[0] = 0;
-
-        for (let mask = 0; mask < size; mask++) {
-          const personIndex = popcount(mask);
-          if (personIndex >= n || !Number.isFinite(dp[mask])) continue;
-          const person = people[personIndex];
-          const ideal = (totalDutiesByPerson[person.id] || 0) / slotsPerDay;
-          for (let slot = 0; slot < n; slot++) {
-            if (mask & (1 << slot)) continue;
-            const c = counts[person.id]?.[slot] || 0;
-            const deltaCost = Math.pow(c + 1 - ideal, 2) - Math.pow(c - ideal, 2);
-            const cost = deltaCost * 100 + c * 5 + slot * 0.001;
-            const nextMask = mask | (1 << slot);
-            if (dp[mask] + cost < dp[nextMask]) {
-              dp[nextMask] = dp[mask] + cost;
-              prev[nextMask] = { mask, slot };
-            }
-          }
-        }
-
-        const ordered = new Array(n);
-        let mask = size - 1;
-        for (let personIndex = n - 1; personIndex >= 0; personIndex--) {
-          const step = prev[mask];
-          if (!step) break;
-          ordered[step.slot] = people[personIndex];
-          mask = step.mask;
-        }
-        day.assigned = Array.from({ length: slotsPerDay }, (_, i) => ordered[i] || null);
-        balancedDayCount++;
-        day.assigned.forEach((p, slot) => {
-          if (p && counts[p.id]) counts[p.id][slot]++;
-        });
-      });
-
-      // 2. Aşama: Küresel yerel arama (aynı gün içindeki iki personelin masasını takas ederek karesel sapmayı sıfıra yaklaştırır)
-      function personDev(pid) {
-        const arr = counts[pid];
-        if (!arr) return 0;
-        const ideal = (totalDutiesByPerson[pid] || 0) / slotsPerDay;
-        let s = 0;
-        for (let k = 0; k < slotsPerDay; k++) s += Math.pow(arr[k] - ideal, 2);
-        return s;
-      }
-
-      let improved = true;
-      let passes = 0;
-      while (improved && passes < 30) {
-        improved = false;
-        passes++;
-        for (let fi = 0; fi < fullDayIndices.length; fi++) {
-          const day = schedule[fullDayIndices[fi]];
-          for (let s1 = 0; s1 < slotsPerDay; s1++) {
-            for (let s2 = s1 + 1; s2 < slotsPerDay; s2++) {
-              const p1 = day.assigned[s1];
-              const p2 = day.assigned[s2];
-              if (!p1 || !p2 || p1.id === p2.id) continue;
-              const before = personDev(p1.id) + personDev(p2.id);
-              counts[p1.id][s1]--; counts[p1.id][s2]++;
-              counts[p2.id][s2]--; counts[p2.id][s1]++;
-              const after = personDev(p1.id) + personDev(p2.id);
-              if (after + 1e-9 < before) {
-                day.assigned[s1] = p2;
-                day.assigned[s2] = p1;
-                improved = true;
-              } else {
-                counts[p1.id][s1]++; counts[p1.id][s2]--;
-                counts[p2.id][s2]++; counts[p2.id][s1]--;
-              }
-            }
-          }
-        }
-      }
-
-      recalcLiveStatsFromSchedule();
-      renderRosterTableRows();
-      renderRosterStatsRows();
-      renderScheduleValidation();
-      saveAppState();
-
-      if (notify) {
-        if (balancedDayCount > 0) {
-          const skippedText = skippedDayCount ? ` Eksik hücreli ${skippedDayCount} gün değiştirilmedi.` : '';
-          showToast(`A-B-C çalışma alanları ${balancedDayCount} gün için matematiksel olarak dengelendi.${skippedText}`, 'success');
-        } else {
-          showToast('Dengelenecek eksiksiz gün bulunamadı.', 'warning');
-        }
-      }
-    }
-
-    // --- SONRAKİ AYA DEVRET (AY GEÇİŞİNDE 48 SAAT NÖBETİ ÖNLEYEN TEK TIK AKIŞ) ---
-    function carryoverToNextMonth() {
-      if (!state.scheduleResult?.schedule?.length) {
-        showToast('Önce bu ayın nöbet listesini oluşturmalısınız.', 'warning');
-        return;
-      }
-      const report = analyzeSchedule();
-      if (report.errors.length || report.missing) {
-        showToast('Önce mevcut çizelgedeki kural ihlallerini veya boş nöbetleri düzeltin.', 'error');
-        return;
-      }
-
-      const schedule = state.scheduleResult.schedule;
-      const lastDay = schedule[schedule.length - 1];
-      const lastDate = parseISODateStrict(lastDay.dateStr);
-      if (!lastDate) return;
-
-      const nextMonthFirst = new Date(Date.UTC(lastDate.getUTCFullYear(), lastDate.getUTCMonth() + 1, 1));
-      const targetYear = nextMonthFirst.getUTCFullYear();
-      const targetMonth = nextMonthFirst.getUTCMonth();
-      const restWindow = Math.max(state.restDays || 1, 3);
-
-      const confirmed = window.confirm(
-        `${MONTH_NAMES_TR[targetMonth]} ${targetYear} dönemine geçilecek.\n• Bu ayın son ${restWindow} gününde nöbet tutanlar otomatik "Önceki Ay Devir" olarak kaydedilecek.\n• Eski ayın izin ve nöbet talepleri temizlenecek.\n• Personel listesi ve birlikte/ayrı kuralları korunacak.\n\nDevam edilsin mi?`
-      );
-      if (!confirmed) return;
-
-      // Her personel için dönemin son gününden kaç gün önce son nöbetini tuttuğunu hesapla
-      const lastOffsetById = new Map();
-      for (let i = 0; i < schedule.length; i++) {
-        const offsetFromNextStart = schedule.length - i; // Son gün => 1, sondan 2. gün => 2
-        if (offsetFromNextStart <= restWindow) {
-          (schedule[i].assigned || []).forEach(a => {
-            if (a) lastOffsetById.set(String(a.id), offsetFromNextStart);
-          });
-        }
-      }
-
-      let carryoverCount = 0;
-      state.staffList.forEach(p => {
-        const off = lastOffsetById.get(String(p.id)) || 0;
-        p.prevDutyOffset = off;
-        if (off > 0 && off <= state.restDays) carryoverCount++;
-        p.excuses = [];
-        p.preferred = [];
-        p.target = '';
-        p.targetWk = '';
-        p.targetWe = '';
-        p.isSet = false;
-        p.isSetWk = false;
-        p.isSetWe = false;
-      });
-
-      state.scheduleResult = null;
-      if (elResultsSection) elResultsSection.classList.add('hidden');
-      if (elValidationPanel) elValidationPanel.classList.add('hidden');
-
-      ensureYearOptionExists(targetYear);
-      state.selectedYear = targetYear;
-      state.selectedMonth = targetMonth;
-      if (elSelectYear) elSelectYear.value = String(targetYear);
-      if (elSelectMonth) elSelectMonth.value = String(targetMonth);
-      setDateMode('monthYear', false);
-      renderStaffTable();
-      renderPairRulesUI();
-      updateStatistics();
-      saveAppState();
-      showToast(`${MONTH_NAMES_TR[targetMonth]} ${targetYear} dönemine geçildi. ${carryoverCount} personelin ay başı dinlenme devri otomatik işlendi!`, 'success');
-    }
-
-    // --- SONUÇ ÇİZELGESİ VE İSTATİSTİK TABLOSU RENDER ---
-    function renderScheduleOutput(shouldScroll = true) {
-      if (!state.scheduleResult) return;
-      if (elResultsSection) elResultsSection.classList.remove('hidden');
-      if (elScheduleSubhead) {
-        elScheduleSubhead.textContent = `Dönem: ${formatTRDate(state.startDate)} - ${formatTRDate(state.endDate)} | Nöbet Başına: ${elPeoplePerShift?.value || state.peoplePerShift} Kişi`;
-      }
-
-      const titles = getOfficialPeriodTitle();
-      const elDispHospital = document.getElementById('displayHospitalName');
-      const elDispTitle = document.getElementById('displayPeriodUnitTitle');
-      if (elDispHospital) elDispHospital.textContent = titles.hospital;
-      if (elDispTitle) elDispTitle.textContent = titles.fullTitle;
-
-      const requiredSlots = clampInt(elPeoplePerShift?.value, 1, 10, state.peoplePerShift || 1);
-      state.scheduleResult.totalUnassigned = state.scheduleResult.schedule.reduce((sum, day) => {
-        const assignedCount = Array.isArray(day.assigned) ? day.assigned.slice(0, requiredSlots).filter(Boolean).length : 0;
-        return sum + Math.max(0, requiredSlots - assignedCount);
-      }, 0);
-
-      renderRosterTableRows();
-      renderRosterStatsRows();
-      renderScheduleValidation();
-
-      if (shouldScroll && elResultsSection && typeof elResultsSection.scrollIntoView === 'function') {
-        elResultsSection.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-
-    function renderRosterTableRows() {
-      if (!state.scheduleResult?.schedule || !elRosterTableBody) return;
-      const schedule = state.scheduleResult.schedule;
-      const slotsPerDay = clampInt(elPeoplePerShift?.value, 1, 10, state.peoplePerShift || 1);
-      const titles = getOfficialPeriodTitle();
-      const activeSet = getActiveRangeDatesSet();
-
-      const elThead = document.getElementById('rosterThead') || elRosterTableBody.parentElement?.querySelector('thead');
-      if (elThead) {
-        let slotHeadersHtml = '';
-        for (let s = 0; s < slotsPerDay; s++) {
-          const letter = String.fromCharCode(65 + s);
-          const isLast = s === slotsPerDay - 1;
-          slotHeadersHtml += `<th class="py-2.5 px-4 ${isLast ? '' : 'border-r-2'} border-black font-black text-center text-xs sm:text-sm bg-white tracking-wider min-w-[190px]">${letter}</th>`;
-        }
-        elThead.innerHTML = `
-          <tr class="border-b-2 border-black text-xs sm:text-sm font-black uppercase tracking-wider bg-white">
-            <th class="py-2.5 px-1 w-11 min-w-[44px] border-r-2 border-black bg-white" title="Resmi Dönem Şeridi"></th>
-            <th class="py-2.5 px-3 w-32 min-w-[110px] border-r-2 border-black font-extrabold text-center">TARİH</th>
-            <th class="py-2.5 px-3 w-32 min-w-[110px] border-r-2 border-black font-extrabold text-center">GÜN</th>
-            ${slotHeadersHtml}
-          </tr>
-        `;
-      }
-
-      elRosterTableBody.innerHTML = '';
-
-      schedule.forEach((day, dayIndex) => {
-        const isHighlighted = day.isSpecialDay !== undefined ? day.isSpecialDay : day.isWeekend;
-        const tr = document.createElement('tr');
-        tr.style = `${isHighlighted ? 'background-color: #fff2cc;' : 'background-color: #ffffff;'} border-bottom: 1.5px solid #000000;`;
-
-        let verticalTd = '';
-        if (dayIndex === 0) {
-          verticalTd = `
-            <td rowspan="${schedule.length}" class="border-r-2 border-black bg-white p-2 align-middle text-center select-none" style="width: 44px; min-width: 44px;">
-              <div class="vertical-title text-black font-extrabold tracking-wider">${escapeHtml(titles.fullTitle)}</div>
-            </td>
-          `;
-        }
-
-        const holidayTag = day.holidayName
-          ? `<div class="text-[9px] font-bold text-amber-900 leading-tight mt-0.5">${escapeHtml(day.holidayName)}</div>`
-          : '';
-
-        const dateTd = `<td class="py-2 px-3 font-bold border-r-2 border-black text-center whitespace-nowrap">${formatOfficialDate(day.dateStr)}</td>`;
-        const dayTd = `<td class="py-2 px-3 font-bold border-r-2 border-black text-center whitespace-nowrap"><div>${escapeHtml(day.dayName)}</div>${holidayTag}</td>`;
-
-        let dutiesTd = '';
-        for (let s = 0; s < slotsPerDay; s++) {
-          const currentPerson = day.assigned[s] || null;
-          const isLast = s === slotsPerDay - 1;
-          const borderClass = isLast ? '' : 'border-r-2 border-black';
-          const printLabel = currentPerson ? currentPerson.name.toLocaleUpperCase('tr-TR') : 'BOŞ';
-
-          dutiesTd += `
-            <td class="p-1 ${borderClass} text-center align-middle">
-              <span class="print-only-inline font-extrabold text-xs text-black">${escapeHtml(printLabel)}</span>
-              <select data-day-idx="${dayIndex}" data-slot-idx="${s}" class="no-print roster-cell-select ${currentPerson ? '' : '!bg-rose-100 !text-rose-800 font-bold !border-rose-400'}" title="Değiştirmek için tıklayın">
-                <option value="" class="normal-case">-- ${currentPerson ? 'Boş Bırak' : 'Nöbetçi Seçin'} --</option>
-                ${state.staffList.map(person => {
-                  const isExcused = getActivePersonExcuses(person, activeSet).includes(day.dateStr);
-                  const isPreferred = getActivePersonPreferred(person, activeSet).includes(day.dateStr);
-                  const isSelected = currentPerson && currentPerson.id === person.id;
-                  let suffix = '';
-                  if (isExcused) suffix = ' 🚫';
-                  if (isPreferred) suffix = ' ⭐';
-                  return `<option value="${escapeHtml(person.id)}" ${isSelected ? 'selected' : ''} class="${isExcused ? 'text-rose-600 font-semibold' : isPreferred ? 'text-emerald-700 font-bold' : ''}">${escapeHtml(person.name.toLocaleUpperCase('tr-TR'))}${suffix}</option>`;
-                }).join('')}
-              </select>
-            </td>
-          `;
-        }
-
-        tr.innerHTML = verticalTd + dateTd + dayTd + dutiesTd;
-        elRosterTableBody.appendChild(tr);
-      });
-
-      elRosterTableBody.querySelectorAll('.roster-cell-select').forEach(sel => {
-        sel.addEventListener('change', (e) => {
-          const dayIdx = Number.parseInt(e.target.dataset.dayIdx, 10);
-          const slotIdx = Number.parseInt(e.target.dataset.slotIdx, 10);
-          const scheduleDay = state.scheduleResult.schedule[dayIdx];
-          if (!scheduleDay) return;
-          const newId = e.target.value;
-          const person = newId ? state.staffList.find(p => p.id === newId) : null;
-
-          scheduleDay.assigned[slotIdx] = person ? { id: person.id, name: person.name } : null;
-          state.scheduleResult.totalUnassigned = state.scheduleResult.schedule.reduce((sum, d) => sum + d.assigned.filter(x => !x).length, 0);
-          recalcLiveStatsFromSchedule();
-          renderRosterTableRows();
-          renderRosterStatsRows();
-          renderScheduleValidation();
-          const report = analyzeSchedule();
-
-          if (report.errors.length) {
-            showToast(`Değişiklik kaydedildi. Kural ihlali: ${report.errors[0]}`, 'warning');
-          } else if (report.missing) {
-            showToast(`Değişiklik kaydedildi ancak ${report.missing} boş nöbet pozisyonu var.`, 'warning');
-          } else if (report.warnings.length) {
-            showToast('Değişiklik kaydedildi; kişi başı hedef sayılarında sapma var.', 'warning');
-          } else {
-            showToast('Manuel değişiklik kaydedildi ve tüm kurallar doğrulandı.', 'success');
-          }
-          saveAppState();
-        });
-      });
-    }
-
-    function recalcLiveStatsFromSchedule() {
-      if (!state.scheduleResult?.schedule) return;
-      const existing = new Map((state.scheduleResult.staffSummary || []).map(p => [p.id, p]));
-      state.scheduleResult.staffSummary = state.staffList.map(p => {
-        const q = state.scheduleResult.quotas?.byId?.[p.id] || {};
-        return {
-          ...(existing.get(p.id) || {}),
-          id: p.id,
-          name: p.name,
-          targetTotal: q.total ?? null,
-          targetWk: q.wk ?? null,
-          targetWe: q.we ?? null,
-          assignedTotal: 0,
-          assignedWk: 0,
-          assignedWe: 0
-        };
-      });
-      state.scheduleResult.schedule.forEach(day => {
-        const isSpec = day.isSpecialDay !== undefined ? day.isSpecialDay : day.isWeekend;
-        (day.assigned || []).forEach(a => {
-          if (!a) return;
-          const target = state.scheduleResult.staffSummary.find(p => p.id === a.id);
-          if (!target) return;
-          target.assignedTotal++;
-          if (isSpec) target.assignedWe++;
-          else target.assignedWk++;
-        });
-      });
-    }
-
-    function formatAssignedDayLabels(schedule, personId) {
-      const periodMonths = new Set(schedule.map(day => day.dateStr.slice(0, 7)));
-      const periodYears = new Set(schedule.map(day => day.dateStr.slice(0, 4)));
-      return schedule
-        .filter(day => (day.assigned || []).some(a => a && a.id === personId))
-        .map(day => {
-          const [year, month, dayNumber] = day.dateStr.split('-');
-          const shortDay = String(parseInt(dayNumber, 10));
-          if (periodMonths.size === 1) return shortDay;
-          if (periodYears.size === 1) return `${shortDay}.${parseInt(month, 10)}`;
-          return `${shortDay}.${month}.${year}`;
-        });
-    }
-
-    function renderRosterStatsRows() {
-      if (!elStatsTableBody || !state.scheduleResult) return;
-      elStatsTableBody.innerHTML = '';
-
-      const summary = state.scheduleResult.staffSummary;
-      const schedule = state.scheduleResult.schedule;
-      const days = getDaysBetween(state.startDate, state.endDate);
-      const activeSet = getActiveRangeDatesSet(days);
-      const slotsPerDay = clampInt(elPeoplePerShift?.value, 1, 10, state.peoplePerShift || 1);
-      const maxGapLimit = clampInt(state.maxGapDays, 1, 30, 4);
-      const staffStationCounts = getStaffStationCounts();
-
-      if (elStatsReportThead) {
-        elStatsReportThead.innerHTML = `
-          <tr class="bg-slate-50 text-slate-700 text-xs font-semibold uppercase tracking-wider border-b border-slate-200">
-            <th class="py-3 px-4 w-52">Personel Adı</th>
-            <th class="py-3 px-4">Nöbet Günleri</th>
-            <th class="py-3 px-4 text-center font-bold text-indigo-800 bg-indigo-50/50">Alan Dağılım Özeti</th>
-            <th class="py-3 px-4 text-center">Hafta İçi</th>
-            <th class="py-3 px-4 text-center">Özel Gün (H.Sonu/Tatil)</th>
-            <th class="py-3 px-4 text-center font-bold text-teal-800 bg-teal-50/60">Toplam Nöbet</th>
-          </tr>
-        `;
-      }
-
-      summary.forEach(person => {
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50 transition border-b border-slate-100';
-
-        const assignedIndices = [];
-        schedule.forEach((day, index) => {
-          if ((day.assigned || []).some(a => a && a.id === person.id)) assignedIndices.push(index);
-        });
-        const assignedDays = formatAssignedDayLabels(schedule, person.id);
-        const groupExcuses = getGroupExcuseSetForPerson(person.id, activeSet);
-
-        let maxEffectiveGap = 0;
-        let maxCalendarGap = 0;
-        for (let i = 1; i < assignedIndices.length; i++) {
-          const calGap = assignedIndices[i] - assignedIndices[i - 1] - 1;
-          const effGap = countUnexcusedGap(assignedIndices[i - 1], assignedIndices[i], days, groupExcuses);
-          if (calGap > maxCalendarGap) maxCalendarGap = calGap;
-          if (effGap > maxEffectiveGap) maxEffectiveGap = effGap;
-        }
-
-        let gapInfoBadge = '';
-        if (assignedDays.length > 1) {
-          const isOver = maxEffectiveGap > maxGapLimit;
-          const calNote = maxCalendarGap > maxEffectiveGap ? ` (izin dahil ${maxCalendarGap}g)` : '';
-          gapInfoBadge = `
-            <span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded ml-2 ${isOver ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-slate-100 text-slate-600'}" title="İki nöbet arasındaki izin hariç en uzun boş gün sayısı">
-              <span>💤 En çok ${maxEffectiveGap} gün ara${calNote}</span>
-            </span>
-          `;
-        }
-
-        const daysText = assignedDays.length > 0
-          ? `<span class="tracking-wide">${assignedDays.join(', ')}</span> ${gapInfoBadge}`
-          : '<span class="text-slate-400 italic">Nöbet yok</span>';
-
-        const stationCounts = staffStationCounts[person.id] || new Array(slotsPerDay).fill(0);
-        const summaryParts = [];
-        for (let s = 0; s < slotsPerDay; s++) {
-          summaryParts.push(`${stationCounts[s]}${String.fromCharCode(65 + s)}`);
-        }
-        const summaryBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-md font-extrabold text-xs bg-indigo-50 text-indigo-800 border border-indigo-200 tracking-wide">${summaryParts.join(' &bull; ')}</span>`;
-
-        tr.innerHTML = `
-          <td class="py-3 px-4 font-bold text-slate-800">${escapeHtml(person.name.toLocaleUpperCase('tr-TR'))}</td>
-          <td class="py-3 px-4 font-bold text-teal-900 text-xs sm:text-sm leading-relaxed">${daysText}</td>
-          <td class="py-3 px-4 text-center">${summaryBadge}</td>
-          <td class="py-3 px-4 text-center font-medium text-slate-700">${person.assignedWk}</td>
-          <td class="py-3 px-4 text-center font-medium text-slate-700">${person.assignedWe}</td>
-          <td class="py-3 px-4 text-center font-extrabold text-teal-800 bg-teal-50/40">${person.assignedTotal ?? (person.assignedWk + person.assignedWe)}</td>
-        `;
-        elStatsTableBody.appendChild(tr);
-      });
-    }
-
-    // =========================================================================
-    // %100 ÇEVRİMDIŞI, BAĞIMSIZ OOXML (.XLSX) ÜRETİCİ (İNTERNET GEREKTİRMEZ)
-    // =========================================================================
-    const XLSX_ENGINE = (() => {
-      // IEEE 802.3 CRC-32 Tablosu
-      const crcTable = new Uint32Array(256);
-      for (let i = 0; i < 256; i++) {
-        let c = i;
-        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
-        crcTable[i] = c >>> 0;
-      }
-      function crc32(bytes) {
-        let crc = 0xFFFFFFFF;
-        for (let i = 0; i < bytes.length; i++) crc = crcTable[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
-        return (crc ^ 0xFFFFFFFF) >>> 0;
-      }
-
-      const encoder = new TextEncoder();
-
-      function xmlEscape(str) {
-        return String(str ?? '')
-          .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&apos;');
-      }
-
-      function colIndexToLetter(colIndex) {
-        let n = colIndex + 1;
-        let s = '';
-        while (n > 0) {
-          const r = (n - 1) % 26;
-          s = String.fromCharCode(65 + r) + s;
-          n = Math.floor((n - 1) / 26);
-        }
-        return s;
-      }
-
-      function buildZip(entries) {
-        const localParts = [];
-        const centralParts = [];
-        let offset = 0;
-
-        for (const entry of entries) {
-          const nameBytes = encoder.encode(entry.name);
-          const dataBytes = typeof entry.content === 'string' ? encoder.encode(entry.content) : entry.content;
-          const crc = crc32(dataBytes);
-          const size = dataBytes.length;
-
-          // Local File Header (30 + nameLen)
-          const lfh = new Uint8Array(30 + nameBytes.length);
-          const lv = new DataView(lfh.buffer);
-          lv.setUint32(0, 0x04034b50, true);
-          lv.setUint16(4, 20, true);       // version needed
-          lv.setUint16(6, 0x0800, true);   // UTF-8 flag
-          lv.setUint16(8, 0, true);        // STORE (no compression)
-          lv.setUint16(10, 0, true);       // mod time
-          lv.setUint16(12, 0x5421, true);  // mod date
-          lv.setUint32(14, crc, true);
-          lv.setUint32(18, size, true);
-          lv.setUint32(22, size, true);
-          lv.setUint16(26, nameBytes.length, true);
-          lv.setUint16(28, 0, true);
-          lfh.set(nameBytes, 30);
-
-          localParts.push(lfh, dataBytes);
-
-          // Central Directory Header (46 + nameLen)
-          const cdh = new Uint8Array(46 + nameBytes.length);
-          const cv = new DataView(cdh.buffer);
-          cv.setUint32(0, 0x02014b50, true);
-          cv.setUint16(4, 20, true);
-          cv.setUint16(6, 20, true);
-          cv.setUint16(8, 0x0800, true);
-          cv.setUint16(10, 0, true);
-          cv.setUint16(12, 0, true);
-          cv.setUint16(14, 0x5421, true);
-          cv.setUint32(16, crc, true);
-          cv.setUint32(20, size, true);
-          cv.setUint32(24, size, true);
-          cv.setUint16(28, nameBytes.length, true);
-          cv.setUint16(30, 0, true);
-          cv.setUint16(32, 0, true);
-          cv.setUint16(34, 0, true);
-          cv.setUint16(36, 0, true);
-          cv.setUint32(38, 0, true);
-          cv.setUint32(42, offset, true);
-          cdh.set(nameBytes, 46);
-          centralParts.push(cdh);
-
-          offset += lfh.length + size;
-        }
-
-        const cdSize = centralParts.reduce((s, p) => s + p.length, 0);
-        const eocd = new Uint8Array(22);
-        const ev = new DataView(eocd.buffer);
-        ev.setUint32(0, 0x06054b50, true);
-        ev.setUint16(4, 0, true);
-        ev.setUint16(6, 0, true);
-        ev.setUint16(8, entries.length, true);
-        ev.setUint16(10, entries.length, true);
-        ev.setUint32(12, cdSize, true);
-        ev.setUint32(16, offset, true);
-        ev.setUint16(20, 0, true);
-
-        const totalSize = offset + cdSize + eocd.length;
-        const out = new Uint8Array(totalSize);
-        let pos = 0;
-        for (const p of localParts) { out.set(p, pos); pos += p.length; }
-        for (const p of centralParts) { out.set(p, pos); pos += p.length; }
-        out.set(eocd, pos);
-        return out;
-      }
-
-      // Stil indeksleri (styles.xml cellXfs ile birebir eşleşir)
-      const STYLES = {
-        DEFAULT: 0,
-        TITLE: 1,          // Bold 11, center, borderless
-        LEGEND: 2,         // Italic 9.5, left, borderless
-        HEADER_SLATE: 3,   // Bold 11, center, #F1F5F9, border
-        HEADER_TEAL: 4,    // Bold 10.5 white, center, #00897B, border
-        HEADER_TEAL_L: 5,  // Bold 10.5 white, left, #00897B, border
-        HEADER_DARK: 6,    // Bold 10 white, center, #334155, border
-        SUBHEADER: 7,      // Bold 9 #1E293B, center, #E2E8F0, border
-        CELL_WHITE: 8,     // Bold 10.5 black, center, #FFFFFF, border
-        CELL_WHITE_L: 9,   // Bold 10.5 black, left, #FFFFFF, border
-        CELL_YELLOW: 10,   // Bold 10.5 black, center, #FFF2CC, border
-        CELL_VERTICAL: 11, // Bold 10 black, center, rotation 90, wrap, #FFFFFF, border
-        CELL_GREEN: 12,    // Bold 11 #065F46, center, #D1FAE5, border (24s nöbet)
-        CELL_RED: 13,      // Bold 10.5 #991B1B, center, #FEE2E2, border (İzin)
-        CELL_TEAL_LT: 14,  // Bold 10.5 #004D40, center, #E0F2F1, border (Toplam)
-        CELL_INDIGO: 15,   // Bold 10 #3730A3, center, #E0E7FF, border (Alan özeti)
-        CELL_SLATE_B: 16,  // Bold 10.5 black, center, #F1F5F9, border (Alt toplam)
-        SIGNATURE: 17,     // Bold 10 black, center, top-align, wrap, borderless
-        CELL_DAYS_L: 18    // Bold 9.5 #004D40, left, wrap, #FFFFFF, border
-      };
-
-      function buildStylesXml() {
-        return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
-  <fonts count="11">
-    <font><sz val="10.5"/><color rgb="FF000000"/><name val="Calibri"/></font>
-    <font><b/><sz val="11"/><color rgb="FF000000"/><name val="Calibri"/></font>
-    <font><i/><sz val="9.5"/><color rgb="FF334155"/><name val="Calibri"/></font>
-    <font><b/><sz val="10.5"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
-    <font><b/><sz val="9"/><color rgb="FF1E293B"/><name val="Calibri"/></font>
-    <font><b/><sz val="10.5"/><color rgb="FF000000"/><name val="Calibri"/></font>
-    <font><b/><sz val="10"/><color rgb="FF000000"/><name val="Calibri"/></font>
-    <font><b/><sz val="11"/><color rgb="FF065F46"/><name val="Calibri"/></font>
-    <font><b/><sz val="10.5"/><color rgb="FF991B1B"/><name val="Calibri"/></font>
-    <font><b/><sz val="10"/><color rgb="FF004D40"/><name val="Calibri"/></font>
-    <font><b/><sz val="10"/><color rgb="FF3730A3"/><name val="Calibri"/></font>
-  </fonts>
-  <fills count="12">
-    <fill><patternFill patternType="none"/></fill>
-    <fill><patternFill patternType="gray125"/></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FFFFFFFF"/><bgColor indexed="64"/></patternFill></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FFFFF2CC"/><bgColor indexed="64"/></patternFill></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FFF1F5F9"/><bgColor indexed="64"/></patternFill></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FF00897B"/><bgColor indexed="64"/></patternFill></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FF334155"/><bgColor indexed="64"/></patternFill></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FFE2E8F0"/><bgColor indexed="64"/></patternFill></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FFD1FAE5"/><bgColor indexed="64"/></patternFill></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FFFEE2E2"/><bgColor indexed="64"/></patternFill></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FFE0F2F1"/><bgColor indexed="64"/></patternFill></fill>
-    <fill><patternFill patternType="solid"><fgColor rgb="FFE0E7FF"/><bgColor indexed="64"/></patternFill></fill>
-  </fills>
-  <borders count="2">
-    <border><left/><right/><top/><bottom/><diagonal/></border>
-    <border>
-      <left style="thin"><color rgb="FF000000"/></left>
-      <right style="thin"><color rgb="FF000000"/></right>
-      <top style="thin"><color rgb="FF000000"/></top>
-      <bottom style="thin"><color rgb="FF000000"/></bottom>
-      <diagonal/>
-    </border>
-  </borders>
-  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
-  <cellXfs count="19">
-    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
-    <xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
-    <xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
-    <xf numFmtId="0" fontId="1" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
-    <xf numFmtId="0" fontId="3" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
-    <xf numFmtId="0" fontId="3" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
-    <xf numFmtId="0" fontId="3" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
-    <xf numFmtId="0" fontId="4" fillId="7" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
-    <xf numFmtId="0" fontId="5" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
-    <xf numFmtId="0" fontId="5" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
-    <xf numFmtId="0" fontId="5" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
-    <xf numFmtId="0" fontId="6" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" textRotation="90" wrapText="1"/></xf>
-    <xf numFmtId="0" fontId="7" fillId="8" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
-    <xf numFmtId="0" fontId="8" fillId="9" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
-    <xf numFmtId="0" fontId="9" fillId="10" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
-    <xf numFmtId="0" fontId="10" fillId="11" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
-    <xf numFmtId="0" fontId="5" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
-    <xf numFmtId="0" fontId="6" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="top" wrapText="1"/></xf>
-    <xf numFmtId="0" fontId="9" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
-  </cellXfs>
-</styleSheet>`;
-      }
-
-      function buildWorksheetXml(sheet) {
-        const colsXml = (sheet.colWidths || []).map((w, idx) =>
-          `<col min="${idx + 1}" max="${idx + 1}" width="${w}" customWidth="1"/>`
-        ).join('');
-
-        // Her satırın hücre haritası (merge edilen hücrelere kenarlık uygulanabilsin diye)
-        const rowsXml = sheet.rows.map((rowObj, rIdx) => {
-          const rNum = rIdx + 1;
-          const htAttr = rowObj.height ? ` ht="${rowObj.height}" customHeight="1"` : '';
-          const cellsXml = (rowObj.cells || []).map((cell, cIdx) => {
-            if (!cell) return '';
-            const ref = `${colIndexToLetter(cIdx)}${rNum}`;
-            const sAttr = cell.s !== undefined ? ` s="${cell.s}"` : '';
-            if (cell.t === 'n' && typeof cell.v === 'number' && Number.isFinite(cell.v)) {
-              return `<c r="${ref}"${sAttr}><v>${cell.v}</v></c>`;
-            }
-            const text = String(cell.v ?? '');
-            if (!text) return `<c r="${ref}"${sAttr}/>`;
-            return `<c r="${ref}"${sAttr} t="inlineStr"><is><t xml:space="preserve">${xmlEscape(text)}</t></is></c>`;
-          }).join('');
-          return `<row r="${rNum}"${htAttr}>${cellsXml}</row>`;
-        }).join('');
-
-        const merges = sheet.merges || [];
-        const mergesXml = merges.length
-          ? `<mergeCells count="${merges.length}">${merges.map(m => `<mergeCell ref="${colIndexToLetter(m.c1)}${m.r1 + 1}:${colIndexToLetter(m.c2)}${m.r2 + 1}"/>`).join('')}</mergeCells>`
-          : '';
-
-        const orientation = sheet.landscape ? 'landscape' : 'portrait';
-        return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
-  <sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>
-  <sheetViews><sheetView workbookViewId="0"/></sheetViews>
-  <sheetFormatPr defaultRowHeight="20"/>
-  ${colsXml ? `<cols>${colsXml}</cols>` : ''}
-  <sheetData>${rowsXml}</sheetData>
-  ${mergesXml}
-  <pageMargins left="0.3" right="0.3" top="0.4" bottom="0.4" header="0.2" footer="0.2"/>
-  <pageSetup paperSize="9" orientation="${orientation}" fitToWidth="1" fitToHeight="${sheet.fitToHeight ?? 1}"/>
-</worksheet>`;
-      }
-
-      function buildWorkbookBytes(sheets) {
-        const safeSheets = sheets.map((sh, i) => ({
-          ...sh,
-          safeName: String(sh.name || `Sayfa_${i + 1}`).replace(/[\[\]\:\*\?\/\\]/g, '_').slice(0, 31)
-        }));
-
-        const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
-  <Default Extension="xml" ContentType="application/xml"/>
-  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
-  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
-  ${safeSheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}
-</Types>`;
-
-        const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
-</Relationships>`;
-
-        const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
-  <sheets>
-    ${safeSheets.map((sh, i) => `<sheet name="${xmlEscape(sh.safeName)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}
-  </sheets>
-</workbook>`;
-
-        const wbRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  ${safeSheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}
-  <Relationship Id="rId${safeSheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
-</Relationships>`;
-
-        const zipEntries = [
-          { name: '[Content_Types].xml', content: contentTypes },
-          { name: '_rels/.rels', content: rootRels },
-          { name: 'xl/workbook.xml', content: workbookXml },
-          { name: 'xl/_rels/workbook.xml.rels', content: wbRels },
-          { name: 'xl/styles.xml', content: buildStylesXml() }
-        ];
-        safeSheets.forEach((sh, i) => {
-          zipEntries.push({ name: `xl/worksheets/sheet${i + 1}.xml`, content: buildWorksheetXml(sh) });
-        });
-        return buildZip(zipEntries);
-      }
-
-      function downloadWorkbook(sheets, filename) {
-        const bytes = buildWorkbookBytes(sheets);
-        const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename.endsWith('.xlsx') ? filename : `${filename}.xlsx`;
-        a.style.display = 'none';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
-        return bytes;
-      }
-
-      return { STYLES, buildWorkbookBytes, downloadWorkbook };
-    })();
-
-    // İmza bloğunu aynı çalışma sayfasının altına ekleyen yardımcı
-    function appendSignatureBlockToSheet(rows, merges, totalCols) {
-      const S = XLSX_ENGINE.STYLES;
-      rows.push({ height: 14, cells: [] });
-      const sigRowIdx = rows.length;
-      const c1End = Math.max(0, Math.floor(totalCols / 3) - 1);
-      const c2Start = c1End + 1;
-      const c2End = Math.max(c2Start, Math.floor((2 * totalCols) / 3) - 1);
-      const c3Start = Math.min(totalCols - 1, c2End + 1);
-      const c3End = totalCols - 1;
-
-      const sigCells = new Array(totalCols).fill(null);
-      sigCells[0] = { v: 'Düzenleyen\n\n\nNöbet Sorumlusu', s: S.SIGNATURE };
-      sigCells[c2Start] = { v: 'Kontrol Eden\n\n\nBirim Sorumlusu', s: S.SIGNATURE };
-      if (c3Start > c2End) {
-        sigCells[c3Start] = { v: 'Onaylayan\n\n\nBaşhekim / Kurum Amiri', s: S.SIGNATURE };
-      }
-      rows.push({ height: 64, cells: sigCells });
-
-      if (c1End > 0) merges.push({ r1: sigRowIdx, c1: 0, r2: sigRowIdx, c2: c1End });
-      if (c2End > c2Start) merges.push({ r1: sigRowIdx, c1: c2Start, r2: sigRowIdx, c2: c2End });
-      if (c3End > c3Start) merges.push({ r1: sigRowIdx, c1: c3Start, r2: sigRowIdx, c2: c3End });
-    }
-
-    // 1. FORMAT: RESMİ NORMAL NÖBET LİSTESİ (.XLSX — İMZALAR AYNI SAYFA ALTINDA)
-    function buildNormalExcelSheets() {
-      const S = XLSX_ENGINE.STYLES;
-      const schedule = state.scheduleResult.schedule;
-      const slotsPerDay = clampInt(elPeoplePerShift?.value, 1, 10, state.peoplePerShift || 1);
-      const titles = getOfficialPeriodTitle();
-      const totalCols = 3 + slotsPerDay; // Dikey başlık + Tarih + Gün + A,B,C...
-
-      const rows = [];
-      const merges = [];
-      const titleLines = ['T.C.', 'SAĞLIK BAKANLIĞI', titles.hospital, titles.fullTitle];
-      titleLines.forEach((line, idx) => {
-        const cells = new Array(totalCols).fill(null);
-        cells[0] = { v: line, s: S.TITLE };
-        rows.push({ height: idx < 2 ? 18 : 21, cells });
-        merges.push({ r1: idx, c1: 0, r2: idx, c2: totalCols - 1 });
-      });
-
-      // Tablo başlık satırı (Satır 5)
-      const headerCells = [
-        { v: '', s: S.HEADER_SLATE },
-        { v: 'TARİH', s: S.HEADER_SLATE },
-        { v: 'GÜN', s: S.HEADER_SLATE }
-      ];
-      for (let s = 0; s < slotsPerDay; s++) {
-        headerCells.push({ v: String.fromCharCode(65 + s), s: S.HEADER_SLATE });
-      }
-      rows.push({ height: 24, cells: headerCells });
-
-      // Günlük satırlar
-      const firstDataRow = rows.length;
-      schedule.forEach((day, idx) => {
-        const isSpec = day.isSpecialDay !== undefined ? day.isSpecialDay : day.isWeekend;
-        const cellStyle = isSpec ? S.CELL_YELLOW : S.CELL_WHITE;
-        const dayText = day.holidayName ? `${day.dayName} (${day.holidayName})` : day.dayName;
-        const rowCells = [
-          { v: idx === 0 ? titles.fullTitle : '', s: S.CELL_VERTICAL },
-          { v: formatOfficialDate(day.dateStr), s: cellStyle },
-          { v: dayText, s: cellStyle }
-        ];
-        for (let s = 0; s < slotsPerDay; s++) {
-          const p = day.assigned[s];
-          rowCells.push({ v: p ? p.name.trim().toLocaleUpperCase('tr-TR') : 'BOŞ', s: p ? cellStyle : S.CELL_RED });
-        }
-        rows.push({ height: 21, cells: rowCells });
-      });
-      if (schedule.length > 1) {
-        merges.push({ r1: firstDataRow, c1: 0, r2: firstDataRow + schedule.length - 1, c2: 0 });
-      }
-
-      // İmza bloğu doğrudan aynı sayfanın altında!
-      appendSignatureBlockToSheet(rows, merges, totalCols);
-
-      const colWidths = [5.5, 13, 20];
-      for (let s = 0; s < slotsPerDay; s++) colWidths.push(27);
-
-      // Sayfa 2: Personel İcmal ve Alan Dağılım Raporu
-      const staffStationCounts = getStaffStationCounts();
-      const reportRows = [];
-      const reportMerges = [];
-      reportRows.push({
-        height: 24,
-        cells: [
-          { v: `${titles.fullTitle} — PERSONEL DAĞILIM RAPORU`, s: S.HEADER_TEAL_L },
-          { v: '', s: S.HEADER_TEAL_L },
-          { v: '', s: S.HEADER_TEAL_L },
-          { v: '', s: S.HEADER_TEAL_L },
-          { v: '', s: S.HEADER_TEAL_L },
-          { v: '', s: S.HEADER_TEAL_L }
-        ]
-      });
-      reportMerges.push({ r1: 0, c1: 0, r2: 0, c2: 5 });
-      reportRows.push({
-        height: 22,
-        cells: [
-          { v: 'Personel Adı Soyadı', s: S.HEADER_SLATE },
-          { v: 'Nöbet Günleri', s: S.HEADER_SLATE },
-          { v: 'Alan Dağılımı', s: S.HEADER_SLATE },
-          { v: 'Hafta İçi', s: S.HEADER_SLATE },
-          { v: 'Özel Gün', s: S.HEADER_SLATE },
-          { v: 'Toplam', s: S.HEADER_SLATE }
-        ]
-      });
-
-      state.staffList.forEach(p => {
-        const counts = staffStationCounts[p.id] || new Array(slotsPerDay).fill(0);
-        const sumParts = counts.map((c, s) => `${c}${String.fromCharCode(65 + s)}`).join(' - ');
-        const assignedDays = formatAssignedDayLabels(schedule, p.id);
-        const pStat = state.scheduleResult.staffSummary.find(s => s.id === p.id) || { assignedWk: 0, assignedWe: 0, assignedTotal: 0 };
-        reportRows.push({
-          height: 21,
-          cells: [
-            { v: p.name.trim().toLocaleUpperCase('tr-TR'), s: S.CELL_WHITE_L },
-            { v: assignedDays.length ? assignedDays.join(', ') : '-', s: S.CELL_DAYS_L },
-            { v: sumParts, s: S.CELL_INDIGO },
-            { v: pStat.assignedWk, t: 'n', s: S.CELL_WHITE },
-            { v: pStat.assignedWe, t: 'n', s: S.CELL_YELLOW },
-            { v: pStat.assignedTotal ?? (pStat.assignedWk + pStat.assignedWe), t: 'n', s: S.CELL_TEAL_LT }
-          ]
-        });
-      });
-
-      return [
-        { name: 'Nobet_Listesi', rows, merges, colWidths, landscape: slotsPerDay > 4, fitToHeight: 1 },
-        { name: 'Personel_Raporu', rows: reportRows, merges: reportMerges, colWidths: [28, 38, 18, 11, 11, 11], landscape: false, fitToHeight: 0 }
-      ];
-    }
-
-    function exportExcelNormalList() {
-      if (!state.scheduleResult) {
-        showToast('Önce nöbet listesini oluşturmalısınız!', 'warning');
-        return;
-      }
-      if (!canExportSchedule()) return;
-      try {
-        const sheets = buildNormalExcelSheets();
-        XLSX_ENGINE.downloadWorkbook(sheets, `Nobet_Listesi_${state.startDate}_${state.endDate}.xlsx`);
-        showToast('Resmi nöbet listesi çevrimdışı Excel (.xlsx) olarak indirildi.', 'success');
-      } catch (err) {
-        console.error(err);
-        showToast(`Excel oluşturulamadı: ${err.message}`, 'error');
-      }
-    }
-
-    // 2. FORMAT: RESMİ KURUM PUANTAJ CETVELİ (.XLSX — TEK SAYFA, GERÇEK SAYILAR, İMZALAR ALTINDA)
-    function buildPuantajExcelSheets() {
-      const S = XLSX_ENGINE.STYLES;
-      const schedule = state.scheduleResult.schedule;
-      const days = getDaysBetween(state.startDate, state.endDate);
-      const activeSet = getActiveRangeDatesSet(days);
-      const totalDays = days.length;
-      const staffList = state.staffList;
-      const titles = getOfficialPeriodTitle();
-      const totalCols = 2 + totalDays + 3; // S.No + İsim + Günler + (H.İçi, Özel Gün, Toplam)
-      const dayShortNames = ['Pz', 'Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct'];
-
-      const rows = [];
-      const merges = [];
-      const titleLines = ['T.C.', 'SAĞLIK BAKANLIĞI', titles.hospital, `${titles.fullTitle} PUANTAJ CETVELİ`];
-      titleLines.forEach((line, idx) => {
-        const cells = new Array(totalCols).fill(null);
-        cells[0] = { v: line, s: S.TITLE };
-        rows.push({ height: idx < 2 ? 18 : 21, cells });
-        merges.push({ r1: idx, c1: 0, r2: idx, c2: totalCols - 1 });
-      });
-
-      // Kısaltmalar satırı
-      const legendCells = new Array(totalCols).fill(null);
-      legendCells[0] = { v: 'Kısaltmalar: [24] 24 Saat Nöbet   |   [İ] Mazeret / İzin   |   Sarı sütunlar: Hafta Sonu / Resmi Tatil', s: S.LEGEND };
-      rows.push({ height: 18, cells: legendCells });
-      merges.push({ r1: 4, c1: 0, r2: 4, c2: totalCols - 1 });
-
-      // Satır 5: Gün Numaraları
-      const rowDayNums = [
-        { v: 'S.No', s: S.HEADER_TEAL },
-        { v: 'Personel Adı Soyadı', s: S.HEADER_TEAL_L }
-      ];
-      days.forEach(day => {
-        const dayNum = parseInt(day.dateStr.split('-')[2], 10);
-        rowDayNums.push({ v: dayNum, t: 'n', s: day.isSpecialDay ? S.CELL_YELLOW : S.HEADER_TEAL });
-      });
-      rowDayNums.push(
-        { v: 'H.İçi', s: S.HEADER_DARK },
-        { v: 'Özel', s: S.HEADER_DARK },
-        { v: 'Toplam', s: S.HEADER_DARK }
-      );
-      rows.push({ height: 21, cells: rowDayNums });
-
-      // Satır 6: Gün Kısaltmaları
-      const rowDayNames = [
-        { v: '', s: S.HEADER_TEAL },
-        { v: 'Gün', s: S.HEADER_TEAL_L }
-      ];
-      days.forEach(day => {
-        rowDayNames.push({ v: dayShortNames[day.dayIndex] || '', s: day.isSpecialDay ? S.CELL_YELLOW : S.SUBHEADER });
-      });
-      rowDayNames.push(
-        { v: '(N)', s: S.HEADER_DARK },
-        { v: '(N)', s: S.HEADER_DARK },
-        { v: '(Top)', s: S.HEADER_DARK }
-      );
-      rows.push({ height: 18, cells: rowDayNames });
-
-      // Personel satırları (sayısal hücreler gerçek Excel sayısı t: 'n'!)
-      let totalWkSum = 0, totalWeSum = 0, grandSum = 0;
-      staffList.forEach((person, pIdx) => {
-        const pStat = state.scheduleResult.staffSummary.find(s => s.id === person.id) || { assignedWk: 0, assignedWe: 0, assignedTotal: 0 };
-        const pTotal = pStat.assignedTotal ?? (pStat.assignedWk + pStat.assignedWe);
-        totalWkSum += pStat.assignedWk;
-        totalWeSum += pStat.assignedWe;
-        grandSum += pTotal;
-
-        const personExcuses = new Set(getActivePersonExcuses(person, activeSet));
-        const pCells = [
-          { v: pIdx + 1, t: 'n', s: S.CELL_WHITE },
-          { v: person.name.trim().toLocaleUpperCase('tr-TR'), s: S.CELL_WHITE_L }
-        ];
-        days.forEach((day, dIdx) => {
-          const isOnDuty = schedule[dIdx] && (schedule[dIdx].assigned || []).some(a => a && a.id === person.id);
-          const isExcuse = personExcuses.has(day.dateStr);
-          if (isOnDuty) {
-            pCells.push({ v: 24, t: 'n', s: S.CELL_GREEN });
-          } else if (isExcuse) {
-            pCells.push({ v: 'İ', s: S.CELL_RED });
-          } else {
-            pCells.push({ v: '', s: day.isSpecialDay ? S.CELL_YELLOW : S.CELL_WHITE });
-          }
-        });
-        pCells.push(
-          { v: pStat.assignedWk, t: 'n', s: S.CELL_WHITE },
-          { v: pStat.assignedWe, t: 'n', s: S.CELL_WHITE },
-          { v: pTotal, t: 'n', s: S.CELL_TEAL_LT }
-        );
-        rows.push({ height: 21, cells: pCells });
-      });
-
-      // Günlük Nöbetçi Toplamı satırı
-      const sumCells = [
-        { v: '', s: S.HEADER_TEAL },
-        { v: 'GÜNLÜK NÖBETÇİ TOPLAMI', s: S.HEADER_TEAL_L }
-      ];
-      days.forEach((_, dIdx) => {
-        const cnt = schedule[dIdx] ? (schedule[dIdx].assigned || []).filter(Boolean).length : 0;
-        sumCells.push({ v: cnt, t: 'n', s: S.CELL_SLATE_B });
-      });
-      sumCells.push(
-        { v: totalWkSum, t: 'n', s: S.CELL_SLATE_B },
-        { v: totalWeSum, t: 'n', s: S.CELL_SLATE_B },
-        { v: grandSum, t: 'n', s: S.HEADER_TEAL }
-      );
-      rows.push({ height: 22, cells: sumCells });
-
-      // İmza bloğu aynı puantaj sayfasının altında!
-      appendSignatureBlockToSheet(rows, merges, totalCols);
-
-      const colWidths = [5.5, 26];
-      for (let i = 0; i < totalDays; i++) colWidths.push(4.3);
-      colWidths.push(6.5, 6.5, 7.5);
-
-      return [{ name: 'Puantaj_Cetveli', rows, merges, colWidths, landscape: true, fitToHeight: 1 }];
-    }
-
-    function exportExcelPuantaj() {
-      if (!state.scheduleResult) {
-        showToast('Önce nöbet listesini oluşturmalısınız!', 'warning');
-        return;
-      }
-      if (!canExportSchedule()) return;
-      try {
-        const sheets = buildPuantajExcelSheets();
-        XLSX_ENGINE.downloadWorkbook(sheets, `Nobet_Puantaj_Cetveli_${state.startDate}_${state.endDate}.xlsx`);
-        showToast('Resmi puantaj cetveli tek sayfa çevrimdışı Excel (.xlsx) olarak indirildi.', 'success');
-      } catch (err) {
-        console.error(err);
-        showToast(`Puantaj Excel oluşturulamadı: ${err.message}`, 'error');
-      }
-    }
-
-    // --- PERSONEL SIRALAMA VE OLAY DİNLEYİCİLERİ ---
-    function sortStaffAlphabetically() {
-      state.staffList.sort((a, b) => a.name.localeCompare(b.name, 'tr', { sensitivity: 'base' }));
-      renderStaffTable();
-      updateStatistics();
-      saveAppState();
-      showToast('Personel listesi alfabetik (A-Z) olarak sıralandı.', 'info');
-    }
-
-    if (elBackupExport) elBackupExport.addEventListener('click', downloadBackup);
-    if (elBackupImport && elBackupFileInput) {
-      elBackupImport.addEventListener('click', () => elBackupFileInput.click());
-      elBackupFileInput.addEventListener('change', e => {
-        uploadBackupFile(e.target.files?.[0]);
-        e.target.value = '';
-      });
-    }
-
-    ['inputHospitalName', 'inputUnitName'].forEach(id => {
-      const field = document.getElementById(id);
-      if (field) {
-        field.addEventListener('change', () => {
-          if (state.scheduleResult) {
-            const titles = getOfficialPeriodTitle();
-            const hospitalDisplay = document.getElementById('displayHospitalName');
-            const titleDisplay = document.getElementById('displayPeriodUnitTitle');
-            if (hospitalDisplay) hospitalDisplay.textContent = titles.hospital;
-            if (titleDisplay) titleDisplay.textContent = titles.fullTitle;
-            renderRosterTableRows();
-          }
-          scheduleSaveAppState();
-        });
-      }
-    });
-
-    // Excel'den alt alta kopyalanan veya ";" ile ayrılan çoklu personel isimlerini ayrıştırır
-    function parseStaffNamesInput(rawText) {
-      return String(rawText ?? '')
-        .split(/[\r\n;]+/)
-        .map(line => {
-          // Excel satırında birden fazla sütun kopyalandıysa (örn. S.No + Ad Soyad veya Ad + Soyad) temizle
-          const cols = line.split('\t').map(c => c.replace(/^"+|"+$/g, '').trim()).filter(Boolean);
-          if (cols.length >= 2 && /^\d+\.?$/.test(cols[0])) cols.shift();
-          return cols.join(' ').replace(/\s+/g, ' ').trim();
-        })
-        .filter(Boolean);
-    }
-
-    if (elStaffNameInput) {
-      elStaffNameInput.addEventListener('paste', (e) => {
-        const pastedText = e.clipboardData?.getData('text/plain') || '';
-        if (!/[\r\n]/.test(pastedText)) return;
-        const parsedNames = parseStaffNamesInput(pastedText);
-        if (!parsedNames.length) return;
-        e.preventDefault();
-        const existingNames = parseStaffNamesInput(elStaffNameInput.value || '');
-        const merged = [...existingNames, ...parsedNames];
-        elStaffNameInput.value = merged.join(' ; ');
-        if (parsedNames.length > 1) {
-          showToast(`${parsedNames.length} isim yakalandı. Alt alta eklemek için Gönder'e (Enter) basın.`, 'info');
-        }
-      });
-    }
-
-    if (elAddStaffForm) {
-      elAddStaffForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const parsedNames = parseStaffNamesInput(elStaffNameInput?.value || '');
-        if (!parsedNames.length) return;
-
-        const existingSet = new Set(
-          state.staffList.map(p => p.name.trim().toLocaleUpperCase('tr-TR'))
-        );
-        const added = [];
-        const skipped = [];
-
-        parsedNames.forEach(rawName => {
-          const normalized = rawName.toLocaleUpperCase('tr-TR');
-          if (existingSet.has(normalized)) {
-            skipped.push(normalized);
-            return;
-          }
-          existingSet.add(normalized);
-          state.staffList.push({
-            id: generateUniqueId('staff'),
-            name: normalized,
-            target: '',
-            isSet: false,
-            targetWk: '',
-            targetWe: '',
-            isSetWk: false,
-            isSetWe: false,
-            prevDutyOffset: 0,
-            excuses: [],
-            preferred: []
-          });
-          added.push(normalized);
-        });
-
-        if (elStaffNameInput) elStaffNameInput.value = '';
-
-        if (!added.length) {
-          const msg = skipped.length === 1
-            ? `"${skipped[0]}" zaten listede mevcut. Çift kayıt önlendi.`
-            : `Yapıştırılan ${skipped.length} personel zaten listede mevcut. Çift kayıt önlendi.`;
-          showToast(msg, 'warning');
-          return;
-        }
-
-        invalidateSchedule('Personel listesi değişti');
-        renderStaffTable();
-        updateStatistics();
-
-        if (added.length === 1 && !skipped.length) {
-          showToast(`${added[0]} listeye eklendi.`, 'success');
-        } else if (!skipped.length) {
-          showToast(`${added.length} personel alt alta listeye eklendi.`, 'success');
-        } else {
-          showToast(`${added.length} yeni personel eklendi (${skipped.length} kişi zaten listede olduğu için atlandı).`, 'success');
-        }
-      });
-    }
-
-    if (elBtnBulkSample) {
-      elBtnBulkSample.addEventListener('click', () => {
-        const ok = window.confirm('Mevcut personel listesi, hedefler, izinler ve birlikte/ayrı kurallar silinip varsayılan örnek kadro yüklenecek. Devam edilsin mi?');
-        if (!ok) return;
-        state.staffList = JSON.parse(JSON.stringify(SAMPLE_STAFF));
-        state.pairRules = [];
-        invalidateSchedule('Varsayılan personel kadrosu yüklendi');
-        renderStaffTable();
-        renderPairRulesUI();
-        updateStatistics();
-        showToast('Varsayılan personel kadrosu yüklendi.', 'info');
-      });
-    }
-
-    if (elBtnSortStaffAZ) elBtnSortStaffAZ.addEventListener('click', sortStaffAlphabetically);
-    if (elBtnAddPairRule) elBtnAddPairRule.addEventListener('click', addPairRule);
-    if (elBtnClearPairRules) {
-      elBtnClearPairRules.addEventListener('click', () => {
-        if (!state.pairRules.length) return;
-        if (!window.confirm(`Tüm birlikte/ayrı nöbet kuralları (${state.pairRules.length} kural) silinsin mi?`)) return;
-        state.pairRules = [];
-        invalidateSchedule('Nöbet kuralları temizlendi');
-        renderPairRulesUI();
-        showToast('Tüm birlikte/ayrı kuralları silindi.', 'info');
-      });
-    }
-
-    if (elStartDate) {
-      elStartDate.addEventListener('change', (e) => {
-        state.startDate = e.target.value;
-        invalidateSchedule('Başlangıç tarihi değişti');
-        renderStaffTable();
-        updateStatistics();
-      });
-    }
-    if (elEndDate) {
-      elEndDate.addEventListener('change', (e) => {
-        state.endDate = e.target.value;
-        invalidateSchedule('Bitiş tarihi değişti');
-        renderStaffTable();
-        updateStatistics();
-      });
-    }
-
-    if (elSelectMonth) elSelectMonth.addEventListener('change', () => applyMonthYearSelection(true));
-    if (elSelectYear) elSelectYear.addEventListener('change', () => applyMonthYearSelection(true));
-    if (elBtnModeMonthYear) elBtnModeMonthYear.addEventListener('click', () => setDateMode('monthYear', true));
-    if (elBtnModeDateRange) elBtnModeDateRange.addEventListener('click', () => setDateMode('dateRange', true));
-
-    if (elPeoplePerShift) {
-      elPeoplePerShift.addEventListener('change', () => {
-        state.peoplePerShift = clampInt(elPeoplePerShift.value, 1, 10, 3);
-        elPeoplePerShift.value = String(state.peoplePerShift);
-        invalidateSchedule('Günlük personel sayısı değişti');
-        updateStatistics();
-      });
-      elPeoplePerShift.addEventListener('input', () => {
-        if (elPeoplePerShift.value.trim() === '') return;
-        state.peoplePerShift = clampInt(elPeoplePerShift.value, 1, 10, state.peoplePerShift);
-        updateStatistics();
-      });
-    }
-
-    if (elMaxGapDays) {
-      elMaxGapDays.addEventListener('change', () => {
-        state.maxGapDays = clampInt(elMaxGapDays.value, 1, 30, 4);
-        elMaxGapDays.value = String(state.maxGapDays);
-        invalidateSchedule('Maksimum boşluk ayarı değişti');
-      });
-    }
-
-    if (elRestDays) {
-      elRestDays.addEventListener('change', () => {
-        state.restDays = clampInt(elRestDays.value, 1, 7, 1);
-        elRestDays.value = String(state.restDays);
-        invalidateSchedule('Dinlenme günü ayarı değişti');
-        renderStaffTable();
-      });
-    }
-
-    if (elSeparateWeekend) {
-      elSeparateWeekend.addEventListener('change', (e) => {
-        state.separateWeekend = e.target.checked;
-        invalidateSchedule('Hafta sonu hedefleme biçimi değişti');
-        renderStaffTable();
-        updateStatistics();
-      });
-    }
-
-    if (elCountHolidays) {
-      elCountHolidays.addEventListener('change', (e) => {
-        state.countHolidaysAsWeekend = e.target.checked;
-        invalidateSchedule('Resmi tatil ayarı değişti');
-        renderStaffTable();
-        updateStatistics();
-      });
-    }
-
-    if (elDeterministicMode) {
-      elDeterministicMode.addEventListener('change', (e) => {
-        state.deterministicMode = e.target.checked;
-        scheduleSaveAppState();
-        showToast(
-          state.deterministicMode
-            ? 'Sabit sonuç (deterministik) modu açık: aynı ayarlarla her zaman aynı en iyi çizelge üretilir.'
-            : 'Varyasyon modu açık: her oluşturmada farklı bir geçerli çizelge denenir.',
-          'info'
-        );
-      });
-    }
-
-    if (elCloseModalBtn) elCloseModalBtn.addEventListener('click', () => elExcuseModal?.classList.add('hidden'));
-    if (elSaveExcusesBtn) {
-      elSaveExcusesBtn.addEventListener('click', () => {
-        if (state.currentActiveModalStaffId) {
-          const person = state.staffList.find(p => p.id === state.currentActiveModalStaffId);
-          if (person) {
-            const activeSet = getActiveRangeDatesSet();
-            // Diğer aylardaki olası kayıtları koruyup yalnızca aktif dönemi güncelle
-            const otherExcuses = (person.excuses || []).filter(d => !activeSet.has(d));
-            const otherPreferred = (person.preferred || []).filter(d => !activeSet.has(d));
-            person.excuses = [...otherExcuses, ...Array.from(state.tempExcuses).sort()];
-            person.preferred = [...otherPreferred, ...Array.from(state.tempPreferred).sort()];
-            invalidateSchedule('İzin veya nöbet tercihleri değişti');
-            showToast(`${person.name} için izin ve nöbet tercihleri kaydedildi.`, 'success');
-          }
-        }
-        elExcuseModal?.classList.add('hidden');
-        renderStaffTable();
-      });
-    }
-    if (elBtnModalClearAll) {
-      elBtnModalClearAll.addEventListener('click', () => {
-        state.tempExcuses.clear();
-        state.tempPreferred.clear();
-        renderModalDaysGrid();
-        updateModalCount();
-      });
-    }
-    if (elBtnToolExcuse) elBtnToolExcuse.addEventListener('click', () => setModalMode('excuse'));
-    if (elBtnToolPreferred) elBtnToolPreferred.addEventListener('click', () => setModalMode('preferred'));
-
-    if (elBtnAutoDistribute) elBtnAutoDistribute.addEventListener('click', autoDistributeTargets);
-    if (elBtnClearTargets) elBtnClearTargets.addEventListener('click', clearAllTargets);
-    if (elBtnClearAllRequests) elBtnClearAllRequests.addEventListener('click', clearAllStaffRequests);
-    if (elBtnGenerateSchedule) elBtnGenerateSchedule.addEventListener('click', () => solveSchedule());
-    if (elBtnAlternativeSchedule) elBtnAlternativeSchedule.addEventListener('click', () => solveSchedule({ forceAlternative: true }));
-    if (elBtnExportNormalExcel) elBtnExportNormalExcel.addEventListener('click', exportExcelNormalList);
-    if (elBtnExportPuantajExcel) elBtnExportPuantajExcel.addEventListener('click', exportExcelPuantaj);
-    if (elBtnCarryoverNextMonth) elBtnCarryoverNextMonth.addEventListener('click', carryoverToNextMonth);
-    if (elBtnPrintSchedule) elBtnPrintSchedule.addEventListener('click', () => { if (canExportSchedule()) window.print(); });
-    if (elBtnBalanceWorkstations) elBtnBalanceWorkstations.addEventListener('click', () => balanceWorkstations(true));
-    if (elBtnStatsBalanceWorkstations) elBtnStatsBalanceWorkstations.addEventListener('click', () => balanceWorkstations(true));
-
-    if (elTabScheduleView && elTabStatsView) {
-      elTabScheduleView.addEventListener('click', () => {
-        elScheduleTableView?.classList.remove('hidden');
-        elScheduleStatsView?.classList.add('hidden');
-        elTabScheduleView.className = 'px-3 py-1.5 text-xs font-semibold rounded-md bg-white shadow-xs text-slate-800';
-        elTabStatsView.className = 'px-3 py-1.5 text-xs font-semibold rounded-md text-slate-500 hover:text-slate-800';
-      });
-      elTabStatsView.addEventListener('click', () => {
-        elScheduleTableView?.classList.add('hidden');
-        elScheduleStatsView?.classList.remove('hidden');
-        elTabStatsView.className = 'px-3 py-1.5 text-xs font-semibold rounded-md bg-white shadow-xs text-slate-800';
-        elTabScheduleView.className = 'px-3 py-1.5 text-xs font-semibold rounded-md text-slate-500 hover:text-slate-800';
-      });
-    }
-
-    // --- AÇIK / KOYU TEMA YÖNETİCİSİ (BAĞIMSIZ YEREL TERCİH) ---
-    function initThemeToggle() {
-      const THEME_KEY = 'nobetPlanlamaPro_theme';
-      const btn = document.getElementById('btnToggleTheme');
-      const root = document.documentElement;
-      if (!btn || !root?.classList) return;
-
-      function syncButton(isDark) {
-        btn.textContent = isDark ? '☀️ Açık Mod' : '🌙 Koyu Mod';
-        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-      }
-
-      let isDark = root.classList.contains('dark-mode');
-      try {
-        isDark = localStorage.getItem(THEME_KEY) === 'dark';
-      } catch (_) {}
-      root.classList.toggle('dark-mode', isDark);
-      syncButton(isDark);
-
-      btn.addEventListener('click', () => {
-        const nextDark = !root.classList.contains('dark-mode');
-        root.classList.toggle('dark-mode', nextDark);
-        syncButton(nextDark);
-        try {
-          localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light');
-        } catch (_) {}
-      });
-    }
-
-    window.addEventListener('beforeunload', saveAppState);
-
-    window.addEventListener('DOMContentLoaded', () => {
-      initThemeToggle();
-      syncOfflineFallbackStyle();
-      initDefaultDates();
-      const restored = restoreAppState();
-      if (!restored) {
-        renderStaffTable();
-        renderPairRulesUI();
-        saveAppState();
-      }
-      updateStatistics();
-    });
-
-  </script>
-</body>
-</html>
+          if (p 
