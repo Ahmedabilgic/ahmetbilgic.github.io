@@ -3,840 +3,1538 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ahmet Bilgiç | Ai Deneysel Çalışma Alanı</title>
-
+<meta name="description" content="Ahmet Bilgiç — Klinik planlama, görsel üretim ve günlük iş akışları için geliştirilmiş web araçları.">
+<title>Ahmet Bilgiç — Web Araçları</title>
 <style>
-:root{
-  --bg:#09090b;
-  --bg-2:#111113;
-  --card:rgba(255,255,255,.055);
-  --card-2:rgba(255,255,255,.035);
-  --border:rgba(255,255,255,.08);
-  --text:#f5f5f7;
-  --muted:#a1a1aa;
-  --accent:#7dd3fc;
-  --accent-2:#60a5fa;
-  --favorite:#f5c451;
-  --shadow:0 18px 50px rgba(0,0,0,.28);
-  --radius-xl:28px;
-  --radius-lg:22px;
-  --radius-md:16px;
+:root {
+  --bg: #f2f2f4;
+  --bg-glow: rgba(255, 255, 255, 0.9);
+  --nav-bg: rgba(242, 242, 244, 0.76);
+  --surface: #ffffff;
+  --surface-subtle: #f7f7f9;
+  --surface-stage: #f4f5f7;
+  --surface-control: rgba(118, 118, 128, 0.11);
+  --border: rgba(17, 17, 19, 0.075);
+  --border-strong: rgba(17, 17, 19, 0.14);
+  --specular: rgba(255, 255, 255, 0.92);
+  --ink: #111113;
+  --ink-secondary: #52525b;
+  --ink-muted: #86868b;
+  --accent: #0066cc;
+  --accent-soft: rgba(0, 102, 204, 0.09);
+  --star: #d97706;
+  --star-soft: rgba(217, 119, 6, 0.12);
+  --stage-line: rgba(17, 17, 19, 0.1);
+  --stage-fill: rgba(17, 17, 19, 0.045);
+  --stage-accent: rgba(0, 102, 204, 0.14);
+  --stage-accent-stroke: #0066cc;
+  --shadow-card:
+    0 1px 1px rgba(0, 0, 0, 0.025),
+    0 4px 14px rgba(0, 0, 0, 0.032),
+    0 18px 40px -18px rgba(0, 0, 0, 0.075);
+  --shadow-card-hover:
+    0 1px 2px rgba(0, 0, 0, 0.035),
+    0 12px 28px rgba(0, 0, 0, 0.065),
+    0 28px 56px -20px rgba(0, 0, 0, 0.12);
+  --radius-xl: 26px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 }
 
-*{
-  box-sizing:border-box;
+body.dark {
+  --bg: #08080a;
+  --bg-glow: rgba(255, 255, 255, 0.035);
+  --nav-bg: rgba(12, 12, 15, 0.74);
+  --surface: #151518;
+  --surface-subtle: #1b1b1f;
+  --surface-stage: #101013;
+  --surface-control: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --specular: rgba(255, 255, 255, 0.09);
+  --ink: #f5f5f7;
+  --ink-secondary: #a1a1aa;
+  --ink-muted: #71717a;
+  --accent: #2997ff;
+  --accent-soft: rgba(41, 151, 255, 0.15);
+  --star: #fbbf24;
+  --star-soft: rgba(251, 191, 36, 0.14);
+  --stage-line: rgba(255, 255, 255, 0.1);
+  --stage-fill: rgba(255, 255, 255, 0.05);
+  --stage-accent: rgba(41, 151, 255, 0.16);
+  --stage-accent-stroke: #2997ff;
+  --shadow-card:
+    0 1px 1px rgba(0, 0, 0, 0.4),
+    0 10px 28px -10px rgba(0, 0, 0, 0.65);
+  --shadow-card-hover:
+    0 2px 4px rgba(0, 0, 0, 0.5),
+    0 20px 48px -12px rgba(0, 0, 0, 0.85);
 }
 
-html,body{
-  margin:0;
-  min-height:100%;
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,sans-serif;
-  color:var(--text);
-  background:
-    radial-gradient(circle at top, rgba(255,255,255,.07), transparent 28%),
-    linear-gradient(180deg,var(--bg),var(--bg-2));
-  letter-spacing:-.02em;
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-body{
-  padding:20px 14px 40px;
+html {
+  scroll-behavior: smooth;
 }
 
-.container{
-  max-width:1120px;
-  margin:0 auto;
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s var(--ease-apple), color 0.3s var(--ease-apple);
 }
 
-.hero{
-  text-align:center;
-  padding:34px 10px 24px;
+body {
+  background-image: radial-gradient(ellipse 90% 420px at 50% -120px, var(--bg-glow), transparent 72%);
+  background-repeat: no-repeat;
 }
 
-.hero h1{
-  margin:0;
-  font-size:clamp(34px,6vw,64px);
-  line-height:1.02;
-  letter-spacing:-.055em;
-  font-weight:700;
+/* Sticky Frosted Glass Bar */
+.glass-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--nav-bg);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border-bottom: 1px solid var(--border);
 }
 
-.hero .name{
-  display:block;
+.nav-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  height: 58px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.hero .sub{
-  display:block;
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: -0.02em;
 }
 
-.hero p{
-  margin:12px auto 0;
-  max-width:560px;
-  color:var(--muted);
-  font-size:15px;
-  line-height:1.6;
+.brand-monogram {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
-.topbar{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 150px 120px;
-  gap:10px;
-  margin-bottom:14px;
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.panel{
-  background:linear-gradient(180deg,var(--card),var(--card-2));
-  border:1px solid var(--border);
-  border-radius:18px;
-  box-shadow:var(--shadow);
-  backdrop-filter:blur(24px);
-  -webkit-backdrop-filter:blur(24px);
+.nav-search-trigger {
+  height: 34px;
+  padding: 0 10px 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-apple);
 }
 
-.search-wrap{
-  position:relative;
-  padding:8px;
+.nav-search-trigger:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
 }
 
-.search-wrap input{
-  width:100%;
-  border:0;
-  outline:none;
-  background:transparent;
-  color:var(--text);
-  padding:14px 14px 14px 42px;
-  font-size:14px;
-  border-radius:14px;
+.nav-search-trigger svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
 }
 
-.search-wrap input::placeholder{
-  color:var(--muted);
+.kbd {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--surface-control);
+  color: var(--ink-secondary);
 }
 
-.search-icon{
-  position:absolute;
-  left:21px;
-  top:50%;
-  transform:translateY(-50%);
-  color:var(--muted);
-  font-size:14px;
+.icon-pill {
+  height: 34px;
+  min-width: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-apple);
 }
 
-.stats{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:8px;
+.icon-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
 }
 
-.stat{
-  width:100%;
-  text-align:center;
-  background:rgba(255,255,255,.04);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:10px 12px;
+.icon-pill svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.stat-label{
-  font-size:11px;
-  color:var(--muted);
-  margin-bottom:2px;
+/* Main Container */
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 52px 24px 88px;
 }
 
-.stat-value{
-  font-size:18px;
-  font-weight:650;
-  letter-spacing:-.04em;
+/* Editorial Apple Hero */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 28px;
+  margin-bottom: 38px;
 }
 
-.theme-btn{
-  border:1px solid var(--border);
-  background:linear-gradient(180deg,var(--card),var(--card-2));
-  color:var(--text);
-  border-radius:16px;
-  min-height:60px;
-  font-size:13px;
-  font-weight:600;
-  cursor:pointer;
-  box-shadow:var(--shadow);
-  transition:transform .18s ease,opacity .18s ease,border-color .18s ease;
+.hero-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
 }
 
-.theme-btn:hover{
-  transform:translateY(-1px);
+.hero h1 {
+  margin: 0;
+  font-size: clamp(34px, 4.8vw, 56px);
+  font-weight: 680;
+  letter-spacing: -0.042em;
+  line-height: 1.05;
+  color: var(--ink);
+  max-width: 780px;
 }
 
-.controls{
-  margin-bottom:18px;
+.hero h1 .muted-phrase {
+  color: var(--ink-muted);
+  font-weight: 560;
 }
 
-.sort-wrap{
-  position:relative;
-  padding:8px;
+.hero-metrics {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding-bottom: 6px;
 }
 
-.sort-wrap::after{
-  content:"▾";
-  position:absolute;
-  right:20px;
-  top:50%;
-  transform:translateY(-50%);
-  pointer-events:none;
-  color:var(--muted);
-  font-size:12px;
+.metric {
+  text-align: right;
 }
 
-.sort-wrap select{
-  width:100%;
-  border:1px solid var(--border);
-  background:transparent;
-  color:var(--text);
-  border-radius:14px;
-  padding:12px 34px 12px 12px;
-  font-size:13px;
-  outline:none;
-  appearance:none;
-  -webkit-appearance:none;
-  -moz-appearance:none;
+.metric-num {
+  display: block;
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--ink);
 }
 
-.sort-wrap select option{
-  background:#111113;
-  color:#f5f5f7;
+.metric-lbl {
+  font-size: 12px;
+  color: var(--ink-muted);
 }
 
-.status,.error{
-  margin:14px 0 18px;
-  padding:14px 16px;
-  text-align:center;
-  border-radius:16px;
-  border:1px solid var(--border);
-  background:linear-gradient(180deg,var(--card),var(--card-2));
-  color:var(--muted);
-  box-shadow:var(--shadow);
-  font-size:14px;
+.metric-divider {
+  width: 1px;
+  height: 30px;
+  background: var(--border-strong);
 }
 
-.error{
-  color:#fecaca;
-  background:rgba(127,29,29,.16);
-  border-color:rgba(248,113,113,.18);
+/* Control Rail */
+.control-rail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
 }
 
-.section-title{
-  margin:22px 2px 12px;
-  font-size:14px;
-  font-weight:700;
-  letter-spacing:-.03em;
+.segmented {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface-control);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:14px;
+.segmented::-webkit-scrollbar {
+  display: none;
 }
 
-.card{
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  padding:10px;
-  text-decoration:none;
-  color:inherit;
-  border-radius:22px;
-  border:1px solid var(--border);
-  background:linear-gradient(180deg,var(--card),var(--card-2));
-  box-shadow:var(--shadow);
-  backdrop-filter:blur(24px);
-  -webkit-backdrop-filter:blur(24px);
-  overflow:hidden;
-  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+.seg-thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12), 0 0 0 0.5px var(--border);
+  transition: transform 0.32s var(--ease-apple), width 0.32s var(--ease-apple);
+  pointer-events: none;
 }
 
-.card:hover{
-  transform:translateY(-4px);
-  border-color:rgba(255,255,255,.16);
-  box-shadow:0 18px 40px rgba(0,0,0,.26);
+.seg-btn {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  padding: 7px 15px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 520;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease;
 }
 
-.card::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(180deg,rgba(255,255,255,.045),transparent 40%);
-  pointer-events:none;
+.seg-btn:hover {
+  color: var(--ink);
 }
 
-.thumb{
-  position:relative;
-  min-height:96px;
-  border-radius:18px;
-  padding:14px;
-  display:flex;
-  align-items:flex-end;
-  justify-content:space-between;
-  overflow:hidden;
-  color:#fff;
+.seg-btn.active {
+  color: var(--ink);
+  font-weight: 600;
 }
 
-.thumb::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 50%);
-  pointer-events:none;
+.seg-count {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
 }
 
-.thumb-left,.thumb-icon{
-  position:relative;
-  z-index:1;
+.rail-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.thumb-left{
-  max-width:76%;
+.inline-search {
+  position: relative;
+  width: 240px;
 }
 
-.thumb-title{
-  font-size:17px;
-  line-height:1.08;
-  font-weight:700;
-  letter-spacing:-.04em;
-  word-break:break-word;
+.inline-search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  color: var(--ink-muted);
+  pointer-events: none;
 }
 
-.thumb-icon{
-  font-size:32px;
-  opacity:.98;
+.inline-search input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 34px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, width 0.25s var(--ease-apple);
 }
 
-.favorite-btn{
-  position:absolute;
-  top:10px;
-  right:10px;
-  z-index:3;
-  width:32px;
-  height:32px;
-  display:grid;
-  place-items:center;
-  border:1px solid rgba(255,255,255,.16);
-  border-radius:12px;
-  background:rgba(0,0,0,.16);
-  color:#fff;
-  font-size:14px;
-  cursor:pointer;
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-  transition:transform .18s ease,background .18s ease,border-color .18s ease,color .18s ease;
+.inline-search input::placeholder {
+  color: var(--ink-muted);
 }
 
-.favorite-btn:hover{
-  transform:scale(1.04);
-  background:rgba(0,0,0,.24);
+.inline-search input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-.favorite-btn.active{
-  color:var(--favorite);
-  border-color:rgba(245,196,81,.35);
-  background:rgba(245,196,81,.1);
+.sort-pill {
+  height: 36px;
+  padding: 0 28px 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.card h2{
-  margin:2px 2px 0;
-  font-size:16px;
-  line-height:1.2;
-  font-weight:650;
-  letter-spacing:-.04em;
-  word-break:break-word;
+.sort-pill:hover, .sort-pill:focus {
+  border-color: var(--border-strong);
+  color: var(--ink);
 }
 
-.filename{
-  margin:0 2px;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.35;
-  word-break:break-word;
+.sort-pill option {
+  background: var(--surface);
+  color: var(--ink);
 }
 
-.open-row{
-  margin-top:auto;
-  padding:2px 2px 0;
+/* Section Headers */
+.section-block {
+  margin-top: 34px;
 }
 
-.open-badge{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-width:42px;
-  padding:8px 11px;
-  border-radius:999px;
-  background:rgba(255,255,255,.06);
-  border:1px solid var(--border);
-  color:var(--text);
-  font-size:12px;
-  font-weight:600;
+.section-block:first-of-type {
+  margin-top: 0;
 }
 
-.hidden{
-  display:none !important;
+.section-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 4px 16px;
 }
 
-footer{
-  margin-top:22px;
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
+.section-bar h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
 }
 
-body.light{
-  --bg:#f5f5f7;
-  --bg-2:#ececf1;
-  --card:rgba(255,255,255,.78);
-  --card-2:rgba(255,255,255,.62);
-  --border:rgba(17,17,17,.08);
-  --text:#111111;
-  --muted:#6b7280;
-  --shadow:0 18px 40px rgba(17,24,39,.08);
+.section-bar span {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
 }
 
-body.light .sort-wrap select option{
-  background:#fff;
-  color:#111;
+/* 12-Column Asymmetric Bento Grid */
+.bento-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
 }
 
-body.light .card:hover{
-  border-color:rgba(17,17,17,.12);
-  box-shadow:0 16px 30px rgba(17,24,39,.08);
+.bento-card {
+  grid-column: span 4;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 var(--specular), var(--shadow-card);
+  overflow: hidden;
+  transition: transform 0.32s var(--ease-apple), box-shadow 0.32s var(--ease-apple), border-color 0.25s ease;
+  animation: cardRise 0.45s var(--ease-apple) both;
 }
 
-@media (max-width:860px){
-  .topbar{
-    grid-template-columns:1fr;
+@keyframes cardRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-@media (max-width:640px){
-  body{
-    padding:14px 10px 30px;
-  }
+.bento-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: inset 0 1px 0 var(--specular), var(--shadow-card-hover);
+}
 
-  .hero{
-    padding:26px 4px 18px;
-  }
+.bento-card.span-7 {
+  grid-column: span 7;
+  padding: 24px;
+}
 
-  .hero h1{
-    font-size:clamp(30px,10vw,42px);
-  }
+.bento-card.span-5 {
+  grid-column: span 5;
+  padding: 24px;
+}
 
-  .hero p{
-    font-size:14px;
-  }
+.bento-card.span-6 {
+  grid-column: span 6;
+  padding: 24px;
+}
 
-  .grid{
-    grid-template-columns:1fr;
-  }
+.bento-card.span-12 {
+  grid-column: span 12;
+  padding: 26px;
+}
 
-  .thumb{
-    min-height:90px;
-  }
+/* Visual Architectural Stage inside Cards */
+.card-stage {
+  position: relative;
+  height: 132px;
+  border-radius: 16px;
+  background: var(--surface-stage);
+  border: 1px solid var(--border);
+  margin-bottom: 18px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.25s ease;
+}
 
-  .thumb-title{
-    font-size:16px;
+.bento-card.span-7 .card-stage,
+.bento-card.span-5 .card-stage,
+.bento-card.span-6 .card-stage,
+.bento-card.span-12 .card-stage {
+  height: 168px;
+}
+
+.card-stage svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.5s var(--ease-apple);
+}
+
+.bento-card:hover .card-stage svg {
+  transform: scale(1.03);
+}
+
+.stage-actions {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+}
+
+.glass-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ink-secondary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-apple), color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.glass-circle:hover {
+  transform: scale(1.08);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.glass-circle.fav-active {
+  color: var(--star);
+  background: var(--star-soft);
+  border-color: rgba(217, 119, 6, 0.28);
+}
+
+.glass-circle svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.glass-circle.fav-active svg {
+  fill: currentColor;
+}
+
+.stage-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink-secondary);
+  z-index: 2;
+}
+
+/* Card Typography */
+.card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 640;
+  letter-spacing: -0.028em;
+  line-height: 1.24;
+  color: var(--ink);
+}
+
+.bento-card.span-7 .card-title,
+.bento-card.span-5 .card-title,
+.bento-card.span-6 .card-title,
+.bento-card.span-12 .card-title {
+  font-size: 22px;
+  letter-spacing: -0.032em;
+}
+
+.card-summary {
+  margin: 7px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.card-meta-row {
+  margin-top: auto;
+  padding-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.file-chip {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.open-cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  transition: transform 0.22s var(--ease-apple);
+}
+
+.open-cta svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.1;
+  transition: transform 0.22s var(--ease-apple);
+}
+
+.bento-card:hover .open-cta svg {
+  transform: translate(2px, -2px);
+}
+
+/* Empty State */
+.empty-panel {
+  padding: 64px 24px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  color: var(--ink-muted);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Spotlight Search Overlay */
+.overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.44);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 80;
+}
+
+.spotlight-box {
+  width: min(580px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.spotlight-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.spotlight-input-wrap svg {
+  width: 18px;
+  height: 18px;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.spotlight-input-wrap input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+.spotlight-results {
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.spot-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.14s ease;
+}
+
+.spot-item:hover, .spot-item.selected {
+  background: var(--accent-soft);
+}
+
+.spot-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.spot-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+}
+
+.spot-foot {
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+/* Quick Look Modal */
+.ql-window {
+  width: min(920px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ql-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ql-info h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+}
+
+.ql-info p {
+  margin: 2px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.ql-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ql-open-btn {
+  height: 34px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: opacity 0.18s ease;
+}
+
+.ql-open-btn:hover {
+  opacity: 0.86;
+}
+
+.ql-viewport {
+  height: 540px;
+  background: var(--surface-stage);
+}
+
+.ql-viewport iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #ffffff;
+}
+
+footer {
+  margin-top: 64px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .hero-metrics {
+    justify-content: flex-start;
+  }
+  .metric {
+    text-align: left;
+  }
+  .bento-card,
+  .bento-card.span-7,
+  .bento-card.span-5,
+  .bento-card.span-6 {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 32px 16px 64px;
+  }
+  .nav-inner {
+    padding: 0 16px;
+  }
+  .nav-search-trigger span:first-of-type {
+    display: none;
+  }
+  .inline-search {
+    width: 100%;
+    flex: 1;
+  }
+  .rail-right {
+    width: 100%;
+  }
+  .bento-card,
+  .bento-card.span-7,
+  .bento-card.span-5,
+  .bento-card.span-6,
+  .bento-card.span-12 {
+    grid-column: span 12;
   }
 }
 </style>
 </head>
 <body>
 
-<div class="container">
-
-  <section class="hero">
-    <h1>
-      <span class="name">Ahmet Bilgiç</span>
-      <span class="sub">Ai Deneysel Çalışma Alanı</span>
-    </h1>
-    <p>Sade, hızlı ve deneysel sayfa merkezi.</p>
-  </section>
-
-  <section class="topbar">
-    <div class="panel search-wrap">
-      <span class="search-icon">⌕</span>
-      <input id="searchInput" type="text" placeholder="Sayfa ara">
+<header class="glass-nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-monogram">AB</span>
+      <span>Ahmet Bilgiç</span>
+    </a>
+    <div class="nav-actions">
+      <button class="nav-search-trigger" id="spotlightBtn" type="button" aria-label="Hızlı arama">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Hızlı Arama</span>
+        <span class="kbd">⌘K</span>
+      </button>
+      <button class="icon-pill" id="refreshBtn" type="button" title="GitHub'dan güncelle" aria-label="Yenile">
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        <span id="sourceLabel">Güncel</span>
+      </button>
+      <button class="icon-pill" id="themeBtn" type="button" title="Tema değiştir" aria-label="Tema değiştir">
+        <svg id="themeSvg" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
     </div>
+  </div>
+</header>
 
-    <div class="panel stats">
-      <div class="stat">
-        <div class="stat-label">Toplam</div>
-        <div class="stat-value" id="pageCount">0</div>
+<div class="container" id="top">
+  <section class="hero">
+    <div>
+      <div class="hero-eyebrow">ahmetbilgic.github.io</div>
+      <h1>Ahmet Bilgiç.<br><span class="muted-phrase">Kişisel web araçları ve iş akışı uygulamaları.</span></h1>
+    </div>
+    <div class="hero-metrics" aria-label="Özet bilgiler">
+      <div class="metric">
+        <span class="metric-num" id="metricTotal">00</span>
+        <span class="metric-lbl">Araç</span>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric">
+        <span class="metric-num" id="metricFav">00</span>
+        <span class="metric-lbl">Sabitlenen</span>
       </div>
     </div>
-
-    <button class="theme-btn" id="themeToggle">◐ Tema</button>
   </section>
 
-  <section class="controls">
-    <div class="panel sort-wrap">
-      <select id="sortSelect">
-        <option value="name-asc" selected>İsim A-Z</option>
-        <option value="name-desc">İsim Z-A</option>
-        <option value="favorites">Önce Favoriler</option>
+  <section class="control-rail" aria-label="Filtre ve arama">
+    <div class="segmented" id="segmented" role="tablist">
+      <div class="seg-thumb" id="segThumb"></div>
+    </div>
+    <div class="rail-right">
+      <div class="inline-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="text" placeholder="Filtrele..." autocomplete="off">
+      </div>
+      <select id="sortSelect" class="sort-pill" aria-label="Sıralama">
+        <option value="name-asc">A – Z</option>
+        <option value="name-desc">Z – A</option>
+        <option value="size-desc">Boyut</option>
       </select>
     </div>
   </section>
 
-  <div id="status" class="status">Sayfalar yükleniyor...</div>
-  <div id="error" class="error hidden"></div>
+  <main>
+    <div class="empty-panel" id="statusBox">Araçlar yükleniyor...</div>
 
-  <div id="favoritesSection" class="hidden">
-    <div class="section-title">Favoriler</div>
-    <section id="favoritesGrid" class="grid"></section>
+    <section class="section-block hidden" id="pinnedSection">
+      <div class="section-bar">
+        <h2>Öne Çıkanlar</h2>
+        <span id="pinnedCount"></span>
+      </div>
+      <div class="bento-12" id="pinnedGrid"></div>
+    </section>
+
+    <section class="section-block hidden" id="librarySection">
+      <div class="section-bar">
+        <h2 id="libraryTitle">Kütüphane</h2>
+        <span id="libraryCount"></span>
+      </div>
+      <div class="bento-12" id="libraryGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>GitHub Pages ile otomatik senkronize edilir.</span>
+    <span>⌘K veya / ile hızlı erişim</span>
+  </footer>
+</div>
+
+<!-- Spotlight Command Palette -->
+<div class="overlay-backdrop hidden" id="spotlightModal" role="dialog" aria-modal="true" aria-label="Hızlı Arama">
+  <div class="spotlight-box">
+    <div class="spotlight-input-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="spotlightInput" type="text" placeholder="Açmak istediğiniz aracı yazın..." autocomplete="off">
+      <span class="kbd">ESC</span>
+    </div>
+    <div class="spotlight-results" id="spotlightResults"></div>
+    <div class="spot-foot">
+      <span>↑ ↓ gezin · Enter aç</span>
+      <span id="spotCount"></span>
+    </div>
   </div>
+</div>
 
-  <div id="allSection" class="hidden">
-    <div class="section-title">Tüm Sayfalar</div>
-    <section id="grid" class="grid"></section>
+<!-- Quick Look Preview -->
+<div class="overlay-backdrop hidden" id="qlModal" role="dialog" aria-modal="true" aria-label="Önizleme">
+  <div class="ql-window">
+    <div class="ql-header">
+      <div class="ql-info">
+        <h3 id="qlTitle">Önizleme</h3>
+        <p id="qlMeta"></p>
+      </div>
+      <div class="ql-btns">
+        <button class="icon-pill" id="qlCopyBtn" type="button">Bağlantıyı Kopyala</button>
+        <a class="ql-open-btn" id="qlOpenBtn" href="#" target="_blank" rel="noopener">Sayfayı Aç ↗</a>
+        <button class="icon-pill" id="qlCloseBtn" type="button" aria-label="Kapat">✕</button>
+      </div>
+    </div>
+    <div class="ql-viewport">
+      <iframe id="qlFrame" title="Canlı Önizleme"></iframe>
+    </div>
   </div>
-
-  <footer>GitHub Pages ile otomatik listelenir.</footer>
-
 </div>
 
 <script>
-const user = "ahmedabilgic";
-const repo = "ahmetbilgic.github.io";
+const USER = "ahmedabilgic";
+const REPO = "ahmetbilgic.github.io";
+const CACHE_KEY = "ab_bento_pro_v1";
+const CACHE_TTL = 5 * 60 * 1000;
 
-const grid = document.getElementById("grid");
-const favoritesGrid = document.getElementById("favoritesGrid");
-const favoritesSection = document.getElementById("favoritesSection");
-const allSection = document.getElementById("allSection");
-const statusEl = document.getElementById("status");
-const errorEl = document.getElementById("error");
-const pageCountEl = document.getElementById("pageCount");
-const searchInput = document.getElementById("searchInput");
-const sortSelect = document.getElementById("sortSelect");
-const themeToggle = document.getElementById("themeToggle");
-
-let pages = [];
-
-const gradients = [
-  "linear-gradient(135deg, #60a5fa, #6366f1)",
-  "linear-gradient(135deg, #34d399, #06b6d4)",
-  "linear-gradient(135deg, #f59e0b, #ef4444)",
-  "linear-gradient(135deg, #8b5cf6, #ec4899)",
-  "linear-gradient(135deg, #22c55e, #14b8a6)",
-  "linear-gradient(135deg, #fb7185, #f97316)",
-  "linear-gradient(135deg, #818cf8, #3b82f6)",
-  "linear-gradient(135deg, #64748b, #334155)"
+const FALLBACK_PAGES = [
+  { name: "2027 Nöbet Listesi.html", size: 448233 },
+  { name: "Paspartu Çerçeve Editörü.html", size: 43250 },
+  { name: "Nöbet Özet Koyu.html", size: 32574 },
+  { name: "KAN GRUBU UYUMSUZLUĞU VE DOĞRULAMA TUTANAĞI.html", size: 11883 },
+  { name: "Kolaj.html", size: 34308 },
+  { name: "pdftoPNG.html", size: 25949 },
+  { name: "Gece-Gündüz DENEME.html", size: 52763 }
 ];
 
-const turkishMap = {
-  "coklu":"Çoklu",
-  "kolaj":"Kolaj",
-  "olustur":"Oluştur",
-  "olusturma":"Oluşturma",
-  "nobet":"Nöbet",
-  "ozeti":"Özeti",
-  "ozet":"Özet",
-  "gorev":"Görev",
-  "takvim":"Takvim",
-  "hakkimda":"Hakkımda",
-  "iletisim":"İletişim",
-  "anasayfa":"Anasayfa",
-  "sayfa":"Sayfa",
-  "arac":"Araç",
-  "araci":"Aracı",
-  "yardimci":"Yardımcı",
-  "yapayzeka":"Yapay Zeka",
-  "zeka":"Zeka",
-  "deneysel":"Deneysel",
-  "calisma":"Çalışma",
-  "alani":"Alanı",
-  "gorsel":"Görsel",
-  "resim":"Resim",
-  "fotograf":"Fotoğraf",
-  "video":"Video",
-  "muzik":"Müzik",
-  "sarki":"Şarkı",
-  "hikaye":"Hikaye",
-  "siir":"Şiir",
-  "oyun":"Oyun",
-  "rapor":"Rapor",
-  "veri":"Veri",
-  "grafik":"Grafik",
-  "analiz":"Analiz",
-  "hesap":"Hesap",
-  "hesapla":"Hesapla",
-  "donusturucu":"Dönüştürücü",
-  "cevirici":"Çevirici",
-  "notlar":"Notlar",
-  "not":"Not",
-  "gunluk":"Günlük",
-  "galeri":"Galeri",
-  "sunum":"Sunum",
-  "liste":"Liste",
-  "takip":"Takip",
-  "plan":"Plan",
-  "proje":"Proje",
-  "deneme":"Deneme",
-  "test":"Test",
-  "ozel":"Özel"
+const TURKISH_MAP = {
+  "nobet":"Nöbet","ozet":"Özet","ozeti":"Özeti","kolaj":"Kolaj","pdftopng":"PDF → PNG",
+  "editoru":"Editörü","cerceve":"Çerçeve","deneme":"Deneme","ve":"ve"
 };
 
-function getFavorites(){
-  try{
-    return JSON.parse(localStorage.getItem("favorite-pages") || "[]");
-  }catch{
-    return [];
-  }
-}
+/* Bespoke minimal architectural vector stages per tool type */
+const STAGES = {
+  schedule: `
+    <svg viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="44" y="24" width="272" height="114" rx="14" fill="var(--surface)" stroke="var(--stage-line)"/>
+      <line x1="44" y1="52" x2="316" y2="52" stroke="var(--stage-line)"/>
+      <rect x="60" y="34" width="54" height="8" rx="4" fill="var(--stage-fill)"/>
+      <rect x="266" y="34" width="34" height="8" rx="4" fill="var(--stage-accent)"/>
+      <g>
+        <rect x="60" y="64" width="32" height="22" rx="6" fill="var(--stage-fill)"/>
+        <rect x="98" y="64" width="32" height="22" rx="6" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.45"/>
+        <rect x="136" y="64" width="32" height="22" rx="6" fill="var(--stage-fill)"/>
+        <rect x="174" y="64" width="32" height="22" rx="6" fill="var(--stage-fill)"/>
+        <rect x="212" y="64" width="32" height="22" rx="6" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.45"/>
+        <rect x="250" y="64" width="50" height="22" rx="6" fill="var(--stage-fill)"/>
+        <rect x="60" y="94" width="70" height="22" rx="6" fill="var(--stage-fill)"/>
+        <rect x="136" y="94" width="70" height="22" rx="6" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.45"/>
+        <rect x="212" y="94" width="88" height="22" rx="6" fill="var(--stage-fill)"/>
+      </g>
+    </svg>`,
+  frame: `
+    <svg viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="86" y="18" width="188" height="124" rx="12" fill="var(--surface)" stroke="var(--stage-line)"/>
+      <rect x="106" y="34" width="148" height="92" rx="6" fill="var(--stage-fill)" stroke="var(--stage-line)"/>
+      <rect x="122" y="46" width="116" height="68" rx="4" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.5"/>
+      <circle cx="152" cy="68" r="7" fill="var(--stage-accent-stroke)" fill-opacity="0.4"/>
+      <path d="M128 108 L158 80 L182 100 L204 74 L232 108" stroke="var(--stage-accent-stroke)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.7"/>
+    </svg>`,
+  summary: `
+    <svg viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="52" y="24" width="256" height="112" rx="14" fill="var(--surface)" stroke="var(--stage-line)"/>
+      <rect x="74" y="88" width="24" height="32" rx="5" fill="var(--stage-fill)"/>
+      <rect x="110" y="64" width="24" height="56" rx="5" fill="var(--stage-fill)"/>
+      <rect x="146" y="48" width="24" height="72" rx="5" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.5"/>
+      <rect x="182" y="74" width="24" height="46" rx="5" fill="var(--stage-fill)"/>
+      <rect x="218" y="56" width="24" height="64" rx="5" fill="var(--stage-fill)"/>
+      <rect x="254" y="40" width="24" height="80" rx="5" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.5"/>
+    </svg>`,
+  document: `
+    <svg viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="112" y="18" width="136" height="124" rx="12" fill="var(--surface)" stroke="var(--stage-line)"/>
+      <rect x="132" y="38" width="60" height="8" rx="4" fill="var(--stage-accent)"/>
+      <rect x="132" y="58" width="96" height="6" rx="3" fill="var(--stage-fill)"/>
+      <rect x="132" y="72" width="84" height="6" rx="3" fill="var(--stage-fill)"/>
+      <rect x="132" y="86" width="96" height="6" rx="3" fill="var(--stage-fill)"/>
+      <line x1="132" y1="108" x2="228" y2="108" stroke="var(--stage-line)"/>
+      <rect x="182" y="118" width="46" height="10" rx="5" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.45"/>
+    </svg>`,
+  collage: `
+    <svg viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="74" y="22" width="100" height="116" rx="12" fill="var(--surface)" stroke="var(--stage-line)"/>
+      <rect x="86" y="34" width="76" height="92" rx="6" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.45"/>
+      <rect x="184" y="22" width="102" height="53" rx="12" fill="var(--surface)" stroke="var(--stage-line)"/>
+      <rect x="196" y="34" width="78" height="29" rx="5" fill="var(--stage-fill)"/>
+      <rect x="184" y="85" width="102" height="53" rx="12" fill="var(--surface)" stroke="var(--stage-line)"/>
+      <rect x="196" y="97" width="78" height="29" rx="5" fill="var(--stage-fill)"/>
+    </svg>`,
+  convert: `
+    <svg viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="64" y="34" width="82" height="92" rx="12" fill="var(--surface)" stroke="var(--stage-line)"/>
+      <rect x="80" y="54" width="42" height="6" rx="3" fill="var(--stage-fill)"/>
+      <rect x="80" y="68" width="50" height="6" rx="3" fill="var(--stage-fill)"/>
+      <rect x="80" y="82" width="34" height="6" rx="3" fill="var(--stage-fill)"/>
+      <path d="M164 80 H196 M188 72 L196 80 L188 88" stroke="var(--stage-accent-stroke)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="214" y="34" width="82" height="92" rx="12" fill="var(--surface)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.45"/>
+      <rect x="226" y="46" width="58" height="68" rx="6" fill="var(--stage-accent)"/>
+      <circle cx="244" cy="64" r="5" fill="var(--stage-accent-stroke)" fill-opacity="0.5"/>
+    </svg>`,
+  contrast: `
+    <svg viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="64" y="28" width="232" height="104" rx="14" fill="var(--surface)" stroke="var(--stage-line)"/>
+      <path d="M180 28 H282 C289.732 28 296 34.268 296 42 V118 C296 125.732 289.732 132 282 132 H180 V28 Z" fill="var(--stage-fill)"/>
+      <circle cx="122" cy="80" r="20" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.5"/>
+      <path d="M238 62 A18 18 0 1 0 254 90 A14 14 0 1 1 238 62 Z" fill="var(--stage-accent-stroke)" fill-opacity="0.45"/>
+    </svg>`
+};
 
-function saveFavorites(list){
-  localStorage.setItem("favorite-pages", JSON.stringify(list));
-}
+let pages = [];
+let activeCategory = "Tümü";
+let spotlightIndex = 0;
+let spotlightMatches = [];
+let currentQlUrl = "";
 
-function isFavorite(fileName){
-  return getFavorites().includes(fileName);
-}
+const $ = id => document.getElementById(id);
 
-function toggleFavorite(fileName){
-  const favorites = getFavorites();
-  const exists = favorites.includes(fileName);
-  const next = exists
-    ? favorites.filter(name => name !== fileName)
-    : [...favorites, fileName];
-
-  saveFavorites(next);
+function getStored(k, fb) { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } }
+function setStored(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+function getFavs() { return getStored("favorite-pages", ["2027 Nöbet Listesi.html", "Paspartu Çerçeve Editörü.html"]); }
+function toggleFav(name) {
+  const favs = getFavs();
+  const next = favs.includes(name) ? favs.filter(x => x !== name) : [...favs, name];
+  setStored("favorite-pages", next);
   render();
 }
 
-function smartTitleWord(word){
-  const lower = word.toLowerCase();
-  if(turkishMap[lower]) return turkishMap[lower];
-  return lower.charAt(0).toLocaleUpperCase("tr-TR") + lower.slice(1);
-}
-
-function prettifyName(name){
-  const clean = name
-    .replace(/\.html$/i, "")
-    .replace(/[_-]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-  return clean.split(" ").map(smartTitleWord).join(" ");
-}
-
-function getIcon(fileName){
-  const n = fileName.toLowerCase();
-
-  if(n.includes("kolaj")) return "🧩";
-  if(n.includes("nobet")) return "🩺";
-  if(n.includes("ozet") || n.includes("ozeti")) return "📝";
-  if(n.includes("takvim") || n.includes("calendar")) return "📅";
-  if(n.includes("cv") || n.includes("resume")) return "👤";
-  if(n.includes("about") || n.includes("hakkimda") || n.includes("profile")) return "🙋";
-  if(n.includes("project") || n.includes("proje") || n.includes("portfolio") || n.includes("work")) return "🚀";
-  if(n.includes("calc") || n.includes("hesap") || n.includes("tool") || n.includes("converter")) return "🧮";
-  if(n.includes("grafik") || n.includes("chart") || n.includes("dashboard") || n.includes("data")) return "📊";
-  if(n.includes("contact") || n.includes("iletisim") || n.includes("mail")) return "📬";
-  if(n.includes("gallery") || n.includes("galeri")) return "🖼️";
-  if(n.includes("photo") || n.includes("fotograf") || n.includes("image") || n.includes("resim")) return "📷";
-  if(n.includes("video")) return "🎬";
-  if(n.includes("music") || n.includes("muzik") || n.includes("audio") || n.includes("sarki")) return "🎵";
-  if(n.includes("blog") || n.includes("note") || n.includes("not") || n.includes("docs") || n.includes("article") || n.includes("yazi")) return "✍️";
-  if(n.includes("story") || n.includes("hikaye")) return "📖";
-  if(n.includes("siir")) return "📜";
-  if(n.includes("test") || n.includes("demo") || n.includes("trial") || n.includes("sample") || n.includes("deneme")) return "🧪";
-  if(n.includes("game") || n.includes("oyun")) return "🎮";
-  if(n.includes("ai") || n.includes("zeka") || n.includes("yapay")) return "🤖";
-  if(n.includes("rapor") || n.includes("report")) return "📋";
-  if(n.includes("plan")) return "🗺️";
-  if(n.includes("liste") || n.includes("list")) return "📚";
-  if(n.includes("takip")) return "📌";
-  if(n.includes("sunum") || n.includes("slide")) return "🎤";
-
-  return "◌";
-}
-
-function getGradientFromName(fileName){
-  let sum = 0;
-  for(let i = 0; i < fileName.length; i++) sum += fileName.charCodeAt(i);
-  return gradients[sum % gradients.length];
-}
-
-function sortPages(list){
-  const sorted = [...list];
-  const mode = sortSelect.value;
-
-  sorted.sort((a, b) => {
-    if(mode === "name-asc") return a.pretty.localeCompare(b.pretty, "tr");
-    if(mode === "name-desc") return b.pretty.localeCompare(a.pretty, "tr");
-
-    if(mode === "favorites"){
-      const favA = isFavorite(a.name) ? 1 : 0;
-      const favB = isFavorite(b.name) ? 1 : 0;
-      if(favA !== favB) return favB - favA;
-      return a.pretty.localeCompare(b.pretty, "tr");
+function prettifyName(name) {
+  return name.replace(/\.html$/i, "").replace(/[_]+/g, " ").replace(/\s+/g, " ").trim().split(" ").map((w, i) => {
+    const low = w.toLocaleLowerCase("tr-TR");
+    if (TURKISH_MAP[low]) return TURKISH_MAP[low];
+    if (w.includes("-")) {
+      return w.split("-").map(p => {
+        const pl = p.toLocaleLowerCase("tr-TR");
+        return TURKISH_MAP[pl] || (pl.charAt(0).toLocaleUpperCase("tr-TR") + pl.slice(1));
+      }).join("–");
     }
+    if (low === "ve" && i > 0) return "ve";
+    return low.charAt(0).toLocaleUpperCase("tr-TR") + low.slice(1);
+  }).join(" ");
+}
 
-    return a.pretty.localeCompare(b.pretty, "tr");
+function classify(name) {
+  const n = name.toLocaleLowerCase("tr-TR");
+  if (n.includes("nöbet") || n.includes("nobet")) {
+    return n.includes("liste")
+      ? { cat: "Sağlık & Nöbet", stage: STAGES.schedule, summary: "Yıllık nöbet dağılımı, denge kontrolü ve çizelge oluşturma aracı." }
+      : { cat: "Sağlık & Nöbet", stage: STAGES.summary, summary: "Koyu arayüzlü nöbet özet tablosu ve dağılım görünümü." };
+  }
+  if (n.includes("kan") || n.includes("tutanak") || n.includes("tutanağı")) {
+    return { cat: "Sağlık & Nöbet", stage: STAGES.document, summary: "Kan grubu uyumsuzluğu tespiti için resmi doğrulama tutanak formu." };
+  }
+  if (n.includes("paspartu") || n.includes("çerçeve")) {
+    return { cat: "Görsel & Üretim", stage: STAGES.frame, summary: "Fotoğraflar için orantılı paspartu ve kenarlık kompozisyon editörü." };
+  }
+  if (n.includes("kolaj")) {
+    return { cat: "Görsel & Üretim", stage: STAGES.collage, summary: "Birden fazla görseli düzenli ızgara yapısında birleştirme aracı." };
+  }
+  if (n.includes("pdf") || n.includes("png")) {
+    return { cat: "Görsel & Üretim", stage: STAGES.convert, summary: "PDF belgelerini tarayıcı içinde doğrudan PNG görsellere dönüştürür." };
+  }
+  if (n.includes("deneme") || n.includes("gece")) {
+    return { cat: "Prototipler", stage: STAGES.contrast, summary: "Aydınlık ve karanlık tema geçişlerine odaklı arayüz çalışması." };
+  }
+  return { cat: "Diğer", stage: STAGES.document, summary: "Bağımsız etkileşimli web uygulaması." };
+}
+
+function formatSize(bytes) {
+  if (!bytes) return "";
+  return bytes > 102400 ? `${Math.round(bytes / 1024)} KB` : `${(bytes / 1024).toFixed(1)} KB`;
+}
+
+function pageUrl(name) {
+  return location.hostname.includes("github.io") ? encodeURI(name) : `https://${REPO}/${encodeURI(name)}`;
+}
+
+/* Animated Segmented Control */
+function positionThumb() {
+  const activeBtn = $("segmented").querySelector(".seg-btn.active");
+  const thumb = $("segThumb");
+  if (!activeBtn || !thumb) return;
+  thumb.style.width = `${activeBtn.offsetWidth}px`;
+  thumb.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+}
+
+function renderTabs() {
+  const cats = ["Tümü", ...new Set(pages.map(p => p.cat))];
+  if (!cats.includes(activeCategory)) activeCategory = "Tümü";
+
+  const seg = $("segmented");
+  seg.querySelectorAll(".seg-btn").forEach(b => b.remove());
+
+  cats.forEach(cat => {
+    const count = cat === "Tümü" ? pages.length : pages.filter(p => p.cat === cat).length;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.role = "tab";
+    btn.className = `seg-btn ${activeCategory === cat ? "active" : ""}`;
+    btn.innerHTML = `<span>${cat}</span><span class="seg-count">${count}</span>`;
+    btn.addEventListener("click", () => {
+      activeCategory = cat;
+      render();
+    });
+    seg.appendChild(btn);
   });
 
-  return sorted;
+  requestAnimationFrame(positionThumb);
 }
 
-function getFilteredPages(){
-  const q = searchInput.value.trim().toLowerCase();
-  let result = [...pages];
-
-  if(q){
-    result = result.filter(p =>
-      p.name.toLowerCase().includes(q) ||
-      p.pretty.toLowerCase().includes(q)
-    );
-  }
-
-  return sortPages(result);
-}
-
-function createCard(page){
+function buildCard(page, spanClass, index) {
+  const isFav = getFavs().includes(page.name);
   const a = document.createElement("a");
-  a.className = "card";
-  a.href = page.name;
-
-  const fav = isFavorite(page.name);
+  a.className = `bento-card ${spanClass}`;
+  a.style.animationDelay = `${Math.min(index * 45, 240)}ms`;
+  a.href = pageUrl(page.name);
+  a.target = location.hostname.includes("github.io") ? "_self" : "_blank";
+  a.rel = "noopener";
 
   a.innerHTML = `
-    <button class="favorite-btn ${fav ? "active" : ""}" type="button" aria-label="Favori">
-      ${fav ? "★" : "☆"}
-    </button>
-
-    <div class="thumb" style="background:${page.gradient}">
-      <div class="thumb-left">
-        <div class="thumb-title">${page.pretty}</div>
+    <div class="card-stage">
+      <span class="stage-tag">${page.cat}</span>
+      <div class="stage-actions">
+        <button class="glass-circle ql-trigger" type="button" title="Önizle" aria-label="Önizle">
+          <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <button class="glass-circle fav-trigger ${isFav ? "fav-active" : ""}" type="button" title="Sabitle" aria-label="Sabitle">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </button>
       </div>
-      <div class="thumb-icon">${page.icon}</div>
+      ${page.stage}
     </div>
-
-    <h2>${page.pretty}</h2>
-    <div class="filename">${page.name}</div>
-
-    <div class="open-row">
-      <span class="open-badge">Aç</span>
+    <h3 class="card-title">${page.pretty}</h3>
+    <p class="card-summary">${page.summary}</p>
+    <div class="card-meta-row">
+      <span class="file-chip" title="${page.name}">${page.name} · ${formatSize(page.size)}</span>
+      <span class="open-cta">
+        Aç
+        <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </span>
     </div>
   `;
 
-  const favBtn = a.querySelector(".favorite-btn");
-  favBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    toggleFavorite(page.name);
+  a.querySelector(".fav-trigger").addEventListener("click", e => {
+    e.preventDefault(); e.stopPropagation();
+    toggleFav(page.name);
+  });
+
+  a.querySelector(".ql-trigger").addEventListener("click", e => {
+    e.preventDefault(); e.stopPropagation();
+    openQuickLook(page);
   });
 
   return a;
 }
 
-function render(){
-  const visible = getFilteredPages();
-  const favoriteNames = getFavorites();
+function getPinnedSpan(idx, total) {
+  if (total === 1) return "span-12";
+  if (total === 2) return idx === 0 ? "span-7" : "span-5";
+  if (total === 4) return idx % 2 === 0 ? "span-7" : "span-5";
+  return "span-4";
+}
 
-  const favoritePages = visible.filter(page => favoriteNames.includes(page.name));
-  const normalPages = visible.filter(page => !favoriteNames.includes(page.name));
+function render() {
+  renderTabs();
+  const q = $("searchInput").value.trim().toLocaleLowerCase("tr-TR");
+  const sort = $("sortSelect").value;
+  const favs = getFavs();
 
-  grid.innerHTML = "";
-  favoritesGrid.innerHTML = "";
-  pageCountEl.textContent = visible.length;
+  $("metricTotal").textContent = String(pages.length).padStart(2, "0");
+  $("metricFav").textContent = String(pages.filter(p => favs.includes(p.name)).length).padStart(2, "0");
 
-  if(visible.length === 0){
-    statusEl.textContent = "Bu aramaya uygun sayfa bulunamadı.";
-    statusEl.classList.remove("hidden");
-    favoritesSection.classList.add("hidden");
-    allSection.classList.add("hidden");
+  let filtered = pages.filter(p => {
+    if (activeCategory !== "Tümü" && p.cat !== activeCategory) return false;
+    if (q) {
+      return p.pretty.toLocaleLowerCase("tr-TR").includes(q) ||
+             p.name.toLocaleLowerCase("tr-TR").includes(q) ||
+             p.summary.toLocaleLowerCase("tr-TR").includes(q);
+    }
+    return true;
+  });
+
+  filtered.sort((a, b) => {
+    if (sort === "name-desc") return b.pretty.localeCompare(a.pretty, "tr");
+    if (sort === "size-desc") return (b.size || 0) - (a.size || 0);
+    return a.pretty.localeCompare(b.pretty, "tr");
+  });
+
+  if (!filtered.length) {
+    $("statusBox").textContent = "Arama kriterlerine uyan bir araç bulunamadı.";
+    $("statusBox").classList.remove("hidden");
+    $("pinnedSection").classList.add("hidden");
+    $("librarySection").classList.add("hidden");
     return;
   }
 
-  statusEl.classList.add("hidden");
+  $("statusBox").classList.add("hidden");
+  const pinned = filtered.filter(p => favs.includes(p.name));
+  const rest = filtered.filter(p => !favs.includes(p.name));
 
-  if(favoritePages.length > 0){
-    favoritesSection.classList.remove("hidden");
-    favoritePages.forEach(page => favoritesGrid.appendChild(createCard(page)));
-  }else{
-    favoritesSection.classList.add("hidden");
+  if (pinned.length) {
+    $("pinnedSection").classList.remove("hidden");
+    $("pinnedCount").textContent = `${pinned.length} araç`;
+    $("pinnedGrid").innerHTML = "";
+    pinned.forEach((p, i) => $("pinnedGrid").appendChild(buildCard(p, getPinnedSpan(i, pinned.length), i)));
+  } else {
+    $("pinnedSection").classList.add("hidden");
   }
 
-  allSection.classList.remove("hidden");
-  normalPages.forEach(page => grid.appendChild(createCard(page)));
-}
-
-function setTheme(theme){
-  document.body.classList.toggle("light", theme === "light");
-  localStorage.setItem("site-theme", theme);
-  themeToggle.textContent = theme === "light" ? "◐ Tema" : "◑ Tema";
-}
-
-function initTheme(){
-  const saved = localStorage.getItem("site-theme");
-  if(saved === "light" || saved === "dark"){
-    setTheme(saved);
-  }else{
-    setTheme("dark");
+  if (rest.length) {
+    $("librarySection").classList.remove("hidden");
+    $("libraryTitle").textContent = pinned.length ? "Diğer Araçlar" : "Tüm Araçlar";
+    $("libraryCount").textContent = `${rest.length} araç`;
+    $("libraryGrid").innerHTML = "";
+    rest.forEach((p, i) => {
+      const span = rest.length === 2 ? "span-6" : "span-4";
+      $("libraryGrid").appendChild(buildCard(p, span, i));
+    });
+  } else {
+    $("librarySection").classList.add("hidden");
   }
 }
 
-async function loadPages(){
-  try{
-    errorEl.classList.add("hidden");
-    statusEl.classList.remove("hidden");
-    statusEl.textContent = "Sayfalar yükleniyor...";
+/* Quick Look */
+function openQuickLook(page) {
+  currentQlUrl = `https://${REPO}/${encodeURI(page.name)}`;
+  $("qlTitle").textContent = page.pretty;
+  $("qlMeta").textContent = `${page.cat} · ${page.name} · ${formatSize(page.size)}`;
+  $("qlOpenBtn").href = pageUrl(page.name);
+  $("qlFrame").src = pageUrl(page.name);
+  $("qlCopyBtn").textContent = "Bağlantıyı Kopyala";
+  $("qlModal").classList.remove("hidden");
+}
 
-    const contentsUrl = `https://api.github.com/repos/${user}/${repo}/contents`;
-    const res = await fetch(contentsUrl);
+function closeQuickLook() {
+  $("qlModal").classList.add("hidden");
+  $("qlFrame").src = "about:blank";
+}
 
-    if(!res.ok) throw new Error("Repo içeriği alınamadı.");
+/* Spotlight Search */
+function openSpotlight() {
+  $("spotlightModal").classList.remove("hidden");
+  $("spotlightInput").value = "";
+  spotlightIndex = 0;
+  renderSpotlight();
+  requestAnimationFrame(() => $("spotlightInput").focus());
+}
 
-    const files = await res.json();
+function closeSpotlight() {
+  $("spotlightModal").classList.add("hidden");
+}
 
-    const htmlFiles = files.filter(file =>
-      file.type === "file" &&
-      file.name.toLowerCase().endsWith(".html") &&
-      file.name.toLowerCase() !== "index.html"
-    );
+function renderSpotlight() {
+  const q = $("spotlightInput").value.trim().toLocaleLowerCase("tr-TR");
+  spotlightMatches = pages.filter(p =>
+    !q ||
+    p.pretty.toLocaleLowerCase("tr-TR").includes(q) ||
+    p.name.toLocaleLowerCase("tr-TR").includes(q) ||
+    p.cat.toLocaleLowerCase("tr-TR").includes(q)
+  );
+  if (spotlightIndex >= spotlightMatches.length) spotlightIndex = 0;
 
-    if(htmlFiles.length === 0){
-      statusEl.textContent = "Listelenecek HTML dosyası bulunamadı.";
-      pageCountEl.textContent = "0";
-      favoritesSection.classList.add("hidden");
-      allSection.classList.add("hidden");
+  $("spotCount").textContent = `${spotlightMatches.length} sonuç`;
+  const box = $("spotlightResults");
+  box.innerHTML = "";
+
+  if (!spotlightMatches.length) {
+    box.innerHTML = `<div style="padding:26px;text-align:center;color:var(--ink-muted);font-size:13.5px;">Sonuç bulunamadı.</div>`;
+    return;
+  }
+
+  spotlightMatches.forEach((p, idx) => {
+    const a = document.createElement("a");
+    a.className = `spot-item ${idx === spotlightIndex ? "selected" : ""}`;
+    a.href = pageUrl(p.name);
+    a.target = location.hostname.includes("github.io") ? "_self" : "_blank";
+    a.rel = "noopener";
+    a.innerHTML = `
+      <div>
+        <div class="spot-title">${p.pretty}</div>
+        <div class="spot-sub">${p.cat} · ${p.name}</div>
+      </div>
+      <span class="kbd">↗</span>
+    `;
+    a.addEventListener("mouseenter", () => {
+      spotlightIndex = idx;
+      box.querySelectorAll(".spot-item").forEach((el, i) => el.classList.toggle("selected", i === idx));
+    });
+    box.appendChild(a);
+  });
+}
+
+function hydrate(raw) {
+  pages = raw.map(f => ({ name: f.name, size: f.size || 0, pretty: prettifyName(f.name), ...classify(f.name) }));
+  render();
+}
+
+async function loadPages(force = false) {
+  if (!force) {
+    const cached = getStored(CACHE_KEY, null);
+    if (cached && Date.now() - cached.ts < CACHE_TTL && Array.isArray(cached.files)) {
+      $("sourceLabel").textContent = "Güncel";
+      hydrate(cached.files);
       return;
     }
-
-    pages = htmlFiles.map(file => ({
-      name: file.name,
-      pretty: prettifyName(file.name),
-      icon: getIcon(file.name),
-      gradient: getGradientFromName(file.name)
-    }));
-
-    render();
-  }catch(err){
-    statusEl.classList.add("hidden");
-    favoritesSection.classList.add("hidden");
-    allSection.classList.add("hidden");
-    errorEl.classList.remove("hidden");
-    errorEl.textContent = "Sayfalar yüklenemedi. Kullanıcı adı, repo adı veya GitHub API limiti kaynaklı geçici bir sorun olabilir.";
-    console.error(err);
+  }
+  $("sourceLabel").textContent = "Yükleniyor";
+  try {
+    const res = await fetch(`https://api.github.com/repos/${USER}/${REPO}/contents`);
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    const files = data
+      .filter(f => f.type === "file" && f.name.toLowerCase().endsWith(".html") && f.name.toLowerCase() !== "index.html")
+      .map(f => ({ name: f.name, size: f.size }));
+    setStored(CACHE_KEY, { ts: Date.now(), files });
+    $("sourceLabel").textContent = "Canlı";
+    hydrate(files);
+  } catch {
+    $("sourceLabel").textContent = "Önizleme";
+    hydrate(FALLBACK_PAGES);
   }
 }
 
-searchInput.addEventListener("input", render);
-sortSelect.addEventListener("change", render);
-themeToggle.addEventListener("click", () => {
-  const next = document.body.classList.contains("light") ? "dark" : "light";
-  setTheme(next);
+function setTheme(mode) {
+  const dark = mode === "dark";
+  document.body.classList.toggle("dark", dark);
+  localStorage.setItem("bento-pro-theme", mode);
+  $("themeSvg").innerHTML = dark
+    ? `<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>`
+    : `<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>`;
+}
+
+$("searchInput").addEventListener("input", render);
+$("sortSelect").addEventListener("change", render);
+$("refreshBtn").addEventListener("click", () => loadPages(true));
+$("themeBtn").addEventListener("click", () => setTheme(document.body.classList.contains("dark") ? "light" : "dark"));
+$("spotlightBtn").addEventListener("click", openSpotlight);
+$("spotlightInput").addEventListener("input", () => { spotlightIndex = 0; renderSpotlight(); });
+$("spotlightModal").addEventListener("click", e => { if (e.target === $("spotlightModal")) closeSpotlight(); });
+$("qlCloseBtn").addEventListener("click", closeQuickLook);
+$("qlModal").addEventListener("click", e => { if (e.target === $("qlModal")) closeQuickLook(); });
+$("qlCopyBtn").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(currentQlUrl);
+    $("qlCopyBtn").textContent = "Kopyalandı ✓";
+    setTimeout(() => { $("qlCopyBtn").textContent = "Bağlantıyı Kopyala"; }, 1600);
+  } catch {}
 });
 
-initTheme();
-loadPages();
-</script>
+window.addEventListener("resize", positionThumb);
 
+document.addEventListener("keydown", e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    $("spotlightModal").classList.contains("hidden") ? openSpotlight() : closeSpotlight();
+    return;
+  }
+  if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+    e.preventDefault();
+    openSpotlight();
+    return;
+  }
+  if (!$("spotlightModal").classList.contains("hidden")) {
+    if (e.key === "Escape") { closeSpotlight(); return; }
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      spotlightIndex = (spotlightIndex + 1) % Math.max(spotlightMatches.length, 1);
+      renderSpotlight();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      spotlightIndex = (spotlightIndex - 1 + Math.max(spotlightMatches.length, 1)) % Math.max(spotlightMatches.length, 1);
+      renderSpotlight();
+    } else if (e.key === "Enter" && spotlightMatches[spotlightIndex]) {
+      e.preventDefault();
+      window.open(pageUrl(spotlightMatches[spotlightIndex].name), location.hostname.includes("github.io") ? "_self" : "_blank");
+      closeSpotlight();
+    }
+    return;
+  }
+  if (e.key === "Escape" && !$("qlModal").classList.contains("hidden")) {
+    closeQuickLook();
+  }
+});
+
+setTheme(localStorage.getItem("bento-pro-theme") || "light");
+loadPages(false);
+</script>
 </body>
 </html>
