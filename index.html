@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Ahmet Bilgiç — Klinik planlama, görsel üretim ve günlük iş akışları için geliştirilmiş web araçları.">
+<meta name="description" content="Ahmet Bilgiç — Kişisel web araçları ve iş akışı uygulamaları.">
 <title>Ahmet Bilgiç — Web Araçları</title>
 <style>
 :root {
   --bg: #f2f2f4;
   --bg-glow: rgba(255, 255, 255, 0.9);
-  --nav-bg: rgba(242, 242, 244, 0.76);
+  --nav-bg: rgba(242, 242, 244, 0.78);
   --surface: #ffffff;
   --surface-subtle: #f7f7f9;
   --surface-stage: #f4f5f7;
@@ -24,21 +24,21 @@
   --accent-soft: rgba(0, 102, 204, 0.09);
   --star: #d97706;
   --star-soft: rgba(217, 119, 6, 0.12);
-  --stage-line: rgba(17, 17, 19, 0.1);
-  --stage-fill: rgba(17, 17, 19, 0.045);
+  --stage-line: rgba(17, 17, 19, 0.11);
+  --stage-fill: rgba(17, 17, 19, 0.05);
   --stage-accent: rgba(0, 102, 204, 0.14);
   --stage-accent-stroke: #0066cc;
   --shadow-card:
     0 1px 1px rgba(0, 0, 0, 0.025),
-    0 4px 14px rgba(0, 0, 0, 0.032),
-    0 18px 40px -18px rgba(0, 0, 0, 0.075);
+    0 4px 12px rgba(0, 0, 0, 0.03),
+    0 14px 32px -16px rgba(0, 0, 0, 0.07);
   --shadow-card-hover:
     0 1px 2px rgba(0, 0, 0, 0.035),
-    0 12px 28px rgba(0, 0, 0, 0.065),
-    0 28px 56px -20px rgba(0, 0, 0, 0.12);
-  --radius-xl: 26px;
-  --radius-lg: 20px;
-  --radius-md: 14px;
+    0 10px 24px rgba(0, 0, 0, 0.065),
+    0 22px 44px -18px rgba(0, 0, 0, 0.12);
+  --radius-xl: 20px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
@@ -46,32 +46,32 @@
 
 body.dark {
   --bg: #08080a;
-  --bg-glow: rgba(255, 255, 255, 0.035);
-  --nav-bg: rgba(12, 12, 15, 0.74);
-  --surface: #151518;
-  --surface-subtle: #1b1b1f;
-  --surface-stage: #101013;
+  --bg-glow: rgba(255, 255, 255, 0.04);
+  --nav-bg: rgba(12, 12, 15, 0.78);
+  --surface: #141417;
+  --surface-subtle: #1a1a1e;
+  --surface-stage: #0e0e11;
   --surface-control: rgba(255, 255, 255, 0.08);
   --border: rgba(255, 255, 255, 0.085);
   --border-strong: rgba(255, 255, 255, 0.16);
-  --specular: rgba(255, 255, 255, 0.09);
+  --specular: rgba(255, 255, 255, 0.085);
   --ink: #f5f5f7;
   --ink-secondary: #a1a1aa;
   --ink-muted: #71717a;
   --accent: #2997ff;
-  --accent-soft: rgba(41, 151, 255, 0.15);
+  --accent-soft: rgba(41, 151, 255, 0.16);
   --star: #fbbf24;
   --star-soft: rgba(251, 191, 36, 0.14);
-  --stage-line: rgba(255, 255, 255, 0.1);
-  --stage-fill: rgba(255, 255, 255, 0.05);
-  --stage-accent: rgba(41, 151, 255, 0.16);
-  --stage-accent-stroke: #2997ff;
+  --stage-line: rgba(255, 255, 255, 0.13);
+  --stage-fill: rgba(255, 255, 255, 0.065);
+  --stage-accent: rgba(41, 151, 255, 0.18);
+  --stage-accent-stroke: #38a1ff;
   --shadow-card:
     0 1px 1px rgba(0, 0, 0, 0.4),
-    0 10px 28px -10px rgba(0, 0, 0, 0.65);
+    0 8px 24px -10px rgba(0, 0, 0, 0.65);
   --shadow-card-hover:
     0 2px 4px rgba(0, 0, 0, 0.5),
-    0 20px 48px -12px rgba(0, 0, 0, 0.85);
+    0 18px 40px -12px rgba(0, 0, 0, 0.85);
 }
 
 *, *::before, *::after {
@@ -88,60 +88,60 @@ html, body {
   background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.3s var(--ease-apple), color 0.3s var(--ease-apple);
+  transition: background-color 0.25s var(--ease-apple), color 0.25s var(--ease-apple);
 }
 
 body {
-  background-image: radial-gradient(ellipse 90% 420px at 50% -120px, var(--bg-glow), transparent 72%);
+  background-image: radial-gradient(ellipse 85% 320px at 50% -100px, var(--bg-glow), transparent 72%);
   background-repeat: no-repeat;
 }
 
-/* Sticky Frosted Glass Bar */
+/* Compact Sticky Frosted Nav */
 .glass-nav {
   position: sticky;
   top: 0;
   z-index: 40;
   background: var(--nav-bg);
-  backdrop-filter: saturate(180%) blur(22px);
-  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid var(--border);
 }
 
 .nav-inner {
-  max-width: 1140px;
+  max-width: 1180px;
   margin: 0 auto;
-  height: 58px;
-  padding: 0 24px;
+  height: 48px;
+  padding: 0 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   text-decoration: none;
   color: var(--ink);
   font-weight: 600;
-  font-size: 14px;
+  font-size: 13.5px;
   letter-spacing: -0.02em;
 }
 
 .brand-monogram {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
   background: var(--ink);
   color: var(--bg);
   display: grid;
   place-items: center;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: -0.03em;
 }
@@ -149,23 +149,23 @@ body {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .nav-search-trigger {
-  height: 34px;
-  padding: 0 10px 0 12px;
+  height: 30px;
+  padding: 0 8px 0 11px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--ink-muted);
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-apple);
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .nav-search-trigger:hover {
@@ -174,8 +174,8 @@ body {
 }
 
 .nav-search-trigger svg {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   stroke: currentColor;
   fill: none;
   stroke-width: 2;
@@ -183,17 +183,17 @@ body {
 
 .kbd {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  padding: 2px 6px;
-  border-radius: 6px;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 5px;
   background: var(--surface-control);
   color: var(--ink-secondary);
 }
 
 .icon-pill {
-  height: 34px;
-  min-width: 34px;
-  padding: 0 11px;
+  height: 30px;
+  min-width: 30px;
+  padding: 0 10px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -201,12 +201,12 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-apple);
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .icon-pill:hover {
@@ -215,8 +215,8 @@ body {
 }
 
 .icon-pill svg {
-  width: 14px;
-  height: 14px;
+  width: 13.5px;
+  height: 13.5px;
   stroke: currentColor;
   fill: none;
   stroke-width: 1.85;
@@ -224,51 +224,41 @@ body {
   stroke-linejoin: round;
 }
 
-/* Main Container */
+/* Main Container — Compact Viewport Fit */
 .container {
-  max-width: 1140px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 52px 24px 88px;
+  padding: 20px 22px 32px;
 }
 
-/* Editorial Apple Hero */
+/* Compact Editorial Apple Hero */
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 28px;
-  margin-bottom: 38px;
-}
-
-.hero-eyebrow {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  margin-bottom: 12px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
 }
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(34px, 4.8vw, 56px);
+  font-size: clamp(24px, 2.7vw, 34px);
   font-weight: 680;
-  letter-spacing: -0.042em;
-  line-height: 1.05;
+  letter-spacing: -0.038em;
+  line-height: 1.12;
   color: var(--ink);
-  max-width: 780px;
 }
 
 .hero h1 .muted-phrase {
   color: var(--ink-muted);
-  font-weight: 560;
+  font-weight: 520;
 }
 
 .hero-metrics {
   display: flex;
   align-items: center;
-  gap: 22px;
-  padding-bottom: 6px;
+  gap: 16px;
+  flex-shrink: 0;
 }
 
 .metric {
@@ -277,22 +267,22 @@ body {
 
 .metric-num {
   display: block;
-  font-size: 24px;
+  font-size: 19px;
   font-weight: 650;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums;
-  line-height: 1.1;
+  line-height: 1.05;
   color: var(--ink);
 }
 
 .metric-lbl {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--ink-muted);
 }
 
 .metric-divider {
   width: 1px;
-  height: 30px;
+  height: 24px;
   background: var(--border-strong);
 }
 
@@ -301,16 +291,16 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 32px;
+  margin-bottom: 18px;
 }
 
 .segmented {
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 4px;
+  padding: 3px;
   border-radius: 999px;
   background: var(--surface-control);
   max-width: 100%;
@@ -324,13 +314,13 @@ body {
 
 .seg-thumb {
   position: absolute;
-  top: 4px;
-  bottom: 4px;
+  top: 3px;
+  bottom: 3px;
   left: 0;
   border-radius: 999px;
   background: var(--surface);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12), 0 0 0 0.5px var(--border);
-  transition: transform 0.32s var(--ease-apple), width 0.32s var(--ease-apple);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14), 0 0 0 0.5px var(--border);
+  transition: transform 0.3s var(--ease-apple), width 0.3s var(--ease-apple);
   pointer-events: none;
 }
 
@@ -340,18 +330,18 @@ body {
   border: 0;
   background: transparent;
   color: var(--ink-secondary);
-  padding: 7px 15px;
+  padding: 5px 12px;
   border-radius: 999px;
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 520;
   letter-spacing: -0.01em;
   cursor: pointer;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  transition: color 0.2s ease;
+  gap: 5px;
+  transition: color 0.18s ease;
 }
 
 .seg-btn:hover {
@@ -364,7 +354,7 @@ body {
 }
 
 .seg-count {
-  font-size: 11.5px;
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
   color: var(--ink-muted);
 }
@@ -372,37 +362,37 @@ body {
 .rail-right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .inline-search {
   position: relative;
-  width: 240px;
+  width: 210px;
 }
 
 .inline-search svg {
   position: absolute;
-  left: 12px;
+  left: 11px;
   top: 50%;
   transform: translateY(-50%);
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   color: var(--ink-muted);
   pointer-events: none;
 }
 
 .inline-search input {
   width: 100%;
-  height: 36px;
-  padding: 0 12px 0 34px;
+  height: 32px;
+  padding: 0 11px 0 31px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--ink);
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 12.5px;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, width 0.25s var(--ease-apple);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .inline-search input::placeholder {
@@ -415,21 +405,21 @@ body {
 }
 
 .sort-pill {
-  height: 36px;
-  padding: 0 28px 0 13px;
+  height: 32px;
+  padding: 0 24px 0 11px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--ink-secondary);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   outline: none;
   cursor: pointer;
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 10px center;
+  background-position: right 9px center;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
@@ -445,7 +435,7 @@ body {
 
 /* Section Headers */
 .section-block {
-  margin-top: 34px;
+  margin-top: 18px;
 }
 
 .section-block:first-of-type {
@@ -456,29 +446,29 @@ body {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin: 0 4px 16px;
+  margin: 0 3px 9px;
 }
 
 .section-bar h2 {
   margin: 0;
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 650;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.055em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
 
 .section-bar span {
-  font-size: 12.5px;
+  font-size: 11.5px;
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }
 
-/* 12-Column Asymmetric Bento Grid */
+/* 12-Column Compact Bento Grid */
 .bento-12 {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 18px;
+  gap: 12px;
 }
 
 .bento-card {
@@ -489,19 +479,19 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  padding: 20px;
+  padding: 13px;
   color: inherit;
   text-decoration: none;
   box-shadow: inset 0 1px 0 var(--specular), var(--shadow-card);
   overflow: hidden;
-  transition: transform 0.32s var(--ease-apple), box-shadow 0.32s var(--ease-apple), border-color 0.25s ease;
-  animation: cardRise 0.45s var(--ease-apple) both;
+  transition: transform 0.28s var(--ease-apple), box-shadow 0.28s var(--ease-apple), border-color 0.22s ease;
+  animation: cardRise 0.38s var(--ease-apple) both;
 }
 
 @keyframes cardRise {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -510,58 +500,75 @@ body {
 }
 
 .bento-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: var(--border-strong);
   box-shadow: inset 0 1px 0 var(--specular), var(--shadow-card-hover);
 }
 
 .bento-card.span-7 {
   grid-column: span 7;
-  padding: 24px;
+  padding: 15px;
 }
 
 .bento-card.span-5 {
   grid-column: span 5;
-  padding: 24px;
+  padding: 15px;
 }
 
 .bento-card.span-6 {
   grid-column: span 6;
-  padding: 24px;
+  padding: 15px;
 }
 
+/* Single Featured Card: Sleek Horizontal Bento Split */
 .bento-card.span-12 {
   grid-column: span 12;
-  padding: 26px;
+  padding: 15px 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.85fr);
+  gap: 20px;
+  align-items: center;
 }
 
-/* Visual Architectural Stage inside Cards */
+.bento-card.span-12 .card-content {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+}
+
+.bento-card.span-12 .card-stage {
+  order: 2;
+  margin-bottom: 0;
+  height: 112px;
+}
+
+/* Visual Architectural Stage */
 .card-stage {
   position: relative;
-  height: 132px;
-  border-radius: 16px;
+  height: 82px;
+  border-radius: 13px;
   background: var(--surface-stage);
   border: 1px solid var(--border);
-  margin-bottom: 18px;
+  margin-bottom: 11px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: border-color 0.25s ease;
 }
 
 .bento-card.span-7 .card-stage,
 .bento-card.span-5 .card-stage,
-.bento-card.span-6 .card-stage,
-.bento-card.span-12 .card-stage {
-  height: 168px;
+.bento-card.span-6 .card-stage {
+  height: 98px;
 }
 
 .card-stage svg {
   width: 100%;
   height: 100%;
   display: block;
-  transition: transform 0.5s var(--ease-apple);
+  transition: transform 0.45s var(--ease-apple);
 }
 
 .bento-card:hover .card-stage svg {
@@ -570,27 +577,27 @@ body {
 
 .stage-actions {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 7px;
+  right: 7px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   z-index: 2;
 }
 
 .glass-circle {
-  width: 32px;
-  height: 32px;
+  width: 27px;
+  height: 27px;
   border-radius: 50%;
   border: 1px solid var(--border);
   background: var(--nav-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--ink-secondary);
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: transform 0.18s var(--ease-apple), color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  transition: transform 0.16s var(--ease-apple), color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
 }
 
 .glass-circle:hover {
@@ -602,12 +609,12 @@ body {
 .glass-circle.fav-active {
   color: var(--star);
   background: var(--star-soft);
-  border-color: rgba(217, 119, 6, 0.28);
+  border-color: rgba(251, 191, 36, 0.32);
 }
 
 .glass-circle svg {
-  width: 14px;
-  height: 14px;
+  width: 12.5px;
+  height: 12.5px;
   stroke: currentColor;
   fill: none;
   stroke-width: 1.9;
@@ -621,27 +628,33 @@ body {
 
 .stage-tag {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 4px 10px;
+  top: 8px;
+  left: 8px;
+  padding: 2.5px 8px;
   border-radius: 999px;
   background: var(--nav-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: 0.01em;
   color: var(--ink-secondary);
   z-index: 2;
 }
 
 /* Card Typography */
+.card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
 .card-title {
   margin: 0;
-  font-size: 18px;
+  font-size: 15.5px;
   font-weight: 640;
-  letter-spacing: -0.028em;
+  letter-spacing: -0.025em;
   line-height: 1.24;
   color: var(--ink);
 }
@@ -650,29 +663,33 @@ body {
 .bento-card.span-5 .card-title,
 .bento-card.span-6 .card-title,
 .bento-card.span-12 .card-title {
-  font-size: 22px;
-  letter-spacing: -0.032em;
+  font-size: 18px;
+  letter-spacing: -0.03em;
 }
 
 .card-summary {
-  margin: 7px 0 0;
-  font-size: 13.5px;
-  line-height: 1.5;
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.42;
   color: var(--ink-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .card-meta-row {
   margin-top: auto;
-  padding-top: 18px;
+  padding-top: 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .file-chip {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--ink-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -683,20 +700,19 @@ body {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 13px;
+  gap: 3px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--accent);
-  transition: transform 0.22s var(--ease-apple);
 }
 
 .open-cta svg {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   stroke: currentColor;
   fill: none;
   stroke-width: 2.1;
-  transition: transform 0.22s var(--ease-apple);
+  transition: transform 0.2s var(--ease-apple);
 }
 
 .bento-card:hover .open-cta svg {
@@ -705,7 +721,7 @@ body {
 
 /* Empty State */
 .empty-panel {
-  padding: 64px 24px;
+  padding: 44px 20px;
   text-align: center;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -721,7 +737,7 @@ body {
 .overlay-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.44);
+  background: rgba(0, 0, 0, 0.52);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   display: grid;
@@ -731,25 +747,25 @@ body {
 }
 
 .spotlight-box {
-  width: min(580px, 100%);
+  width: min(560px, 100%);
   background: var(--surface);
   border: 1px solid var(--border-strong);
-  border-radius: 20px;
-  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.35);
+  border-radius: 18px;
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.45);
   overflow: hidden;
 }
 
 .spotlight-input-wrap {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 16px 18px;
+  gap: 11px;
+  padding: 14px 16px;
   border-bottom: 1px solid var(--border);
 }
 
 .spotlight-input-wrap svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   color: var(--ink-muted);
   flex-shrink: 0;
 }
@@ -760,14 +776,14 @@ body {
   background: transparent;
   color: var(--ink);
   font-family: inherit;
-  font-size: 16px;
+  font-size: 15px;
   outline: none;
 }
 
 .spotlight-results {
-  max-height: 340px;
+  max-height: 320px;
   overflow-y: auto;
-  padding: 8px;
+  padding: 7px;
 }
 
 .spot-item {
@@ -775,8 +791,8 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 11px 12px;
-  border-radius: 12px;
+  padding: 9px 11px;
+  border-radius: 10px;
   text-decoration: none;
   color: inherit;
   transition: background 0.14s ease;
@@ -787,33 +803,33 @@ body {
 }
 
 .spot-title {
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--ink);
 }
 
 .spot-sub {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--ink-muted);
   font-family: var(--font-mono);
 }
 
 .spot-foot {
-  padding: 10px 16px;
+  padding: 9px 14px;
   border-top: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--ink-muted);
 }
 
 /* Quick Look Modal */
 .ql-window {
-  width: min(920px, 100%);
+  width: min(900px, 100%);
   background: var(--surface);
   border: 1px solid var(--border-strong);
-  border-radius: 22px;
-  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.42);
+  border-radius: 20px;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.5);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -823,14 +839,14 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 14px 18px;
+  gap: 12px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--border);
 }
 
 .ql-info h3 {
   margin: 0;
-  font-size: 15.5px;
+  font-size: 14.5px;
   font-weight: 640;
   letter-spacing: -0.02em;
 }
@@ -838,24 +854,24 @@ body {
 .ql-info p {
   margin: 2px 0 0;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--ink-muted);
 }
 
 .ql-btns {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .ql-open-btn {
-  height: 34px;
-  padding: 0 15px;
+  height: 30px;
+  padding: 0 13px;
   border-radius: 999px;
   background: var(--ink);
   color: var(--bg);
   text-decoration: none;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -868,7 +884,7 @@ body {
 }
 
 .ql-viewport {
-  height: 540px;
+  height: 520px;
   background: var(--surface-stage);
 }
 
@@ -880,25 +896,23 @@ body {
 }
 
 footer {
-  margin-top: 64px;
-  padding-top: 22px;
+  margin-top: 24px;
+  padding-top: 14px;
   border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  font-size: 12.5px;
+  font-size: 11.5px;
   color: var(--ink-muted);
 }
 
 @media (max-width: 960px) {
   .hero {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .hero-metrics {
-    justify-content: flex-start;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
   }
   .metric {
     text-align: left;
@@ -909,14 +923,25 @@ footer {
   .bento-card.span-6 {
     grid-column: span 6;
   }
+  .bento-card.span-12 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .bento-card.span-12 .card-stage {
+    order: 1;
+    height: 100px;
+  }
+  .bento-card.span-12 .card-content {
+    order: 2;
+  }
 }
 
 @media (max-width: 640px) {
   .container {
-    padding: 32px 16px 64px;
+    padding: 16px 14px 36px;
   }
   .nav-inner {
-    padding: 0 16px;
+    padding: 0 14px;
   }
   .nav-search-trigger span:first-of-type {
     display: none;
@@ -938,7 +963,7 @@ footer {
 }
 </style>
 </head>
-<body>
+<body class="dark">
 
 <header class="glass-nav">
   <div class="nav-inner">
@@ -957,7 +982,7 @@ footer {
         <span id="sourceLabel">Güncel</span>
       </button>
       <button class="icon-pill" id="themeBtn" type="button" title="Tema değiştir" aria-label="Tema değiştir">
-        <svg id="themeSvg" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg id="themeSvg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
     </div>
   </div>
@@ -965,10 +990,7 @@ footer {
 
 <div class="container" id="top">
   <section class="hero">
-    <div>
-      <div class="hero-eyebrow">ahmetbilgic.github.io</div>
-      <h1>Ahmet Bilgiç.<br><span class="muted-phrase">Kişisel web araçları ve iş akışı uygulamaları.</span></h1>
-    </div>
+    <h1>Ahmet Bilgiç. <span class="muted-phrase">Kişisel web araçları ve iş akışı uygulamaları.</span></h1>
     <div class="hero-metrics" aria-label="Özet bilgiler">
       <div class="metric">
         <span class="metric-num" id="metricTotal">00</span>
@@ -1064,7 +1086,7 @@ footer {
 <script>
 const USER = "ahmedabilgic";
 const REPO = "ahmetbilgic.github.io";
-const CACHE_KEY = "ab_bento_pro_v1";
+const CACHE_KEY = "ab_bento_pro_v2";
 const CACHE_TTL = 5 * 60 * 1000;
 
 const FALLBACK_PAGES = [
@@ -1082,80 +1104,77 @@ const TURKISH_MAP = {
   "editoru":"Editörü","cerceve":"Çerçeve","deneme":"Deneme","ve":"ve"
 };
 
-/* Bespoke minimal architectural vector stages per tool type */
 const STAGES = {
   schedule: `
-    <svg viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="44" y="24" width="272" height="114" rx="14" fill="var(--surface)" stroke="var(--stage-line)"/>
-      <line x1="44" y1="52" x2="316" y2="52" stroke="var(--stage-line)"/>
-      <rect x="60" y="34" width="54" height="8" rx="4" fill="var(--stage-fill)"/>
-      <rect x="266" y="34" width="34" height="8" rx="4" fill="var(--stage-accent)"/>
-      <g>
-        <rect x="60" y="64" width="32" height="22" rx="6" fill="var(--stage-fill)"/>
-        <rect x="98" y="64" width="32" height="22" rx="6" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.45"/>
-        <rect x="136" y="64" width="32" height="22" rx="6" fill="var(--stage-fill)"/>
-        <rect x="174" y="64" width="32" height="22" rx="6" fill="var(--stage-fill)"/>
-        <rect x="212" y="64" width="32" height="22" rx="6" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.45"/>
-        <rect x="250" y="64" width="50" height="22" rx="6" fill="var(--stage-fill)"/>
-        <rect x="60" y="94" width="70" height="22" rx="6" fill="var(--stage-fill)"/>
-        <rect x="136" y="94" width="70" height="22" rx="6" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.45"/>
-        <rect x="212" y="94" width="88" height="22" rx="6" fill="var(--stage-fill)"/>
-      </g>
+    <svg viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="44" y="16" width="272" height="108" rx="13" fill="var(--surface)" stroke="var(--stage-line)"/>
+      <line x1="44" y1="42" x2="316" y2="42" stroke="var(--stage-line)"/>
+      <rect x="60" y="25" width="54" height="8" rx="4" fill="var(--stage-fill)"/>
+      <rect x="266" y="25" width="34" height="8" rx="4" fill="var(--stage-accent)"/>
+      <rect x="60" y="54" width="32" height="22" rx="6" fill="var(--stage-fill)"/>
+      <rect x="98" y="54" width="32" height="22" rx="6" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.55"/>
+      <rect x="136" y="54" width="32" height="22" rx="6" fill="var(--stage-fill)"/>
+      <rect x="174" y="54" width="32" height="22" rx="6" fill="var(--stage-fill)"/>
+      <rect x="212" y="54" width="32" height="22" rx="6" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.55"/>
+      <rect x="250" y="54" width="50" height="22" rx="6" fill="var(--stage-fill)"/>
+      <rect x="60" y="84" width="70" height="22" rx="6" fill="var(--stage-fill)"/>
+      <rect x="136" y="84" width="70" height="22" rx="6" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.55"/>
+      <rect x="212" y="84" width="88" height="22" rx="6" fill="var(--stage-fill)"/>
     </svg>`,
   frame: `
-    <svg viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="86" y="18" width="188" height="124" rx="12" fill="var(--surface)" stroke="var(--stage-line)"/>
-      <rect x="106" y="34" width="148" height="92" rx="6" fill="var(--stage-fill)" stroke="var(--stage-line)"/>
-      <rect x="122" y="46" width="116" height="68" rx="4" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.5"/>
-      <circle cx="152" cy="68" r="7" fill="var(--stage-accent-stroke)" fill-opacity="0.4"/>
-      <path d="M128 108 L158 80 L182 100 L204 74 L232 108" stroke="var(--stage-accent-stroke)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.7"/>
+    <svg viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="86" y="14" width="188" height="112" rx="11" fill="var(--surface)" stroke="var(--stage-line)"/>
+      <rect x="106" y="28" width="148" height="84" rx="6" fill="var(--stage-fill)" stroke="var(--stage-line)"/>
+      <rect x="122" y="38" width="116" height="64" rx="4" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.55"/>
+      <circle cx="152" cy="58" r="6.5" fill="var(--stage-accent-stroke)" fill-opacity="0.45"/>
+      <path d="M128 96 L158 70 L182 88 L204 64 L232 96" stroke="var(--stage-accent-stroke)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.75"/>
     </svg>`,
   summary: `
-    <svg viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="52" y="24" width="256" height="112" rx="14" fill="var(--surface)" stroke="var(--stage-line)"/>
-      <rect x="74" y="88" width="24" height="32" rx="5" fill="var(--stage-fill)"/>
-      <rect x="110" y="64" width="24" height="56" rx="5" fill="var(--stage-fill)"/>
-      <rect x="146" y="48" width="24" height="72" rx="5" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.5"/>
-      <rect x="182" y="74" width="24" height="46" rx="5" fill="var(--stage-fill)"/>
-      <rect x="218" y="56" width="24" height="64" rx="5" fill="var(--stage-fill)"/>
-      <rect x="254" y="40" width="24" height="80" rx="5" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.5"/>
+    <svg viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="52" y="16" width="256" height="108" rx="13" fill="var(--surface)" stroke="var(--stage-line)"/>
+      <rect x="74" y="78" width="24" height="32" rx="5" fill="var(--stage-fill)"/>
+      <rect x="110" y="56" width="24" height="54" rx="5" fill="var(--stage-fill)"/>
+      <rect x="146" y="40" width="24" height="70" rx="5" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.55"/>
+      <rect x="182" y="66" width="24" height="44" rx="5" fill="var(--stage-fill)"/>
+      <rect x="218" y="48" width="24" height="62" rx="5" fill="var(--stage-fill)"/>
+      <rect x="254" y="32" width="24" height="78" rx="5" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.55"/>
     </svg>`,
   document: `
-    <svg viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="112" y="18" width="136" height="124" rx="12" fill="var(--surface)" stroke="var(--stage-line)"/>
-      <rect x="132" y="38" width="60" height="8" rx="4" fill="var(--stage-accent)"/>
-      <rect x="132" y="58" width="96" height="6" rx="3" fill="var(--stage-fill)"/>
-      <rect x="132" y="72" width="84" height="6" rx="3" fill="var(--stage-fill)"/>
-      <rect x="132" y="86" width="96" height="6" rx="3" fill="var(--stage-fill)"/>
-      <line x1="132" y1="108" x2="228" y2="108" stroke="var(--stage-line)"/>
-      <rect x="182" y="118" width="46" height="10" rx="5" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.45"/>
+    <svg viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="112" y="14" width="136" height="112" rx="11" fill="var(--surface)" stroke="var(--stage-line)"/>
+      <rect x="132" y="32" width="60" height="7" rx="3.5" fill="var(--stage-accent)"/>
+      <rect x="132" y="50" width="96" height="5.5" rx="2.75" fill="var(--stage-fill)"/>
+      <rect x="132" y="63" width="84" height="5.5" rx="2.75" fill="var(--stage-fill)"/>
+      <rect x="132" y="76" width="96" height="5.5" rx="2.75" fill="var(--stage-fill)"/>
+      <line x1="132" y1="95" x2="228" y2="95" stroke="var(--stage-line)"/>
+      <rect x="182" y="104" width="46" height="9" rx="4.5" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.5"/>
     </svg>`,
   collage: `
-    <svg viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="74" y="22" width="100" height="116" rx="12" fill="var(--surface)" stroke="var(--stage-line)"/>
-      <rect x="86" y="34" width="76" height="92" rx="6" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.45"/>
-      <rect x="184" y="22" width="102" height="53" rx="12" fill="var(--surface)" stroke="var(--stage-line)"/>
-      <rect x="196" y="34" width="78" height="29" rx="5" fill="var(--stage-fill)"/>
-      <rect x="184" y="85" width="102" height="53" rx="12" fill="var(--surface)" stroke="var(--stage-line)"/>
-      <rect x="196" y="97" width="78" height="29" rx="5" fill="var(--stage-fill)"/>
+    <svg viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="74" y="16" width="100" height="108" rx="11" fill="var(--surface)" stroke="var(--stage-line)"/>
+      <rect x="86" y="28" width="76" height="84" rx="6" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.5"/>
+      <rect x="184" y="16" width="102" height="49" rx="11" fill="var(--surface)" stroke="var(--stage-line)"/>
+      <rect x="196" y="27" width="78" height="27" rx="5" fill="var(--stage-fill)"/>
+      <rect x="184" y="75" width="102" height="49" rx="11" fill="var(--surface)" stroke="var(--stage-line)"/>
+      <rect x="196" y="86" width="78" height="27" rx="5" fill="var(--stage-fill)"/>
     </svg>`,
   convert: `
-    <svg viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="64" y="34" width="82" height="92" rx="12" fill="var(--surface)" stroke="var(--stage-line)"/>
-      <rect x="80" y="54" width="42" height="6" rx="3" fill="var(--stage-fill)"/>
-      <rect x="80" y="68" width="50" height="6" rx="3" fill="var(--stage-fill)"/>
-      <rect x="80" y="82" width="34" height="6" rx="3" fill="var(--stage-fill)"/>
-      <path d="M164 80 H196 M188 72 L196 80 L188 88" stroke="var(--stage-accent-stroke)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <rect x="214" y="34" width="82" height="92" rx="12" fill="var(--surface)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.45"/>
-      <rect x="226" y="46" width="58" height="68" rx="6" fill="var(--stage-accent)"/>
-      <circle cx="244" cy="64" r="5" fill="var(--stage-accent-stroke)" fill-opacity="0.5"/>
+    <svg viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="64" y="26" width="82" height="88" rx="11" fill="var(--surface)" stroke="var(--stage-line)"/>
+      <rect x="80" y="45" width="42" height="6" rx="3" fill="var(--stage-fill)"/>
+      <rect x="80" y="59" width="50" height="6" rx="3" fill="var(--stage-fill)"/>
+      <rect x="80" y="73" width="34" height="6" rx="3" fill="var(--stage-fill)"/>
+      <path d="M164 70 H196 M188 62 L196 70 L188 78" stroke="var(--stage-accent-stroke)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="214" y="26" width="82" height="88" rx="11" fill="var(--surface)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.5"/>
+      <rect x="226" y="38" width="58" height="64" rx="6" fill="var(--stage-accent)"/>
+      <circle cx="244" cy="55" r="5" fill="var(--stage-accent-stroke)" fill-opacity="0.55"/>
     </svg>`,
   contrast: `
-    <svg viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="64" y="28" width="232" height="104" rx="14" fill="var(--surface)" stroke="var(--stage-line)"/>
-      <path d="M180 28 H282 C289.732 28 296 34.268 296 42 V118 C296 125.732 289.732 132 282 132 H180 V28 Z" fill="var(--stage-fill)"/>
-      <circle cx="122" cy="80" r="20" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.5"/>
-      <path d="M238 62 A18 18 0 1 0 254 90 A14 14 0 1 1 238 62 Z" fill="var(--stage-accent-stroke)" fill-opacity="0.45"/>
+    <svg viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="64" y="20" width="232" height="100" rx="13" fill="var(--surface)" stroke="var(--stage-line)"/>
+      <path d="M180 20 H282 C289.732 20 296 26.268 296 34 V106 C296 113.732 289.732 120 282 120 H180 V20 Z" fill="var(--stage-fill)"/>
+      <circle cx="122" cy="70" r="19" fill="var(--stage-accent)" stroke="var(--stage-accent-stroke)" stroke-opacity="0.55"/>
+      <path d="M238 53 A17 17 0 1 0 253 79 A13 13 0 1 1 238 53 Z" fill="var(--stage-accent-stroke)" fill-opacity="0.5"/>
     </svg>`
 };
 
@@ -1169,7 +1188,7 @@ const $ = id => document.getElementById(id);
 
 function getStored(k, fb) { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } }
 function setStored(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
-function getFavs() { return getStored("favorite-pages", ["2027 Nöbet Listesi.html", "Paspartu Çerçeve Editörü.html"]); }
+function getFavs() { return getStored("favorite-pages", ["2027 Nöbet Listesi.html"]); }
 function toggleFav(name) {
   const favs = getFavs();
   const next = favs.includes(name) ? favs.filter(x => x !== name) : [...favs, name];
@@ -1223,10 +1242,17 @@ function formatSize(bytes) {
 }
 
 function pageUrl(name) {
-  return location.hostname.includes("github.io") ? encodeURI(name) : `https://${REPO}/${encodeURI(name)}`;
+  return location.hostname.includes("github.io")
+    ? encodeURI(name)
+    : `https://${USER}.github.io/${REPO}/${encodeURI(name)}`;
 }
 
-/* Animated Segmented Control */
+function absolutePageUrl(name) {
+  return location.hostname.includes("github.io")
+    ? new URL(encodeURI(name), location.href).href
+    : `https://${USER}.github.io/${REPO}/${encodeURI(name)}`;
+}
+
 function positionThumb() {
   const activeBtn = $("segmented").querySelector(".seg-btn.active");
   const thumb = $("segThumb");
@@ -1263,7 +1289,7 @@ function buildCard(page, spanClass, index) {
   const isFav = getFavs().includes(page.name);
   const a = document.createElement("a");
   a.className = `bento-card ${spanClass}`;
-  a.style.animationDelay = `${Math.min(index * 45, 240)}ms`;
+  a.style.animationDelay = `${Math.min(index * 35, 180)}ms`;
   a.href = pageUrl(page.name);
   a.target = location.hostname.includes("github.io") ? "_self" : "_blank";
   a.rel = "noopener";
@@ -1281,14 +1307,16 @@ function buildCard(page, spanClass, index) {
       </div>
       ${page.stage}
     </div>
-    <h3 class="card-title">${page.pretty}</h3>
-    <p class="card-summary">${page.summary}</p>
-    <div class="card-meta-row">
-      <span class="file-chip" title="${page.name}">${page.name} · ${formatSize(page.size)}</span>
-      <span class="open-cta">
-        Aç
-        <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </span>
+    <div class="card-content">
+      <h3 class="card-title">${page.pretty}</h3>
+      <p class="card-summary">${page.summary}</p>
+      <div class="card-meta-row">
+        <span class="file-chip" title="${page.name}">${page.name} · ${formatSize(page.size)}</span>
+        <span class="open-cta">
+          Aç
+          <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+      </div>
     </div>
   `;
 
@@ -1372,9 +1400,8 @@ function render() {
   }
 }
 
-/* Quick Look */
 function openQuickLook(page) {
-  currentQlUrl = `https://${REPO}/${encodeURI(page.name)}`;
+  currentQlUrl = absolutePageUrl(page.name);
   $("qlTitle").textContent = page.pretty;
   $("qlMeta").textContent = `${page.cat} · ${page.name} · ${formatSize(page.size)}`;
   $("qlOpenBtn").href = pageUrl(page.name);
@@ -1388,7 +1415,6 @@ function closeQuickLook() {
   $("qlFrame").src = "about:blank";
 }
 
-/* Spotlight Search */
 function openSpotlight() {
   $("spotlightModal").classList.remove("hidden");
   $("spotlightInput").value = "";
@@ -1416,7 +1442,7 @@ function renderSpotlight() {
   box.innerHTML = "";
 
   if (!spotlightMatches.length) {
-    box.innerHTML = `<div style="padding:26px;text-align:center;color:var(--ink-muted);font-size:13.5px;">Sonuç bulunamadı.</div>`;
+    box.innerHTML = `<div style="padding:24px;text-align:center;color:var(--ink-muted);font-size:13px;">Sonuç bulunamadı.</div>`;
     return;
   }
 
@@ -1533,7 +1559,7 @@ document.addEventListener("keydown", e => {
   }
 });
 
-setTheme(localStorage.getItem("bento-pro-theme") || "light");
+setTheme(localStorage.getItem("bento-pro-theme") || "dark");
 loadPages(false);
 </script>
 </body>
