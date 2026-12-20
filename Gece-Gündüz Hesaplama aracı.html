@@ -1,0 +1,1442 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gece–Gündüz Nöbet Hesaplama Aracı (Excel Uyumlu)</title>
+<style>
+:root{
+  --ink:#173044;
+  --muted:#536b79;
+  --line:#dce5ea;
+  --teal:#116a64;
+  --teal-dark:#0c544e;
+  --pale:#d8f4e4;
+  --wknd:#fff4d9;
+  --hol-full:#fde2e2;
+  --hol-half:#fef0c7;
+  --night-bg:#e8f7ef;
+  --night-ink:#104c3b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f8;color:var(--ink);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1540px;margin:auto;padding:20px}
+header{background:linear-gradient(135deg,#133647 0%,#116a64 100%);color:#fff;border-radius:16px;padding:22px 26px}
+header h1{margin:0;font-size:26px;letter-spacing:-.2px}
+header p{margin:6px 0 0;color:#d6ece8;font-size:13.5px}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+h2{font-size:18px;margin:0 0 10px;color:#143a47}
+h3{font-size:15px;margin:12px 0 6px;color:#143a47}
+p{margin:6px 0 10px}
+.muted,small{color:var(--muted)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;align-items:end}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px}
+input,select,textarea,button{font:inherit}
+input,select,textarea{border:1px solid #b9cbd2;border-radius:7px;background:#fff;color:var(--ink);padding:8px 9px;width:100%}
+textarea{min-height:90px}
+button{border:1px solid #bbcdd3;border-radius:8px;background:#fff;padding:8px 13px;color:var(--ink);font-weight:650;cursor:pointer;transition:background .15s,border-color .15s}
+button:hover{background:#eaf5f3;border-color:#8cbdb3}
+.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.primary:hover{background:var(--teal-dark);border-color:var(--teal-dark)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.hint{padding:10px 13px;background:#fff6e3;border-left:3px solid #c58a30;border-radius:0 8px 8px 0;margin:10px 0;font-size:13px}
+.ok{color:#10664b;font-weight:600}
+.error{color:#a22d2d;font-weight:600}
+
+/* Calendar strip */
+.calendar{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}
+.day{min-width:44px;padding:5px 3px;text-align:center;font-size:12px;border-radius:7px;border:1px solid #cddbe0;background:#fff}
+.day small{display:block;font-size:10px;line-height:1.2}
+.day .tag{display:block;font-size:9.5px;font-weight:700;margin-top:2px}
+.day.wknd{background:var(--wknd);border-color:#e8d39a}
+.day.hol-full{background:var(--hol-full);border-color:#e59898;color:#8a1c1c}
+.day.hol-half{background:var(--hol-half);border-color:#e5bd67;color:#855200}
+
+/* Shift legend */
+.shiftbox{margin-top:14px;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#f7fafb}
+.shiftcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:8px 0}
+.shiftcard{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;align-items:center;gap:10px}
+.shiftcode{font-size:16px;font-weight:800;min-width:38px;text-align:center;color:var(--teal);background:#eaf6f2;border-radius:6px;padding:4px 5px}
+.shiftcard strong{display:block;font-size:13px}
+.shiftcard small{display:block;font-size:11.5px}
+
+/* Upload zone */
+.inputarea{border:2px solid #81bca8;box-shadow:0 6px 24px #16394a0c}
+.upload-heading{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.upload-heading h2{font-size:21px;margin:0;color:#16483e}
+.upload-step{display:grid;place-items:center;background:var(--teal);color:#fff;font-weight:800;border-radius:10px;width:36px;height:36px;flex:none;font-size:18px}
+.upload-zone{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;border:2px dashed #73b39e;background:#edf8f3;border-radius:12px;padding:20px 16px;transition:background .15s,border-color .15s;cursor:pointer}
+.upload-zone:hover,.upload-zone.dragover{background:#d9f2e5;border-color:var(--teal)}
+.upload-zone strong{font-size:18px;color:#16483e}
+#file{width:min(100%,460px);background:transparent;border:0;padding:6px 0;color:#315b50;font-weight:600;cursor:pointer}
+#file::file-selector-button{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;margin-right:10px}
+#file::file-selector-button:hover{background:var(--teal-dark)}
+.upload-sheet{display:block;max-width:380px;margin:12px 0 0}
+.upload-sheet[hidden]{display:none}
+#status:not(:empty){border-radius:8px;margin-top:10px;padding:10px 13px;font-weight:600;background:#e8f6ee;border:1px solid #b8ddc8;color:#165b42}
+#status.error:not(:empty){background:#fff0ed;border-color:#edc5bd;color:#a22d2d}
+
+/* Tables */
+.scroll{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 7px;text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:#edf2f5;z-index:2;font-size:12px}
+td.num,th.num{text-align:right}
+.grid th{text-align:center}
+.grid th:first-child,.grid td:first-child{position:sticky;left:0;background:#fff;z-index:1;text-align:left}
+.grid th:first-child{z-index:3;background:#edf2f5}
+.grid td.wknd,.grid th.wknd{background:var(--wknd)}
+.grid td.hol-full,.grid th.hol-full{background:var(--hol-full)}
+.grid td.hol-half,.grid th.hol-half{background:var(--hol-half)}
+.grid td input{padding:4px 3px;min-width:46px;width:46px;text-align:center;font-size:13px;border-radius:5px}
+.grid td input.name{width:155px;text-align:left;padding:5px 7px}
+.grid td input.unit{width:120px;text-align:left;padding:5px 7px}
+.grid tr.hol-row th{position:sticky;top:35px;z-index:2;background:#f8fbfc;padding:3px}
+.grid tr.hol-row select{padding:2px 2px;font-size:11px;min-width:48px;width:48px;text-align:center;border-radius:4px}
+
+/* Metrics & Results */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
+.metric{border:1px solid var(--line);border-radius:9px;padding:11px 13px;background:#fafcfd}
+.metric strong{display:block;font-size:23px;color:#143a47}
+.metric.highlight{background:var(--night-bg);border-color:#8bc9ad}
+.metric.highlight strong{color:var(--night-ink)}
+#results > table > thead > tr > th.night-head{background:#ccebdd;color:var(--night-ink);text-align:center;font-size:13px;font-weight:800;border-left:2px solid #8bc9ad;border-right:2px solid #8bc9ad;border-bottom:2px solid #8bc9ad}
+#results > table > tbody > tr > td.night{background:var(--night-bg);color:var(--night-ink);text-align:center;font-size:17px;font-weight:800;border-left:2px solid #8bc9ad;border-right:2px solid #8bc9ad}
+#results > table > tbody > tr.total-row td{background:#e7f0f3;font-weight:800;border-top:2px solid #9ab4bf}
+#results > table > tbody > tr.total-row td.night{background:#ccebdd;color:var(--night-ink)}
+details summary{cursor:pointer;font-weight:650}
+.subtable{margin:8px 0 4px;font-size:12px}
+.subtable th{position:static;background:#e9f1f4}
+
+@media print{
+  body{background:#fff}
+  header{background:#fff;color:#000;padding:0 0 8px;border-bottom:2px solid #222;border-radius:0}
+  header p,.setup,.inputarea,.bar,.noprint{display:none!important}
+  section{border:0;padding:0;margin:8px 0}
+  main{padding:0}
+  .scroll{overflow:visible;max-height:none;border:0}
+  th{position:static}
+  #results > table > thead > tr > th.night-head,#results > table > tbody > tr > td.night{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Gece–Gündüz Nöbet Hesaplama Aracı (Excel Uyumlu)</h1>
+    <p>ÇSGB 22.06.2026 toplantı kararı (25.06.2026 yazısı) • 8. Dönem TİS Md. 7/4 (%10 gece artırımı) • 2027 Excel şablonu ile birebir formül uyumu</p>
+  </header>
+
+  <section class="setup">
+    <h2>1. Dönem ve Hesaplama Ayarları (Excel <em>Dönem Ayarı</em> ile birebir)</h2>
+    <div class="fields">
+      <label>Yıl
+        <input id="year" type="number" min="2020" max="2040">
+      </label>
+      <label>Ay
+        <select id="month"></select>
+      </label>
+      <label>BAŞ (8 / 16 / 24 başlangıcı)
+        <select id="basSelect">
+          <option value="08:00">08:00 (Varsayılan)</option>
+          <option value="16:00">16:00</option>
+          <option value="20:00">20:00</option>
+          <option value="custom">Özel saat...</option>
+        </select>
+      </label>
+      <label id="basCustomWrap" style="display:none">Özel Başlangıç (HH:MM)
+        <input id="basCustom" type="time" value="08:00">
+      </label>
+      <label>Yarım Hafta Hedefi (B7)
+        <select id="halfWeekMode">
+          <option value="İş Günü x 8s">İş Günü x 8s (Önerilen)</option>
+          <option value="Sabit 40 Saat">Sabit 40 Saat</option>
+        </select>
+      </label>
+      <label>Eksik Hafta Mahsubu (B8)
+        <select id="offsetMode">
+          <option value="Önce Gündüzden Mahsup">Önce Gündüzden Mahsup</option>
+          <option value="Orantılı (Tam Saat)">Orantılı (Tam Saat)</option>
+          <option value="Önce Geceden Mahsup">Önce Geceden Mahsup</option>
+          <option value="Mahsup Yok (Saf Haftalık)">Mahsup Yok (Saf Haftalık)</option>
+        </select>
+      </label>
+      <label>Yarım Gün Hedefi / Arife (B9)
+        <select id="halfDayTarget">
+          <option value="4">4 saat (08:00–12:00)</option>
+          <option value="5">5 saat (08:00–13:00)</option>
+        </select>
+      </label>
+      <label>6 Saat Şartı / 657 Ek 33 (B10)
+        <select id="sixHourMode">
+          <option value="Vardiya Süresi ≥ 6s">Vardiya Süresi ≥ 6s</option>
+          <option value="Haftalık Fazla ≥ 6s">Haftalık Fazla ≥ 6s</option>
+        </select>
+      </label>
+      <label>Normal Saatlik Ücret (TL — AI2)
+        <input id="rate" type="number" min="0" step="0.01" placeholder="İsteğe bağlı">
+      </label>
+      <label>Gece Artış Oranı (% — AK2)
+        <input id="nightBonus" type="number" min="0" max="200" step="1" value="10">
+      </label>
+    </div>
+
+    <div style="margin-top:14px">
+      <strong>Resmî Tatil ve Arife Günleri (Puantaj 7. Satır):</strong>
+      <small> Gün kutucuğuna tıklayarak <b>Yok → Tam Tatil (Evet) → Yarım Gün (Arife) → Yok</b> arasında geçebilir veya aşağıdaki tablonun <code>TATİL?</code> satırından seçebilirsiniz. Cumartesi/Pazar zaten hedefe dahil değildir.</small>
+      <div class="calendar" id="calendar"></div>
+    </div>
+
+    <div class="shiftbox">
+      <h3>Desteklenen Vardiya ve İzin Kodları (Excel <em>Hesaplama!BN5:BW17</em> ile birebir)</h3>
+      <div class="shiftcards" id="shiftLegend"></div>
+      <small>
+        <b>Özel sayısal süre:</b> Listede olmayan herhangi bir saat (ör. <code>6</code>, <code>10</code>, <code>12</code>, <code>4</code>) girilirse <b>BAŞ</b> saatinden başlar. ·
+        <b>İzin/Rapor:</b> <code>Yİ</code>, <code>İ</code>, <code>İZİN</code>, <code>R</code>, <code>RAPOR</code> hafta içi normal hedefi günlük 8 saat düşürür. ·
+        <b>İcap/Ev:</b> <code>İCAP</code>, <code>İCAPÇI</code>, <code>EV</code> ayrı sayılır, fiilî çalışmaya ve %10 gece hesabına katılmaz. ·
+        <b>Pazar &amp; Ay Sonu Bütünlüğü (Md. 41/a):</b> Pazar ve ayın son günü başlayan nöbetlerin ertesi sabaha sarkan saatleri bölünmez, başladığı haftaya/aya dahil edilir.
+      </small>
+    </div>
+  </section>
+
+  <section class="inputarea">
+    <div class="upload-heading">
+      <span class="upload-step">2</span>
+      <h2>Puantaj Girişi veya Excel / CSV Yükleme</h2>
+    </div>
+    <label class="upload-zone" id="uploadZone" for="file">
+      <strong>Excel (.xlsx) veya CSV / TSV puantajı yükle</strong>
+      <span>Hem hastane puantaj tablolarını hem de 2027 Excel şablonunu doğrudan sürükleyip bırakabilirsiniz</span>
+      <input id="file" type="file" accept=".xlsx,.csv,.tsv,.txt">
+      <small>Veriler tarayıcınızdan dışarı çıkmaz • İnternet bağlantısı gerekmez</small>
+    </label>
+    <label class="upload-sheet" id="sheetWrap" hidden>Excel sayfası
+      <select id="sheet"></select>
+    </label>
+    <div id="status" role="status"></div>
+
+    <details style="margin-top:12px">
+      <summary>Excel'den kopyala-yapıştır ile aktar</summary>
+      <p class="muted" style="margin:6px 0">Başlık satırı (gün numaraları 1–30/31) dahil tabloyu yapıştırıp aktarın.</p>
+      <textarea id="paste" placeholder="İSİM&#9;SOYİSİM&#9;1&#9;2&#9;3..."></textarea>
+      <div class="bar"><button id="parse">Tabloyu Aktar</button></div>
+    </details>
+
+    <div class="bar" style="margin-top:14px">
+      <button id="addPerson" class="primary">+ Personel Ekle</button>
+      <button id="demo">Örnek Yükle (Serdar Gün – Kasım 2026)</button>
+      <button id="clearHolidays">Tatilleri Sıfırla</button>
+      <button id="clear">Listeyi Temizle</button>
+    </div>
+
+    <div class="scroll" id="grid"></div>
+  </section>
+
+  <section>
+    <h2>3. Hesaplama Sonuçları <span id="period" class="muted"></span></h2>
+    <p class="muted">
+      Her personelin adına tıklayarak Excel'deki <b>Haftalık Özet</b> sayfasıyla birebir aynı haftalık dökümü (Pazartesi–Pazar hedef, fiilî, fazla toplam, gündüz ve gece dağılımı) görebilirsiniz.
+    </p>
+    <div class="bar noprint">
+      <button class="primary" id="calc">Hesapla / Güncelle</button>
+      <button id="exportCsv">Özet CSV</button>
+      <button id="exportWeeklyCsv">Haftalık Detay CSV</button>
+      <button id="exportXlsx">Formüllü Excel (.xlsx)</button>
+      <button id="print">Yazdır / PDF</button>
+      <input id="search" placeholder="Personel veya birim ara..." style="max-width:250px">
+    </div>
+    <div id="warnings"></div>
+    <div id="metrics" class="metrics"></div>
+    <div class="scroll" id="results"></div>
+  </section>
+
+  <p class="muted" style="font-size:12.5px">
+    <b>Not:</b> Bu araç ÇSGB 22.06.2026 toplantı kararı (25.06.2026 yazısı), 8. Dönem TİS Md. 7/4 (%10 gece artırımı) ve Yataklı Tedavi Kurumları İşletme Yönetmeliği Md. 41(a) kapsamında <i>2027_-_GECE_GÜNDÜZ_HESAPLAMA_ARACI.xlsx</i> ile birebir aynı formüllerle hesap yapar. Özellikli birim (%50) artırımlı saatlik ücret doğrudan saatlik ücrete yazılırsa gece için bileşik (%65) hesaplanır; özellikli birim/bayram artırımları ve 657 Ek 33 aylık üst sınırları ayrıca kontrol edilmelidir.
+  </p>
+</main>
+
+<script>
+'use strict';
+
+const $ = id => document.getElementById(id);
+const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONTHS = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const DAYS_SHORT = ['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
+const DAY_MS = 86400000;
+
+function normTR(s) {
+  return String(s ?? '').trim().toLocaleUpperCase('tr-TR')
+    .replace(/İ/g, 'I').replace(/Ş/g, 'S').replace(/Ğ/g, 'G')
+    .replace(/Ü/g, 'U').replace(/Ö/g, 'O').replace(/Ç/g, 'C')
+    .replace(/\s+/g, ' ');
+}
+
+function fmt(n, dec = 2) {
+  if (n === null || n === undefined || Number.isNaN(n)) return '—';
+  return Number(n).toLocaleString('tr-TR', { maximumFractionDigits: dec });
+}
+
+function fmtMoney(n) {
+  if (n === null || n === undefined || Number.isNaN(n)) return '—';
+  return Number(n).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
+}
+
+function dateISO(d) {
+  return d.toISOString().slice(0, 10);
+}
+
+function dateTR(d) {
+  const dd = String(d.getUTCDate()).padStart(2, '0');
+  const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+  return `${dd}.${mm}.${d.getUTCFullYear()}`;
+}
+
+// State
+let people = [];
+let holidayMaps = new Map();
+let workbook = null;
+let lastOutput = [];
+let lastWarnings = [];
+
+// Init default period: previous month (exact match to Excel EDATE(TODAY(), -1))
+(function initPeriod() {
+  const now = new Date();
+  const prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  $('year').value = prev.getFullYear();
+  $('month').innerHTML = MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('');
+  $('month').value = prev.getMonth() + 1;
+})();
+
+function getYM() {
+  const y = Math.max(2020, Math.min(2040, parseInt($('year').value, 10) || 2026));
+  const m = Math.max(1, Math.min(12, parseInt($('month').value, 10) || 1));
+  return [y, m];
+}
+
+function periodKey() {
+  const [y, m] = getYM();
+  return `${y}-${String(m).padStart(2, '0')}`;
+}
+
+function daysInMonth(y, m) {
+  return new Date(Date.UTC(y, m, 0)).getUTCDate();
+}
+
+function utcDate(y, m, d) {
+  return new Date(Date.UTC(y, m - 1, d));
+}
+
+function getHolidayMap() {
+  const k = periodKey();
+  if (!holidayMaps.has(k)) holidayMaps.set(k, new Map());
+  return holidayMaps.get(k);
+}
+
+function getHoliday(d) {
+  return getHolidayMap().get(d) || 'Yok';
+}
+
+function setHoliday(d, val) {
+  const hm = getHolidayMap();
+  if (!val || val === 'Yok') hm.delete(d);
+  else hm.set(d, val);
+}
+
+function getBasHour() {
+  const sel = $('basSelect').value;
+  const raw = sel === 'custom' ? ($('basCustom').value || '08:00') : sel;
+  const m = /^(\d{1,2}):(\d{2})$/.exec(raw.trim());
+  if (!m) return 8;
+  return parseInt(m[1], 10) + parseInt(m[2], 10) / 60;
+}
+
+function getSettings() {
+  const [year, month] = getYM();
+  const rateRaw = $('rate').value.trim();
+  const rate = rateRaw === '' ? null : Number(rateRaw);
+  const nightBonus = (Number($('nightBonus').value) || 0) / 100;
+  return {
+    year,
+    month,
+    basHour: getBasHour(),
+    halfWeekMode: $('halfWeekMode').value,
+    offsetMode: $('offsetMode').value,
+    halfDayTarget: Number($('halfDayTarget').value) || 4,
+    sixHourMode: $('sixHourMode').value,
+    rate: (rate !== null && Number.isFinite(rate) && rate >= 0) ? rate : null,
+    nightBonus,
+    holidays: getHolidayMap()
+  };
+}
+
+// =========================================================================
+// CORE CALCULATION ENGINE — 100% IDENTICAL TO 2027 EXCEL WORKBOOK FORMULAS
+// =========================================================================
+
+function shiftSlices(rawCode, basHour) {
+  const raw = String(rawCode ?? '').trim();
+  if (raw === '') {
+    return { dur: 0, bq: 0, br: 0, bs: 0, bt: 0, bu: 0, bv: 0, izin: 0, isIcap: false, unknown: false };
+  }
+  const k = normTR(raw);
+
+  if (k === '0' || k === '-' || k === 'T' || k === 'TATIL') {
+    return { dur: 0, bq: 0, br: 0, bs: 0, bt: 0, bu: 0, bv: 0, izin: 0, isIcap: false, unknown: false };
+  }
+
+  if (k === 'YI' || k === 'I' || k === 'IZIN' || k === 'R' || k === 'RAPOR') {
+    return { dur: 0, bq: 0, br: 0, bs: 0, bt: 0, bu: 0, bv: 0, izin: 8, isIcap: false, unknown: false };
+  }
+
+  if (['ICAP', 'ICAPCI', 'ICAP NOBETI', 'ICAPCI NOBETI', 'EV', 'EV NOBETI'].includes(k)) {
+    return { dur: 0, bq: 0, br: 0, bs: 0, bt: 0, bu: 0, bv: 0, izin: 0, isIcap: true, unknown: false };
+  }
+
+  const fixedTable = {
+    '8':   { bo: basHour, bp: 8 },
+    '16':  { bo: basHour, bp: 16 },
+    '24':  { bo: basHour, bp: 24 },
+    '16N': { bo: 16, bp: 16 },
+    'A8':  { bo: 16, bp: 8 },
+    '12N': { bo: 20, bp: 12 },
+    '12G': { bo: 8,  bp: 12 },
+    'G8':  { bo: 0,  bp: 8 }
+  };
+
+  let bo, bp;
+  if (fixedTable[k]) {
+    bo = fixedTable[k].bo;
+    bp = fixedTable[k].bp;
+  } else {
+    const numStr = raw.replace(',', '.');
+    if (/^\d+(\.\d+)?$/.test(numStr)) {
+      const val = parseFloat(numStr);
+      if (Number.isFinite(val) && val > 0 && val <= 48) {
+        bo = basHour;
+        bp = val;
+      } else {
+        return { dur: 0, bq: 0, br: 0, bs: 0, bt: 0, bu: 0, bv: 0, izin: 0, isIcap: false, unknown: true };
+      }
+    } else {
+      return { dur: 0, bq: 0, br: 0, bs: 0, bt: 0, bu: 0, bv: 0, izin: 0, isIcap: false, unknown: true };
+    }
+  }
+
+  const bq = Math.max(0, Math.min(bo + bp, 8)  - Math.max(bo, 0));
+  const br = Math.max(0, Math.min(bo + bp, 20) - Math.max(bo, 8));
+  const bs = Math.max(0, Math.min(bo + bp, 24) - Math.max(bo, 20));
+  const bt = Math.max(0, Math.min(bo + bp, 32) - Math.max(bo, 24));
+  const bu = Math.max(0, Math.min(bo + bp, 44) - Math.max(bo, 32));
+  const bv = Math.max(0, Math.min(bo + bp, 48) - Math.max(bo, 44));
+
+  return { dur: bp, bq, br, bs, bt, bu, bv, izin: 0, isIcap: false, unknown: false };
+}
+
+function calculatePersonExcel(personObj, cfg) {
+  const { year, month, basHour, halfWeekMode, offsetMode, halfDayTarget, sixHourMode, rate, nightBonus, holidays } = cfg;
+  const lastDayNum = daysInMonth(year, month);
+  const first = utcDate(year, month, 1);
+  const eomonth = utcDate(year, month, lastDayNum);
+  const firstMonOffset = (first.getUTCDay() + 6) % 7;
+  const week0Mon = new Date(first.getTime() - firstMonOffset * DAY_MS);
+
+  const inMonth = dt => dt.getUTCFullYear() === year && (dt.getUTCMonth() + 1) === month;
+  const getVal = dt => inMonth(dt) ? (personObj.vals[dt.getUTCDate()] ?? '') : '';
+
+  const notes = [];
+  const addNote = s => { if (!notes.includes(s)) notes.push(s); };
+  let icapCount = 0;
+
+  for (let d = 1; d <= lastDayNum; d++) {
+    const raw = personObj.vals[d] ?? '';
+    const sl = shiftSlices(raw, basHour);
+    if (sl.unknown) addNote(`${d}. gün tanımsız kod: "${raw}" (0 saat sayıldı)`);
+    if (sl.isIcap) icapCount++;
+  }
+  if (icapCount > 0) addNote(`${icapCount} gün İcap/Ev nöbeti tespit edildi; fiilî çalışmaya ve %10 hesabına eklenmedi.`);
+
+  const weeks = [];
+  for (let w = 0; w < 6; w++) {
+    const mon = new Date(week0Mon.getTime() + 7 * w * DAY_MS);
+    const sun = new Date(mon.getTime() + 6 * DAY_MS);
+    if (!inMonth(mon) && !inMonth(sun)) continue;
+
+    let F = 0;
+    let BL = 0;
+    const fri = new Date(mon.getTime() + 4 * DAY_MS);
+    const weekHasWeekdayInMonth = inMonth(mon) || inMonth(fri);
+
+    for (let dOff = 0; dOff < 5; dOff++) {
+      const dt = new Date(mon.getTime() + dOff * DAY_MS);
+      let t = 0;
+      if (inMonth(dt)) {
+        const dayNum = dt.getUTCDate();
+        const hol = holidays.get(dayNum) || 'Yok';
+        const bw = shiftSlices(getVal(dt), basHour).izin;
+        if (hol === 'Evet') t = 0;
+        else if (hol === 'Yarım') t = Math.max(0, halfDayTarget - bw);
+        else t = Math.max(0, 8 - bw);
+        BL += t;
+      } else {
+        if (halfWeekMode === 'Sabit 40 Saat' && weekHasWeekdayInMonth) t = 8;
+        else t = 0;
+      }
+      F += t;
+    }
+
+    const buckets = [];
+    for (let dOff = 0; dOff < 7; dOff++) {
+      const dt = new Date(mon.getTime() + dOff * DAY_MS);
+      if (inMonth(dt)) {
+        const dayNum = dt.getUTCDate();
+        const cur = shiftSlices(getVal(dt), basHour);
+        const prev = (dOff > 0 && dayNum > 1)
+          ? shiftSlices(getVal(new Date(dt.getTime() - DAY_MS)), basHour)
+          : { dur: 0, bq: 0, br: 0, bs: 0, bt: 0, bu: 0, bv: 0, izin: 0 };
+
+        const s00_08 = cur.bq + (dOff > 0 ? prev.bt : 0);
+        const s08_20 = cur.br + (dOff > 0 ? prev.bu : 0);
+        let s20_24 = cur.bs + (dOff > 0 ? prev.bv : 0);
+
+        if (dOff < 6 && dayNum === lastDayNum) {
+          s20_24 += cur.bt;
+        }
+        if (dOff === 6) {
+          s20_24 += cur.bt;
+        }
+
+        let ok0, ok1, ok2;
+        if (dOff === 0) {
+          ok0 = cur.dur >= 6;
+          ok1 = cur.dur >= 6;
+          ok2 = cur.dur >= 6;
+        } else {
+          ok0 = (dayNum > 1 && prev.bt > 0) ? (prev.dur >= 6) : (cur.dur >= 6);
+          ok1 = (cur.dur > 0) ? (cur.dur >= 6) : (dayNum > 1 ? prev.dur >= 6 : false);
+          ok2 = ok1;
+        }
+
+        buckets.push({ val: s00_08, isNight: true,  ok: ok0 });
+        buckets.push({ val: s08_20, isNight: false, ok: ok1 });
+        buckets.push({ val: s20_24, isNight: true,  ok: ok2 });
+      } else {
+        buckets.push({ val: 0, isNight: true,  ok: false });
+        buckets.push({ val: 0, isNight: false, ok: false });
+        buckets.push({ val: 0, isNight: true,  ok: false });
+      }
+    }
+
+    const endDt = sun.getTime() <= eomonth.getTime() ? sun : eomonth;
+    if (endDt.getTime() >= mon.getTime() && inMonth(endDt)) {
+      const ec = shiftSlices(getVal(endDt), basHour);
+      buckets.push({ val: ec.bu, isNight: false, ok: ec.dur >= 6 });
+      buckets.push({ val: ec.bv, isNight: true,  ok: ec.dur >= 6 });
+    } else {
+      buckets.push({ val: 0, isNight: false, ok: false });
+      buckets.push({ val: 0, isNight: true,  ok: false });
+    }
+
+    let cum = 0;
+    let dayFM = 0;
+    let nightFM = 0;
+    for (const b of buckets) {
+      const nextCum = cum + b.val;
+      const excess = (Math.max(0, nextCum - F) - Math.max(0, cum - F)) * (b.ok ? 1 : 0);
+      if (b.isNight) nightFM += excess;
+      else dayFM += excess;
+      cum = nextCum;
+    }
+
+    const BH = cum;
+    const rawFM = dayFM + nightFM;
+    let BI = rawFM;
+    let BJ = dayFM;
+    let BK = nightFM;
+
+    if (sixHourMode === 'Haftalık Fazla ≥ 6s' && rawFM < 6) {
+      BI = 0;
+      BJ = 0;
+      BK = 0;
+    }
+
+    weeks.push({
+      start: mon,
+      end: sun,
+      target: F,
+      inMonthTarget: BL,
+      actual: BH,
+      overtime: BI,
+      dayOT: BJ,
+      nightOT: BK
+    });
+  }
+
+  const AH = weeks.reduce((s, x) => s + x.actual, 0);
+  const AI = weeks.reduce((s, x) => s + x.inMonthTarget, 0);
+  const sumF = weeks.reduce((s, x) => s + x.overtime, 0);
+  const sumG = weeks.reduce((s, x) => s + x.dayOT, 0);
+  const sumH = weeks.reduce((s, x) => s + x.nightOT, 0);
+
+  let AJ, AK, AL;
+  if (offsetMode === 'Mahsup Yok (Saf Haftalık)') {
+    AJ = sumF;
+    AL = sumH;
+  } else {
+    AJ = Math.min(sumF, Math.max(0, AH - AI));
+    if (offsetMode === 'Önce Gündüzden Mahsup') {
+      AL = Math.min(AJ, sumH);
+    } else if (offsetMode === 'Önce Geceden Mahsup') {
+      AL = Math.max(0, AJ - sumG);
+    } else {
+      AL = sumF === 0 ? 0 : Math.round(AJ * sumH / sumF);
+    }
+  }
+  AK = AJ - AL;
+
+  const AM = rate === null ? null : (AK * rate + AL * rate * (1 + nightBonus));
+
+  return {
+    name: personObj.name,
+    surname: personObj.surname,
+    fullName: `${personObj.name} ${personObj.surname}`.trim(),
+    unit: personObj.unit || '',
+    actual: AH,
+    monthlyTarget: AI,
+    weeklyOTSum: sumF,
+    weeklyDaySum: sumG,
+    weeklyNightSum: sumH,
+    overtime: AJ,
+    dayOT: AK,
+    nightOT: AL,
+    amount: AM,
+    icapCount,
+    weeks,
+    notes
+  };
+}
+
+// =========================================================================
+// UI RENDERING
+// =========================================================================
+
+function renderShiftLegend() {
+  const bas = getBasHour();
+  const codes = [
+    { code: '8',   desc: 'BAŞ + 8s' },
+    { code: '16',  desc: 'BAŞ + 16s' },
+    { code: '24',  desc: 'BAŞ + 24s' },
+    { code: '16N', desc: '16:00–08:00' },
+    { code: 'A8',  desc: '16:00–24:00' },
+    { code: '12N', desc: '20:00–08:00' },
+    { code: '12G', desc: '08:00–20:00' },
+    { code: 'G8',  desc: '00:00–08:00' },
+    { code: 'Yİ/R', desc: 'İzin / Rapor (-8s)' }
+  ];
+  $('shiftLegend').innerHTML = codes.map(item => {
+    if (item.code === 'Yİ/R') {
+      return `<div class="shiftcard"><span class="shiftcode">Yİ/R</span><div><strong>Yıllık İzin / Rapor</strong><small>Hafta içi hedef −8s</small></div></div>`;
+    }
+    const sl = shiftSlices(item.code, bas);
+    const night = sl.bq + sl.bs + sl.bt + sl.bv;
+    const day = sl.br + sl.bu;
+    return `<div class="shiftcard"><span class="shiftcode">${item.code}</span><div><strong>${item.desc} (${fmt(sl.dur)}s)</strong><small>${fmt(day)}s gündüz · ${fmt(night)}s gece</small></div></div>`;
+  }).join('');
+}
+
+function renderCalendar() {
+  const [y, m] = getYM();
+  const n = daysInMonth(y, m);
+  $('period').textContent = `— ${MONTHS[m - 1]} ${y}`;
+  let html = '';
+  for (let d = 1; d <= n; d++) {
+    const dt = utcDate(y, m, d);
+    const wd = dt.getUTCDay();
+    const isWknd = wd === 0 || wd === 6;
+    const hol = getHoliday(d);
+    const cls = hol === 'Evet' ? 'hol-full' : hol === 'Yarım' ? 'hol-half' : isWknd ? 'wknd' : '';
+    const tag = hol === 'Evet' ? 'TATİL' : hol === 'Yarım' ? 'YARIM' : '&nbsp;';
+    html += `<button type="button" class="day ${cls}" data-day="${d}" title="Tıklayın: Yok → Tam Tatil → Yarım Gün">${d}<small>${DAYS_SHORT[wd]}</small><span class="tag">${tag}</span></button>`;
+  }
+  $('calendar').innerHTML = html;
+  $('calendar').querySelectorAll('button.day').forEach(btn => {
+    btn.onclick = () => {
+      const d = Number(btn.dataset.day);
+      const cur = getHoliday(d);
+      const next = cur === 'Yok' ? 'Evet' : cur === 'Evet' ? 'Yarım' : 'Yok';
+      setHoliday(d, next);
+      renderCalendar();
+      renderGrid();
+      calculate();
+    };
+  });
+}
+
+function renderGrid() {
+  const [y, m] = getYM();
+  const n = daysInMonth(y, m);
+
+  const dayCols = [];
+  for (let d = 1; d <= n; d++) {
+    const dt = utcDate(y, m, d);
+    const wd = dt.getUTCDay();
+    const isWknd = wd === 0 || wd === 6;
+    const hol = getHoliday(d);
+    const cls = hol === 'Evet' ? 'hol-full' : hol === 'Yarım' ? 'hol-half' : isWknd ? 'wknd' : '';
+    dayCols.push({ d, wd, cls, hol });
+  }
+
+  let head1 = `<tr>
+    <th>Personel (Ad Soyad)</th>
+    <th>Birim</th>
+    ${dayCols.map(c => `<th class="${c.cls}">${c.d}<br>${DAYS_SHORT[c.wd]}</th>`).join('')}
+    <th>Sil</th>
+  </tr>`;
+
+  let head2 = `<tr class="hol-row">
+    <th style="text-align:left">TATİL? (Puantaj 7. Satır)</th>
+    <th>—</th>
+    ${dayCols.map(c => `<th class="${c.cls}">
+      <select data-hol="${c.d}" aria-label="${c.d}. gün tatil">
+        <option value="Yok"${c.hol === 'Yok' ? ' selected' : ''}>Yok</option>
+        <option value="Yarım"${c.hol === 'Yarım' ? ' selected' : ''}>Yarım</option>
+        <option value="Evet"${c.hol === 'Evet' ? ' selected' : ''}>Evet</option>
+      </select>
+    </th>`).join('')}
+    <th></th>
+  </tr>`;
+
+  let body = people.map((p, i) => {
+    const fullVal = `${p.name}${p.surname ? ' ' + p.surname : ''}`;
+    return `<tr>
+      <td><input class="name" data-i="${i}" data-k="full" value="${esc(fullVal)}" placeholder="Ad Soyad"></td>
+      <td><input class="unit" data-i="${i}" data-k="unit" value="${esc(p.unit || '')}" placeholder="Birim (ops.)"></td>
+      ${dayCols.map(c => `<td class="${c.cls}"><input data-i="${i}" data-k="day" data-day="${c.d}" value="${esc(p.vals[c.d] ?? '')}" list="shiftCodesList"></td>`).join('')}
+      <td><button type="button" data-remove="${i}" title="Satırı sil">×</button></td>
+    </tr>`;
+  }).join('');
+
+  const datalist = `<datalist id="shiftCodesList">
+    <option value="8"><option value="16"><option value="24">
+    <option value="16N"><option value="A8"><option value="12N"><option value="12G"><option value="G8">
+    <option value="Yİ"><option value="İ"><option value="R"><option value="İCAP">
+  </datalist>`;
+
+  $('grid').innerHTML = `${datalist}<table class="grid"><thead>${head1}${head2}</thead><tbody>${body}</tbody></table>${people.length ? '' : '<p style="padding:14px" class="muted">Henüz personel yok. <b>+ Personel Ekle</b>, <b>Örnek Yükle</b> veya yukarıdan Excel/CSV dosyası yükleyin.</p>'}`;
+
+  $('grid').querySelectorAll('select[data-hol]').forEach(sel => {
+    sel.onchange = () => {
+      setHoliday(Number(sel.dataset.hol), sel.value);
+      renderCalendar();
+      renderGrid();
+      calculate();
+    };
+  });
+
+  $('grid').querySelectorAll('input').forEach(inp => {
+    inp.onchange = () => {
+      const p = people[Number(inp.dataset.i)];
+      const k = inp.dataset.k;
+      if (k === 'full') {
+        const parts = inp.value.trim().split(/\s+/);
+        if (parts.length <= 1) { p.name = parts[0] || ''; p.surname = ''; }
+        else { p.surname = parts.pop(); p.name = parts.join(' '); }
+      } else if (k === 'unit') {
+        p.unit = inp.value.trim();
+      } else if (k === 'day') {
+        p.vals[Number(inp.dataset.day)] = inp.value.trim();
+      }
+      calculate();
+    };
+  });
+
+  $('grid').querySelectorAll('button[data-remove]').forEach(btn => {
+    btn.onclick = () => {
+      people.splice(Number(btn.dataset.remove), 1);
+      renderGrid();
+      calculate();
+    };
+  });
+}
+
+function calculate() {
+  const cfg = getSettings();
+  lastOutput = people.map((p, idx) => ({ id: idx + 1, ...calculatePersonExcel(p, cfg) }));
+  lastWarnings = lastOutput.flatMap(p => p.notes.map(n => `${p.fullName || 'Adsız'}: ${n}`));
+
+  if (lastWarnings.length) {
+    $('warnings').innerHTML = `<details class="hint" open><summary>${lastWarnings.length} uyarı / bilgilendirme</summary><ul style="margin:6px 0 0;padding-left:20px">${lastWarnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul></details>`;
+  } else {
+    $('warnings').innerHTML = people.length ? '<p class="ok" style="margin:6px 0">Tüm satırlar Excel formülleriyle hatasız hesaplandı.</p>' : '';
+  }
+
+  renderResults(cfg);
+}
+
+function renderResults(cfg = getSettings()) {
+  const q = normTR($('search').value);
+  const rows = lastOutput.filter(p => normTR(p.fullName + ' ' + p.unit).includes(q));
+  const sum = k => rows.reduce((s, p) => s + (p[k] || 0), 0);
+  const showPay = cfg.rate !== null;
+  const bonusPct = Math.round(cfg.nightBonus * 100);
+
+  $('metrics').innerHTML = [
+    ['Personel Sayısı', rows.length, false],
+    ['Toplam Fiilî Saat', fmt(sum('actual')) + ' s', false],
+    ['Toplam Fazla Çalışma', fmt(sum('overtime')) + ' s', false],
+    ['Gündüz Fazla', fmt(sum('dayOT')) + ' s', false],
+    [`Gece Fazla (+%${bonusPct})`, fmt(sum('nightOT')) + ' s', true],
+    ...(showPay ? [['Genel Mesai Ücreti', fmtMoney(sum('amount')), false]] : [])
+  ].map(([k, v, hi]) => `<div class="metric ${hi ? 'highlight' : ''}"><small>${k}</small><strong>${v}</strong></div>`).join('');
+
+  const bodyRows = rows.map(p => {
+    const weekRows = p.weeks.map(w => `<tr>
+      <td>${dateTR(w.start)} – ${dateTR(w.end)}</td>
+      <td class="num">${fmt(w.target)}</td>
+      <td class="num">${fmt(w.inMonthTarget)}</td>
+      <td class="num">${fmt(w.actual)}</td>
+      <td class="num">${fmt(w.overtime)}</td>
+      <td class="num">${fmt(w.dayOT)}</td>
+      <td class="num"><b>${fmt(w.nightOT)}</b></td>
+    </tr>`).join('');
+
+    const mahsupFark = p.weeklyOTSum - p.overtime;
+    const mahsupNot = mahsupFark > 0
+      ? `<p class="muted" style="margin:6px 0 0">Haftalık fazlalar toplamı: <b>${fmt(p.weeklyOTSum)}s</b> (${fmt(p.weeklyDaySum)}s gündüz + ${fmt(p.weeklyNightSum)}s gece) → Eksik hafta mahsubu: <b>−${fmt(mahsupFark)}s</b> (${esc(cfg.offsetMode)})</p>`
+      : '';
+
+    return `<tr>
+      <td>
+        <details>
+          <summary>${esc(p.fullName || 'Adsız')}</summary>
+          ${p.notes.length ? `<p class="error" style="margin:4px 0">${p.notes.map(esc).join(' · ')}</p>` : ''}
+          <table class="subtable">
+            <thead>
+              <tr>
+                <th>Hafta (Pzt–Paz)</th>
+                <th class="num">Haftalık Eşik (s)</th>
+                <th class="num">Ay İçi Hedef (s)</th>
+                <th class="num">Fiilî (s)</th>
+                <th class="num">Fazla Toplam (s)</th>
+                <th class="num">Gündüz Fazla (s)</th>
+                <th class="num">Gece Fazla 20–08 (s)</th>
+              </tr>
+            </thead>
+            <tbody>${weekRows}</tbody>
+          </table>
+          ${mahsupNot}
+        </details>
+      </td>
+      <td>${esc(p.unit)}</td>
+      <td class="num">${fmt(p.actual)}</td>
+      <td class="num">${fmt(p.monthlyTarget)}</td>
+      <td class="num"><b>${fmt(p.overtime)}</b></td>
+      <td class="num">${fmt(p.dayOT)}</td>
+      <td class="night">${fmt(p.nightOT)}</td>
+      ${showPay ? `<td class="num"><b>${fmtMoney(p.amount)}</b></td>` : ''}
+    </tr>`;
+  }).join('');
+
+  const totalRow = rows.length ? `<tr class="total-row">
+    <td>GENEL TOPLAM (${rows.length} personel)</td>
+    <td></td>
+    <td class="num">${fmt(sum('actual'))}</td>
+    <td class="num">${fmt(sum('monthlyTarget'))}</td>
+    <td class="num">${fmt(sum('overtime'))}</td>
+    <td class="num">${fmt(sum('dayOT'))}</td>
+    <td class="night">${fmt(sum('nightOT'))}</td>
+    ${showPay ? `<td class="num">${fmtMoney(sum('amount'))}</td>` : ''}
+  </tr>` : '';
+
+  $('results').innerHTML = rows.length ? `<table>
+    <thead>
+      <tr>
+        <th>Personel (Haftalık detay için tıklayın)</th>
+        <th>Birim</th>
+        <th class="num">FİİLÎ SAAT</th>
+        <th class="num">AYLIK NORMAL HEDEF</th>
+        <th class="num">FAZLA ÇALIŞMA</th>
+        <th class="num">GÜNDÜZ FAZLA</th>
+        <th class="night-head">GECE FAZLA (+%${bonusPct})</th>
+        ${showPay ? '<th class="num">TOPLAM MESAİ ÜCRETİ (TL)</th>' : ''}
+      </tr>
+    </thead>
+    <tbody>${bodyRows}${totalRow}</tbody>
+  </table>` : '<p style="padding:14px" class="muted">Gösterilecek sonuç yok.</p>';
+}
+
+// =========================================================================
+// IMPORT: XLSX (standalone offline ZIP/XML) & CSV/TSV/PASTE
+// =========================================================================
+
+function setStatus(msg, isError = false) {
+  $('status').textContent = msg;
+  $('status').className = isError ? 'error' : 'ok';
+}
+
+function splitDelimited(text, delim) {
+  const rows = [];
+  let r = [], v = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '"') {
+      if (q && text[i + 1] === '"') { v += '"'; i++; }
+      else if (q || v === '') q = !q;
+      else v += c;
+    } else if (!q && c === delim) {
+      r.push(v); v = '';
+    } else if (!q && (c === '\n' || c === '\r')) {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      r.push(v); rows.push(r); r = []; v = '';
+    } else {
+      v += c;
+    }
+  }
+  if (v || r.length) { r.push(v); rows.push(r); }
+  return rows;
+}
+
+function parseText(t) {
+  t = t.replace(/^\uFEFF/, '');
+  const sample = t.split(/\r?\n/).slice(0, 15).join('\n');
+  const d = sample.includes('\t') ? '\t' : sample.includes(';') ? ';' : ',';
+  return splitDelimited(t, d).map(r => r.map(v => ({ v })));
+}
+
+async function unzipXlsx(buf) {
+  const a = new Uint8Array(buf), dv = new DataView(buf);
+  const u16 = o => dv.getUint16(o, true), u32 = o => dv.getUint32(o, true);
+  let end = -1;
+  for (let i = a.length - 22; i >= Math.max(0, a.length - 65557); i--) {
+    if (u32(i) === 0x06054b50) { end = i; break; }
+  }
+  if (end < 0) throw Error('Geçerli .xlsx dosyası değil.');
+  const count = u16(end + 10);
+  let o = u32(end + 16);
+  const files = new Map(), dec = new TextDecoder();
+  for (let n = 0; n < count; n++) {
+    if (u32(o) !== 0x02014b50) throw Error('ZIP dizini okunamadı.');
+    const method = u16(o + 10), size = u32(o + 20);
+    const nl = u16(o + 28), el = u16(o + 30), cl = u16(o + 32), lo = u32(o + 42);
+    const name = dec.decode(a.slice(o + 46, o + 46 + nl));
+    const st = lo + 30 + u16(lo + 26) + u16(lo + 28);
+    files.set(name, { method, data: a.slice(st, st + size) });
+    o += 46 + nl + el + cl;
+  }
+  return async path => {
+    const f = files.get(path);
+    if (!f) return null;
+    if (f.method === 0) return dec.decode(f.data);
+    if (f.method !== 8) throw Error('Desteklenmeyen sıkıştırma yöntemi.');
+    if (!window.DecompressionStream) throw Error('Tarayıcı .xlsx açmayı desteklemiyor; güncel Chrome/Edge kullanın veya kopyala-yapıştır yapın.');
+    const stream = new Blob([f.data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Response(stream).text();
+  };
+}
+
+const parseXml = s => s ? new DOMParser().parseFromString(s, 'application/xml') : null;
+const xmlTags = (n, t) => n ? Array.from(n.getElementsByTagNameNS('*', t)) : [];
+const xmlAttr = (n, k) => n?.getAttribute(k);
+const joinPath = (base, target) => {
+  if (target.startsWith('/')) return target.slice(1);
+  if (target.startsWith('xl/')) return target;
+  const p = base.split('/');
+  for (const t of target.split('/')) {
+    if (t === '..') p.pop();
+    else if (t !== '.') p.push(t);
+  }
+  return p.join('/');
+};
+const colToIdx = ref => {
+  let n = 0;
+  for (const ch of (ref.match(/^[A-Z]+/) || ['A'])[0]) n = n * 26 + ch.charCodeAt(0) - 64;
+  return n - 1;
+};
+
+async function loadXlsx(file) {
+  const get = await unzipXlsx(await file.arrayBuffer());
+  const wb = parseXml(await get('xl/workbook.xml'));
+  const rel = parseXml(await get('xl/_rels/workbook.xml.rels'));
+  if (!wb || !rel) throw Error('Excel çalışma kitabı okunamadı.');
+  const rels = new Map(xmlTags(rel, 'Relationship').map(x => [xmlAttr(x, 'Id'), xmlAttr(x, 'Target')]));
+  const sheets = xmlTags(wb, 'sheet').map(x => ({
+    name: xmlAttr(x, 'name'),
+    path: joinPath('xl', rels.get(x.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id') || xmlAttr(x, 'r:id')) || '')
+  }));
+  const ssXml = parseXml(await get('xl/sharedStrings.xml'));
+  const ss = ssXml ? xmlTags(ssXml, 'si').map(x => xmlTags(x, 't').map(z => z.textContent).join('')) : [];
+
+  return {
+    sheets,
+    async read(idx) {
+      const doc = parseXml(await get(sheets[idx].path));
+      if (!doc) throw Error('Sayfa okunamadı.');
+      const rows = [];
+      for (const row of xmlTags(doc, 'row')) {
+        const rNum = parseInt(xmlAttr(row, 'r') || '0', 10);
+        const r = [];
+        for (const c of xmlTags(row, 'c')) {
+          const j = colToIdx(xmlAttr(c, 'r') || 'A');
+          const t = xmlAttr(c, 't');
+          let v = xmlTags(c, 'v')[0]?.textContent ?? '';
+          if (t === 's') v = ss[Number(v)] ?? '';
+          if (t === 'inlineStr') v = xmlTags(c, 't').map(x => x.textContent).join('');
+          r[j] = { v };
+        }
+        if (rNum > 0) rows[rNum - 1] = r;
+        else rows.push(r);
+      }
+      return rows.map(r => r || []);
+    }
+  };
+}
+
+function getCell(row, i) {
+  return (i < 0 || !row || !row[i]) ? '' : String(row[i].v ?? '').trim();
+}
+
+function parsePuantajRows(rows, nDays) {
+  let best = null;
+  for (let i = 0; i < Math.min(rows.length, 60); i++) {
+    const r = rows[i] || [];
+    const map = {};
+    r.forEach((c, j) => {
+      const v = String(c?.v ?? '').trim();
+      if (/^([1-9]|[12]\d|3[01])$/.test(v)) map[Number(v)] = j;
+    });
+    const ok = Array.from({ length: nDays }, (_, d) => d + 1).every(d => map[d] != null && (d === 1 || map[d] > map[d - 1]));
+    if (ok && (!best || Object.keys(map).length > best.count)) {
+      best = { i, map, count: Object.keys(map).length };
+    }
+  }
+
+  let templateHolidays = null;
+  if (!best) {
+    for (let i = 0; i < Math.min(rows.length, 20); i++) {
+      const a = normTR(getCell(rows[i], 0));
+      const b = normTR(getCell(rows[i], 1));
+      if (a === 'ISIM' && b === 'SOYISIM') {
+        const map = {};
+        for (let d = 1; d <= nDays; d++) map[d] = 1 + d;
+        best = { i, map, count: nDays };
+        break;
+      }
+    }
+  }
+
+  if (!best) {
+    throw Error(`Seçilen ayın tüm günlerini (1–${nDays}) sırayla içeren başlık satırı bulunamadı.`);
+  }
+
+  const { i, map } = best;
+  const header = rows[i] || [];
+  const firstDayCol = map[1];
+  const leftHeaders = Array.from({ length: firstDayCol }, (_, j) => normTR(getCell(header, j)));
+  const findCol = fn => leftHeaders.findIndex(fn);
+
+  const fullCol = findCol(v => /AD[I]?\s*SOYAD|ISIM\s*SOYISIM|PERSONELIN ADI SOYADI/.test(v));
+  let surnameCol = findCol(v => /SOYAD|SOYISIM/.test(v));
+  let nameCol = fullCol >= 0 ? fullCol : findCol(v => (/\bADI\b|\bAD\b|ISIM/.test(v)) && !/SOYAD|SOYISIM/.test(v));
+  let unitCol = findCol(v => /BIRIM|SERVIS|KLINIK/.test(v));
+  if (fullCol >= 0) surnameCol = -1;
+  if (nameCol < 0 && firstDayCol >= 5) { nameCol = 2; surnameCol = 3; unitCol = 4; }
+  if (nameCol < 0) nameCol = 0;
+
+  let startRow = i + 1;
+  for (let probe = i + 1; probe <= Math.min(rows.length - 1, i + 4); probe++) {
+    const lbl = normTR(getCell(rows[probe], 0));
+    if (lbl.startsWith('HAFTA GUNU')) {
+      startRow = Math.max(startRow, probe + 1);
+    } else if (lbl.startsWith('TATIL')) {
+      templateHolidays = new Map();
+      for (let d = 1; d <= nDays; d++) {
+        const hv = normTR(getCell(rows[probe], map[d]));
+        if (hv === 'EVET') templateHolidays.set(d, 'Evet');
+        else if (hv === 'YARIM') templateHolidays.set(d, 'Yarım');
+      }
+      startRow = Math.max(startRow, probe + 1);
+    }
+  }
+
+  const parsed = [];
+  for (let k = startRow; k < rows.length; k++) {
+    const r = rows[k] || [];
+    const n = getCell(r, nameCol);
+    const s = surnameCol >= 0 && surnameCol !== nameCol ? getCell(r, surnameCol) : '';
+    const full = `${n} ${s}`.trim();
+    if (!full) continue;
+    const nf = normTR(full);
+    if (/^(TOPLAM|GENEL TOPLAM|ACIKLAMA|ONAY|IMZA|PERSONELIN ADI|CSGB|HAFTA GUNU|TATIL)/.test(nf)) continue;
+    if (!/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(full)) continue;
+
+    const vals = {};
+    for (let d = 1; d <= nDays; d++) vals[d] = getCell(r, map[d]);
+    parsed.push({
+      name: s ? n : (full.split(/\s+/).length > 1 ? full.split(/\s+/).slice(0, -1).join(' ') : full),
+      surname: s ? s : (full.split(/\s+/).length > 1 ? full.split(/\s+/).slice(-1)[0] : ''),
+      unit: getCell(r, unitCol),
+      vals
+    });
+  }
+
+  return { people: parsed, templateHolidays };
+}
+
+function applyImport(rows, sourceName) {
+  const [y, m] = getYM();
+  const n = daysInMonth(y, m);
+  const res = parsePuantajRows(rows, n);
+  people = res.people;
+  if (res.templateHolidays) {
+    const hm = getHolidayMap();
+    hm.clear();
+    res.templateHolidays.forEach((v, d) => hm.set(d, v));
+  }
+  setStatus(`${sourceName}: ${people.length} personel yüklendi.${res.templateHolidays ? ' Tatil satırı da aktarıldı.' : ''}`);
+  renderCalendar();
+  renderGrid();
+  calculate();
+}
+
+async function handleSheetSelect() {
+  if (!workbook) return;
+  const idx = Number($('sheet').value);
+  try {
+    const rows = await workbook.read(idx);
+    applyImport(rows, workbook.sheets[idx].name);
+  } catch (e) {
+    setStatus(e.message, true);
+  }
+}
+
+async function handleFileUpload(file) {
+  if (!file) return;
+  $('sheetWrap').hidden = true;
+  try {
+    if (/\.xlsx$/i.test(file.name)) {
+      workbook = await loadXlsx(file);
+      if (!workbook.sheets.length) throw Error('Excel dosyasında sayfa bulunamadı.');
+      $('sheet').innerHTML = workbook.sheets.map((s, i) => `<option value="${i}">${esc(s.name)}</option>`).join('');
+      const pIdx = workbook.sheets.findIndex(s => normTR(s.name) === 'PUANTAJ');
+      $('sheet').value = pIdx >= 0 ? String(pIdx) : '0';
+      $('sheetWrap').hidden = false;
+      await handleSheetSelect();
+    } else {
+      workbook = null;
+      applyImport(parseText(await file.text()), file.name);
+    }
+  } catch (e) {
+    setStatus(e.message, true);
+  }
+}
+
+// =========================================================================
+// EXPORT: CSV & FORMULA-ENABLED XLSX (Offline OOXML)
+// =========================================================================
+
+function downloadBlob(data, filename, mime) {
+  const url = URL.createObjectURL(new Blob([data], { type: mime }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function buildSummaryTable() {
+  const cfg = getSettings();
+  const pct = Math.round(cfg.nightBonus * 100);
+  const rows = [[
+    'Sıra', 'Personel', 'Birim', 'Fiilî Saat', 'Aylık Normal Hedef',
+    'Haftalık Fazla Toplam', 'Fazla Çalışma (Net)', 'Gündüz Fazla',
+    `Gece Fazla (+%${pct})`, 'Toplam Mesai Ücreti (TL)', 'İcap/Ev Gün', 'Uyarılar'
+  ]];
+  for (const p of lastOutput) {
+    rows.push([
+      p.id, p.fullName, p.unit, p.actual, p.monthlyTarget,
+      p.weeklyOTSum, p.overtime, p.dayOT,
+      p.nightOT, p.amount, p.icapCount, p.notes.join(' | ')
+    ]);
+  }
+  return rows;
+}
+
+function buildWeeklyTable() {
+  const rows = [[
+    'Sıra', 'Personel', 'Birim', 'Hafta Başı', 'Hafta Sonu',
+    'Haftalık Eşik (s)', 'Ay İçi Normal Hedef (s)', 'Fiilî (s)',
+    'Fazla Toplam (s)', 'Gündüz Fazla (s)', 'Gece Fazla 20-08 (s)'
+  ]];
+  for (const p of lastOutput) {
+    for (const w of p.weeks) {
+      rows.push([
+        p.id, p.fullName, p.unit, dateTR(w.start), dateTR(w.end),
+        w.target, w.inMonthTarget, w.actual, w.overtime, w.dayOT, w.nightOT
+      ]);
+    }
+  }
+  return rows;
+}
+
+function exportCsv(weekly = false) {
+  if (!lastOutput.length) return setStatus('Önce personel ekleyin veya dosya yükleyin.', true);
+  const rows = weekly ? buildWeeklyTable() : buildSummaryTable();
+  const safe = v => {
+    if (v === null || v === undefined) return '""';
+    if (typeof v === 'number') return '"' + String(Math.round(v * 1e6) / 1e6).replace('.', ',') + '"';
+    let s = String(v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  };
+  const csv = '\ufeff' + rows.map(r => r.map(safe).join(';')).join('\r\n');
+  downloadBlob(csv, `gece-gunduz-${periodKey()}-${weekly ? 'haftalik' : 'ozet'}.csv`, 'text/csv;charset=utf-8');
+}
+
+const encUtf8 = new TextEncoder();
+const crcTable = Array.from({ length: 256 }, (_, i) => {
+  for (let j = 0; j < 8; j++) i = (i & 1) ? (0xedb88320 ^ (i >>> 1)) : (i >>> 1);
+  return i >>> 0;
+});
+function crc32(bytes) {
+  let c = 0xffffffff;
+  for (const b of bytes) c = crcTable[(c ^ b) & 255] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+function zipStore(fileMap) {
+  const parts = [], central = [];
+  let offset = 0, centralLen = 0;
+  const alloc = n => { const a = new Uint8Array(n); return [a, new DataView(a.buffer)]; };
+  for (const [name, content] of Object.entries(fileMap)) {
+    const nb = encUtf8.encode(name), db = encUtf8.encode(content), crc = crc32(db);
+    const [lh, lv] = alloc(30);
+    lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+    lv.setUint32(14, crc, true); lv.setUint32(18, db.length, true); lv.setUint32(22, db.length, true);
+    lv.setUint16(26, nb.length, true);
+    parts.push(lh, nb, db);
+    const [ch, cv] = alloc(46);
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+    cv.setUint32(16, crc, true); cv.setUint32(20, db.length, true); cv.setUint32(24, db.length, true);
+    cv.setUint16(28, nb.length, true); cv.setUint32(42, offset, true);
+    central.push(ch, nb);
+    centralLen += ch.length + nb.length;
+    offset += lh.length + nb.length + db.length;
+  }
+  const [eh, ev] = alloc(22);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(8, Object.keys(fileMap).length, true);
+  ev.setUint16(10, Object.keys(fileMap).length, true);
+  ev.setUint32(12, centralLen, true);
+  ev.setUint32(16, offset, true);
+  return new Blob([...parts, ...central, eh]);
+}
+const xmlEsc = s => String(s ?? '').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '').replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[x]));
+const colLetter = i => { let s = ''; for (i++; i > 0; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s; return s; };
+
+function makeSheetXml(rows, widths) {
+  const pre = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  return pre + `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((r, i) => `<row r="${i + 1}">${r.map((v, j) => {
+    if (v === null || v === undefined) return '';
+    const ref = colLetter(j) + (i + 1);
+    const st = i === 0 ? ' s="1"' : (typeof v === 'number' || typeof v === 'object') ? ' s="2"' : '';
+    if (typeof v === 'object') return `<c r="${ref}"${st}><f>${xmlEsc(v.f)}</f><v>${v.v}</v></c>`;
+    if (typeof v === 'number') return `<c r="${ref}"${st}><v>${v}</v></c>`;
+    return `<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${xmlEsc(v)}</t></is></c>`;
+  }).join('')}</row>`).join('')}</sheetData><autoFilter ref="A1:${colLetter(rows[0].length - 1)}${rows.length}"/></worksheet>`;
+}
+
+function exportXlsx() {
+  if (!lastOutput.length) return setStatus('Önce personel ekleyin veya dosya yükleyin.', true);
+  const cfg = getSettings();
+  const s = buildSummaryTable();
+  const w = buildWeeklyTable();
+  const wn = Math.max(2, w.length);
+
+  for (let i = 1; i < s.length; i++) {
+    const r = i + 1;
+    const p = lastOutput[i - 1];
+    s[i][3] = { f: `SUMIF(Haftalik_Ozet!$A$2:$A$${wn},A${r},Haftalik_Ozet!$H$2:$H$${wn})`, v: p.actual };
+    s[i][4] = { f: `SUMIF(Haftalik_Ozet!$A$2:$A$${wn},A${r},Haftalik_Ozet!$G$2:$G$${wn})`, v: p.monthlyTarget };
+    s[i][5] = { f: `SUMIF(Haftalik_Ozet!$A$2:$A$${wn},A${r},Haftalik_Ozet!$I$2:$I$${wn})`, v: p.weeklyOTSum };
+    if (cfg.offsetMode === 'Mahsup Yok (Saf Haftalık)') {
+      s[i][6] = { f: `F${r}`, v: p.overtime };
+      s[i][8] = { f: `SUMIF(Haftalik_Ozet!$A$2:$A$${wn},A${r},Haftalik_Ozet!$K$2:$K$${wn})`, v: p.nightOT };
+    } else {
+      s[i][6] = { f: `MIN(F${r},MAX(0,D${r}-E${r}))`, v: p.overtime };
+      if (cfg.offsetMode === 'Önce Gündüzden Mahsup') {
+        s[i][8] = { f: `MIN(G${r},SUMIF(Haftalik_Ozet!$A$2:$A$${wn},A${r},Haftalik_Ozet!$K$2:$K$${wn}))`, v: p.nightOT };
+      } else if (cfg.offsetMode === 'Önce Geceden Mahsup') {
+        s[i][8] = { f: `MAX(0,G${r}-SUMIF(Haftalik_Ozet!$A$2:$A$${wn},A${r},Haftalik_Ozet!$J$2:$J$${wn}))`, v: p.nightOT };
+      } else {
+        s[i][8] = { f: `IF(F${r}=0,0,ROUND(G${r}*SUMIF(Haftalik_Ozet!$A$2:$A$${wn},A${r},Haftalik_Ozet!$K$2:$K$${wn})/F${r},0))`, v: p.nightOT };
+      }
+    }
+    s[i][7] = { f: `G${r}-I${r}`, v: p.dayOT };
+    if (cfg.rate !== null) {
+      s[i][9] = { f: `H${r}*Ayarlar!$B$9+I${r}*Ayarlar!$B$9*(1+Ayarlar!$B$10)`, v: p.amount };
+    }
+  }
+
+  const lastR = s.length;
+  s.push([
+    'TOPLAM', `${lastOutput.length} personel`, '',
+    { f: `SUM(D2:D${lastR})`, v: lastOutput.reduce((a, b) => a + b.actual, 0) },
+    { f: `SUM(E2:E${lastR})`, v: lastOutput.reduce((a, b) => a + b.monthlyTarget, 0) },
+    { f: `SUM(F2:F${lastR})`, v: lastOutput.reduce((a, b) => a + b.weeklyOTSum, 0) },
+    { f: `SUM(G2:G${lastR})`, v: lastOutput.reduce((a, b) => a + b.overtime, 0) },
+    { f: `SUM(H2:H${lastR})`, v: lastOutput.reduce((a, b) => a + b.dayOT, 0) },
+    { f: `SUM(I2:I${lastR})`, v: lastOutput.reduce((a, b) => a + b.nightOT, 0) },
+    cfg.rate !== null ? { f: `SUM(J2:J${lastR})`, v: lastOutput.reduce((a, b) => a + (b.amount || 0), 0) } : null,
+    lastOutput.reduce((a, b) => a + b.icapCount, 0),
+    ''
+  ]);
+
+  const holList = [...cfg.holidays.entries()].sort((a, b) => a[0] - b[0]).map(([d, v]) => `${d} (${v})`).join(', ') || 'Yok';
+  const settings = [
+    ['Ayar', 'Değer'],
+    ['Dönem', `${MONTHS[cfg.month - 1]} ${cfg.year}`],
+    ['BAŞ Saati', $('basSelect').value === 'custom' ? $('basCustom').value : $('basSelect').value],
+    ['Yarım Hafta Hedefi', cfg.halfWeekMode],
+    ['Eksik Hafta Mahsubu', cfg.offsetMode],
+    ['Yarım Gün Hedefi (Arife)', cfg.halfDayTarget],
+    ['6 Saat Şartı (657 Ek 33)', cfg.sixHourMode],
+    ['Resmî Tatiller', holList],
+    ['Normal Saatlik Ücret (TL)', cfg.rate ?? 0],
+    ['Gece Artış Oranı', cfg.nightBonus],
+    ['Dayanak', 'ÇSGB 22.06.2026 toplantı kararı (25.06.2026) & 8. Dönem TİS Md. 7/4']
+  ];
+
+  const pre = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const ns = 'http://schemas.openxmlformats.org/package/2006/relationships';
+  const rel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const files = {};
+  files['[Content_Types].xml'] = pre + `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${[1, 2, 3].map(i => `<Override PartName="/xl/worksheets/sheet${i}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`;
+  files['_rels/.rels'] = pre + `<Relationships xmlns="${ns}"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+  files['xl/workbook.xml'] = pre + `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${rel}"><sheets>${['Ozet', 'Haftalik_Ozet', 'Ayarlar'].map((x, i) => `<sheet name="${x}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets><calcPr calcMode="auto"/></workbook>`;
+  files['xl/_rels/workbook.xml.rels'] = pre + `<Relationships xmlns="${ns}">${[1, 2, 3].map(i => `<Relationship Id="rId${i}" Type="${rel}/worksheet" Target="worksheets/sheet${i}.xml"/>`).join('')}<Relationship Id="rId4" Type="${rel}/styles" Target="styles.xml"/></Relationships>`;
+  files['xl/styles.xml'] = pre + `<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF116A64"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFill="1" applyFont="1"/><xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  files['xl/worksheets/sheet1.xml'] = makeSheetXml(s, [9, 24, 18, 13, 18, 20, 18, 15, 19, 22, 13, 45]);
+  files['xl/worksheets/sheet2.xml'] = makeSheetXml(w, [9, 24, 18, 13, 13, 16, 20, 11, 16, 16, 19]);
+  files['xl/worksheets/sheet3.xml'] = makeSheetXml(settings, [28, 55]);
+
+  downloadBlob(zipStore(files), `gece-gunduz-excel-uyumlu-${periodKey()}.xlsx`, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+}
+
+// =========================================================================
+// EVENT BINDINGS
+// =========================================================================
+
+$('basSelect').onchange = () => {
+  $('basCustomWrap').style.display = $('basSelect').value === 'custom' ? 'flex' : 'none';
+  renderShiftLegend();
+  calculate();
+};
+$('basCustom').onchange = () => { renderShiftLegend(); calculate(); };
+
+for (const id of ['year', 'month']) {
+  $(id).onchange = () => { renderCalendar(); renderGrid(); calculate(); };
+}
+for (const id of ['halfWeekMode', 'offsetMode', 'halfDayTarget', 'sixHourMode', 'rate', 'nightBonus']) {
+  $(id).onchange = calculate;
+}
+
+$('file').onchange = () => handleFileUpload($('file').files[0]);
+$('sheet').onchange = handleSheetSelect;
+$('parse').onclick = () => {
+  try {
+    applyImport(parseText($('paste').value), 'Yapıştırılan tablo');
+    $('paste').value = '';
+  } catch (e) {
+    setStatus(e.message, true);
+  }
+};
+
+$('addPerson').onclick = () => {
+  people.push({ name: '', surname: '', unit: '', vals: {} });
+  renderGrid();
+  calculate();
+};
+
+$('clearHolidays').onclick = () => {
+  getHolidayMap().clear();
+  renderCalendar();
+  renderGrid();
+  calculate();
+};
+
+$('clear').onclick = () => {
+  if (people.length && !confirm('Tüm personel listesi temizlensin mi?')) return;
+  people = [];
+  workbook = null;
+  $('file').value = '';
+  $('sheetWrap').hidden = true;
+  renderGrid();
+  calculate();
+  setStatus('Liste temizlendi.');
+};
+
+$('demo').onclick = () => {
+  $('year').value = 2026;
+  $('month').value = 11;
+  $('basSelect').value = '08:00';
+  $('basCustomWrap').style.display = 'none';
+  $('halfWeekMode').value = 'İş Günü x 8s';
+  $('offsetMode').value = 'Önce Gündüzden Mahsup';
+  $('halfDayTarget').value = '4';
+  $('sixHourMode').value = 'Vardiya Süresi ≥ 6s';
+  getHolidayMap().clear();
+  people = [
+    {
+      name: 'SERDAR',
+      surname: 'GÜN',
+      unit: 'Örnek Servis',
+      vals: { 2:'8', 3:'24', 5:'24', 7:'24', 9:'24', 11:'24', 16:'24', 18:'24', 20:'24', 25:'24', 30:'8' }
+    },
+    {
+      name: 'AYŞE',
+      surname: 'YILMAZ',
+      unit: 'Acil Servis',
+      vals: { 2:'16N', 4:'16N', 6:'A8', 9:'16N', 11:'16N', 13:'16N', 16:'8', 17:'8', 18:'8', 19:'Yİ', 20:'Yİ', 23:'24', 26:'24', 29:'24', 30:'8' }
+    }
+  ];
+  renderShiftLegend();
+  renderCalendar();
+  renderGrid();
+  calculate();
+  setStatus('Kasım 2026 örneği yüklendi: Serdar Gün → Fiilî 232s, Hedef 168s, Fazla 64s (12s gündüz + 52s gece).');
+};
+
+$('calc').onclick = calculate;
+$('search').oninput = () => renderResults();
+$('exportCsv').onclick = () => exportCsv(false);
+$('exportWeeklyCsv').onclick = () => exportCsv(true);
+$('exportXlsx').onclick = exportXlsx;
+$('print').onclick = () => window.print();
+
+// Drag & Drop upload
+(() => {
+  const zone = $('uploadZone'), inp = $('file');
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
+  zone.addEventListener('dragleave', e => { if (!zone.contains(e.relatedTarget)) zone.classList.remove('dragover'); });
+  zone.addEventListener('drop', e => {
+    e.preventDefault();
+    zone.classList.remove('dragover');
+    const f = e.dataTransfer.files[0];
+    if (!f) return;
+    if (!/\.(xlsx|csv|tsv|txt)$/i.test(f.name)) {
+      setStatus('Lütfen .xlsx, .csv veya .tsv dosyası seçin.', true);
+      return;
+    }
+    const dt = new DataTransfer();
+    dt.items.add(f);
+    inp.files = dt.files;
+    handleFileUpload(f);
+  });
+})();
+
+// Initial render
+renderShiftLegend();
+renderCalendar();
+renderGrid();
+calculate();
+</script>
+</body>
+</html>
